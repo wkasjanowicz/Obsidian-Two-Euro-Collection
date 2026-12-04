@@ -25,7 +25,7 @@
   },
   "devDependencies": {
     "esbuild": "^0.28.2",
-    "eslint": "^9.39.1",
+    "eslint": "^10.15.0",
     "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.14.4",
     "prettier": "^3.9.10",
