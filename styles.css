@@ -56,7 +56,7 @@
 .twoeuro-sidebar-section-title{font-size:.9rem;font-weight:650;line-height:1.25;margin:10px 0 8px;color:var(--interactive-accent);}
 .twoeuro-sidebar>hr{margin:14px 0 10px;border:none;border-top:1px solid var(--background-modifier-border);}
 
-.twoeuro-card{position:relative}.twoeuro-card-select{position:absolute;top:5px;left:5px;z-index:5;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--background-primary) 82%,transparent);border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}.twoeuro-card-select input{margin:0;width:15px;height:15px;accent-color:var(--interactive-accent);cursor:pointer}.twoeuro-card.is-selected{outline:2px solid var(--interactive-accent);outline-offset:-2px}.twoeuro-sidebar-selected{font-size:.74rem;color:var(--text-muted);margin:10px 0 5px}.twoeuro-sidebar-batch-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.twoeuro-sidebar-batch-actions button{font-size:.72rem;padding:6px}.twoeuro-sidebar-batch-actions button:last-child{grid-column:1/-1}.twoeuro-sidebar-clear{width:100%;margin-top:6px;font-size:.72rem}
+.twoeuro-card{position:relative}.twoeuro-card-select{position:absolute;top:5px;left:5px;z-index:5;width:20px;height:20px;display:flex;align-items:center;justify-content:center;background:color-mix(in srgb,var(--background-primary) 82%,transparent);border-radius:5px;box-shadow:0 1px 4px rgba(0,0,0,.25)}.twoeuro-card-select input{margin:0;width:15px;height:15px;accent-color:var(--interactive-accent);cursor:pointer}.twoeuro-card.is-selected{outline:2px solid var(--interactive-accent);outline-offset:-2px}.twoeuro-sidebar-selected{font-size:.74rem;color:var(--text-muted);margin:10px 0 5px}.twoeuro-sidebar-batch-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}.twoeuro-sidebar-batch-actions button{width:100%;min-width:0;font-size:.72rem;padding:6px}.twoeuro-sidebar-clear{width:100%;margin-top:6px;font-size:.72rem}
 
 .twoeuro-sidebar-batch-actions button:disabled{opacity:.45;cursor:default;pointer-events:none;color:var(--text-muted);background:var(--interactive-normal);border-color:var(--background-modifier-border);}
 .twoeuro-sidebar-batch-actions button:not(:disabled){cursor:pointer;}
@@ -128,8 +128,11 @@
 .twoeuro-stats-value{font-size:1rem;font-weight:600}
 .twoeuro-stats-note{font-size:.65rem;color:var(--text-muted);margin-top:3px}
 .twoeuro-stats-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.twoeuro-stats-table{max-height:260px;overflow:auto}
-.twoeuro-stats-row{display:grid;grid-template-columns:minmax(70px,1fr) 2fr auto;align-items:center;gap:8px;font-size:.72rem;padding:2px 0}
+/* One grid per table (rows use subgrid), so the bars line up whatever the counts' width. */
+.twoeuro-stats-table{max-height:260px;overflow:auto;display:grid;grid-template-columns:minmax(70px,1fr) 2fr auto;column-gap:8px;align-content:start}
+.twoeuro-stats-table>.twoeuro-stats-label{grid-column:1/-1}
+.twoeuro-stats-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:.72rem;padding:2px 0}
+.twoeuro-stats-count{text-align:right}
 .twoeuro-stats-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .twoeuro-stats-bar{height:6px;border-radius:3px;background:var(--background-modifier-border);overflow:hidden}
 .twoeuro-stats-fill{height:100%;background:var(--color-green)}
@@ -143,7 +146,7 @@
 
 /* Value history */
 .twoeuro-stats-history{margin-top:12px}
-.twoeuro-stats-history-row{display:grid;grid-template-columns:90px 1fr 70px 70px;gap:8px;font-size:.72rem;padding:2px 0;font-variant-numeric:tabular-nums}
+.twoeuro-stats-history-row{display:grid;grid-template-columns:90px 90px 90px 70px;gap:8px;font-size:.72rem;padding:2px 0;font-variant-numeric:tabular-nums}
 .twoeuro-stats-history-row .is-up{color:var(--color-green)}
 .twoeuro-stats-history-row .is-down{color:var(--color-red)}
 
@@ -154,3 +157,8 @@
 /* New coins notice */
 .twoeuro-new-issues-year{margin-top:4px;font-size:var(--font-ui-smaller)}
 .twoeuro-new-issues-sync{margin-top:6px;margin-right:6px}
+
+/* Touch screens: larger targets in the side panel and on coin cards */
+.is-mobile .twoeuro-sidebar-actions button,.is-mobile .twoeuro-sidebar-batch-actions button,.is-mobile .twoeuro-sidebar-process,.is-mobile .twoeuro-sidebar-clear{min-height:40px}
+.is-mobile .twoeuro-card-select{width:28px;height:28px}
+.is-mobile .twoeuro-card-select input{width:20px;height:20px}
