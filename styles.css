@@ -129,7 +129,7 @@
 .twoeuro-stats-note{font-size:.65rem;color:var(--text-muted);margin-top:3px}
 .twoeuro-stats-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
 /* One grid per table (rows use subgrid), so the bars line up whatever the counts' width. */
-.twoeuro-stats-table{max-height:260px;overflow:auto;display:grid;grid-template-columns:minmax(70px,1fr) 2fr auto;column-gap:8px;align-content:start}
+.twoeuro-stats-table{max-height:260px;overflow:auto;display:grid;grid-template-columns:minmax(70px,1fr) 2fr auto;gap:0 8px;align-content:start}
 .twoeuro-stats-table>.twoeuro-stats-label{grid-column:1/-1}
 .twoeuro-stats-row{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:center;font-size:.72rem;padding:2px 0}
 .twoeuro-stats-count{text-align:right}
