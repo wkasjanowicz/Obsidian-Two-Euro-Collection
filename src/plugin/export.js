@@ -49,6 +49,7 @@ export const exportMethods = {
     };
     const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : '']
       .concat(scopeState.mode !== 'all' ? [this.t(`filter.${scopeState.mode}`)] : [])
+      .concat(state.cover ? [this.t(`filter.cover.${state.cover}`)] : [])
       .filter(Boolean);
     return {
       rows: this.filterRowsByState(this.getRows(), scopeState),

@@ -630,6 +630,12 @@ var BASE_LANGUAGE = {
   "error.noNumistaCover": "Numista did not return a cover image.",
   "error.noNumistaIssue": "Matching Numista issue not found.",
   "filter.swap": "For swap (2+)",
+  "filter.cover": "Cover dot",
+  "filter.cover.all": "All",
+  "filter.cover.exact": "🟢 Green – image of the coin year",
+  "filter.cover.reference": "🟠 Orange – image from another year",
+  "filter.cover.missing": "🔴 Red – no matching image",
+  "filter.cover.own": "🔵 Blue – own cover",
   "group.label": "Group by",
   "group.none": "No grouping",
   "group.country": "Country",
@@ -954,6 +960,12 @@ var pl_default = {
     "notice.convertCoversDone": "Przekonwertowano okładek: {converted}; błędy: {errors}. Rozmiar: {before} MB → {after} MB.",
     "error.webpUnsupported": "To urządzenie nie potrafi zapisać obrazów WebP. Uruchom polecenie na komputerze.",
     "filter.swap": "Do wymiany (2+)",
+    "filter.cover": "Kropka okładki",
+    "filter.cover.all": "Wszystkie",
+    "filter.cover.exact": "🟢 Zielona – obraz z rocznika monety",
+    "filter.cover.reference": "🟠 Pomarańczowa – obraz z innego roku",
+    "filter.cover.missing": "🔴 Czerwona – brak pasującego obrazu",
+    "filter.cover.own": "🔵 Niebieska – własna okładka",
     "group.label": "Grupowanie",
     "group.none": "Bez grupowania",
     "group.country": "Kraj",
@@ -1279,6 +1291,12 @@ var de_default = {
     "error.noNumistaCover": "Numista hat kein Bild geliefert.",
     "error.noNumistaIssue": "Passende Numista-Ausgabe nicht gefunden.",
     "filter.swap": "Zum Tausch (2+)",
+    "filter.cover": "Cover-Punkt",
+    "filter.cover.all": "Alle",
+    "filter.cover.exact": "🟢 Grün – Bild aus dem Münzjahr",
+    "filter.cover.reference": "🟠 Orange – Bild aus einem anderen Jahr",
+    "filter.cover.missing": "🔴 Rot – kein passendes Bild",
+    "filter.cover.own": "🔵 Blau – eigenes Cover",
     "group.label": "Gruppieren nach",
     "group.none": "Keine Gruppierung",
     "group.country": "Land",
@@ -1604,6 +1622,12 @@ var fr_default = {
     "error.noNumistaCover": "Numista n’a renvoyé aucune image.",
     "error.noNumistaIssue": "Émission Numista correspondante introuvable.",
     "filter.swap": "À échanger (2+)",
+    "filter.cover": "Pastille de couverture",
+    "filter.cover.all": "Toutes",
+    "filter.cover.exact": "🟢 Verte – image de l’année de la pièce",
+    "filter.cover.reference": "🟠 Orange – image d’une autre année",
+    "filter.cover.missing": "🔴 Rouge – aucune image correspondante",
+    "filter.cover.own": "🔵 Bleue – couverture personnelle",
     "group.label": "Regrouper par",
     "group.none": "Aucun regroupement",
     "group.country": "Pays",
@@ -2250,6 +2274,12 @@ ${embed}`);
     );
     if (state.country) list = list.filter((r) => r.country === state.country);
     if (state.year) list = list.filter((r) => r.year === state.year);
+    if (state.cover) {
+      const index = this.buildReferenceCoverIndex(rows);
+      list = list.filter(
+        (r) => this.coverStatus(r, this.resolveDisplayCover(r, index)) === state.cover
+      );
+    }
     const q = (state.searchText || "").toLowerCase();
     if (q)
       list = list.filter(
@@ -4752,6 +4782,16 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
       ["swap", "filter.swap"]
     ].forEach(([v, k]) => mode.createEl("option", { text: t(k), attr: { value: v } }));
     mode.value = state.mode || "all";
+    c.createDiv({ cls: "twoeuro-sidebar-label", text: t("filter.cover") });
+    const cover = c.createEl("select", { cls: "twoeuro-sidebar-select" });
+    [
+      ["", "filter.cover.all"],
+      ["exact", "filter.cover.exact"],
+      ["reference", "filter.cover.reference"],
+      ["missing", "filter.cover.missing"],
+      ["own", "filter.cover.own"]
+    ].forEach(([v, k]) => cover.createEl("option", { text: t(k), attr: { value: v } }));
+    cover.value = state.cover || "";
     c.createDiv({ cls: "twoeuro-sidebar-label", text: t("sort.label") });
     const sort = c.createEl("select", { cls: "twoeuro-sidebar-select" });
     [
@@ -4798,6 +4838,7 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
     const apply = () => {
       p.setDashboardState({
         mode: mode.value,
+        cover: cover.value,
         country: country.value,
         year: year.value,
         searchText: search.value,
@@ -4810,6 +4851,7 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
     country.onchange = apply;
     year.onchange = apply;
     mode.onchange = apply;
+    cover.onchange = apply;
     sort.onchange = apply;
     groupBy.onchange = apply;
     columns.oninput = () => {
@@ -4980,9 +5022,28 @@ var dashboardMethods = {
         searchText: "",
         sortMode: "yearAsc",
         groupBy: "none",
-        statsOpen: false
+        statsOpen: false,
+        cover: ""
       }
     };
+  },
+  /*
+   * The cover dot in the top right corner of a card:
+   * - own: the user's protected cover (blue),
+   * - exact: the image is of the coin's own year (green),
+   * - reference: the image is borrowed from a coin of another year (orange),
+   * - missing: no reference year, or no cover found for it (red).
+   */
+  /**
+   * @param {CoinRow} row
+   * @param {{ resolved?: boolean, source?: unknown }} resolution resolveDisplayCover(row, …)
+   * @returns {'own' | 'exact' | 'reference' | 'missing'}
+   */
+  coverStatus(row, resolution) {
+    if (row.own_cover) return "own";
+    if (!row.reference_year) return "missing";
+    if (String(row.reference_year) === String(row.year)) return "exact";
+    return resolution.resolved && resolution.source ? "reference" : "missing";
   },
   /**
    * @param {Partial<DashboardState>} next
@@ -5314,23 +5375,17 @@ var dashboardMethods = {
       card.toggleClass("is-selected", selectBox.checked);
     };
     const cover = card.createDiv({ cls: "twoeuro-cover" }), coverResolution = this.resolveDisplayCover(r, referenceCoverIndex), src = coverResolution.src;
-    let indicatorClass = r.own_cover ? "is-own-cover" : "is-missing-reference", indicatorTitle = r.own_cover ? this.t("indicator.ownCover") : this.t("indicator.missing");
-    if (!r.own_cover && r.reference_year) {
-      if (String(r.reference_year) === String(r.year)) {
-        indicatorClass = "is-exact";
-        indicatorTitle = this.t("indicator.exact");
-      } else if (coverResolution.resolved && coverResolution.source) {
-        indicatorClass = "is-reference";
-        indicatorTitle = this.t("indicator.reference", {
-          country: coverResolution.source.country,
-          type: coverResolution.source.coin_type,
-          year: coverResolution.source.year
-        });
-      } else {
-        indicatorTitle = this.t("indicator.notFound", { year: r.reference_year });
-      }
-    }
-    const indicator = cover.createDiv({ cls: `twoeuro-image-indicator ${indicatorClass}` });
+    const status = this.coverStatus(r, coverResolution);
+    let indicatorTitle = this.t(`indicator.${status === "own" ? "ownCover" : status}`);
+    if (status === "reference" && coverResolution.source)
+      indicatorTitle = this.t("indicator.reference", {
+        country: coverResolution.source.country,
+        type: coverResolution.source.coin_type,
+        year: coverResolution.source.year
+      });
+    else if (status === "missing" && r.reference_year)
+      indicatorTitle = this.t("indicator.notFound", { year: r.reference_year });
+    const indicator = cover.createDiv({ cls: `twoeuro-image-indicator is-cover-${status}` });
     indicator.setAttribute("title", indicatorTitle);
     if (src)
       cover.createEl("img", {
@@ -5482,7 +5537,7 @@ var exportMethods = {
       ...state,
       mode: ["commemorative", "national"].includes(state.mode) ? state.mode : "all"
     };
-    const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : ""].concat(scopeState.mode !== "all" ? [this.t(`filter.${scopeState.mode}`)] : []).filter(Boolean);
+    const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : ""].concat(scopeState.mode !== "all" ? [this.t(`filter.${scopeState.mode}`)] : []).concat(state.cover ? [this.t(`filter.cover.${state.cover}`)] : []).filter(Boolean);
     return {
       rows: this.filterRowsByState(this.getRows(), scopeState),
       scope: scopeParts.length ? scopeParts.join(" · ") : this.t("export.scopeAll")
@@ -6374,6 +6429,7 @@ var lifecycleMethods = {
       sortMode: "yearAsc",
       groupBy: "none",
       statsOpen: false,
+      cover: "",
       ...this.settings.dashboardState && typeof this.settings.dashboardState === "object" ? this.settings.dashboardState : {}
     };
     this.selectedCoinPaths = /* @__PURE__ */ new Set();

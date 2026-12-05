@@ -21,8 +21,28 @@ export const dashboardMethods = {
         sortMode: 'yearAsc',
         groupBy: 'none',
         statsOpen: false,
+        cover: '',
       }),
     };
+  },
+
+  /*
+   * The cover dot in the top right corner of a card:
+   * - own: the user's protected cover (blue),
+   * - exact: the image is of the coin's own year (green),
+   * - reference: the image is borrowed from a coin of another year (orange),
+   * - missing: no reference year, or no cover found for it (red).
+   */
+  /**
+   * @param {CoinRow} row
+   * @param {{ resolved?: boolean, source?: unknown }} resolution resolveDisplayCover(row, …)
+   * @returns {'own' | 'exact' | 'reference' | 'missing'}
+   */
+  coverStatus(row, resolution) {
+    if (row.own_cover) return 'own';
+    if (!row.reference_year) return 'missing';
+    if (String(row.reference_year) === String(row.year)) return 'exact';
+    return resolution.resolved && resolution.source ? 'reference' : 'missing';
   },
 
   /**
@@ -409,24 +429,17 @@ export const dashboardMethods = {
     const cover = card.createDiv({ cls: 'twoeuro-cover' }),
       coverResolution = this.resolveDisplayCover(r, referenceCoverIndex),
       src = coverResolution.src;
-    let indicatorClass = r.own_cover ? 'is-own-cover' : 'is-missing-reference',
-      indicatorTitle = r.own_cover ? this.t('indicator.ownCover') : this.t('indicator.missing');
-    if (!r.own_cover && r.reference_year) {
-      if (String(r.reference_year) === String(r.year)) {
-        indicatorClass = 'is-exact';
-        indicatorTitle = this.t('indicator.exact');
-      } else if (coverResolution.resolved && coverResolution.source) {
-        indicatorClass = 'is-reference';
-        indicatorTitle = this.t('indicator.reference', {
-          country: coverResolution.source.country,
-          type: coverResolution.source.coin_type,
-          year: coverResolution.source.year,
-        });
-      } else {
-        indicatorTitle = this.t('indicator.notFound', { year: r.reference_year });
-      }
-    }
-    const indicator = cover.createDiv({ cls: `twoeuro-image-indicator ${indicatorClass}` });
+    const status = this.coverStatus(r, coverResolution);
+    let indicatorTitle = this.t(`indicator.${status === 'own' ? 'ownCover' : status}`);
+    if (status === 'reference' && coverResolution.source)
+      indicatorTitle = this.t('indicator.reference', {
+        country: coverResolution.source.country,
+        type: coverResolution.source.coin_type,
+        year: coverResolution.source.year,
+      });
+    else if (status === 'missing' && r.reference_year)
+      indicatorTitle = this.t('indicator.notFound', { year: r.reference_year });
+    const indicator = cover.createDiv({ cls: `twoeuro-image-indicator is-cover-${status}` });
     indicator.setAttribute('title', indicatorTitle);
     if (src)
       cover.createEl('img', {

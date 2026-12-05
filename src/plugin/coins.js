@@ -332,6 +332,13 @@ export const coinsMethods = {
     );
     if (state.country) list = list.filter((r) => r.country === state.country);
     if (state.year) list = list.filter((r) => r.year === state.year);
+    if (state.cover) {
+      // The dot depends on reference covers anywhere in the collection, not only the filtered coins.
+      const index = this.buildReferenceCoverIndex(rows);
+      list = list.filter(
+        (r) => this.coverStatus(r, this.resolveDisplayCover(r, index)) === state.cover
+      );
+    }
     const q = (state.searchText || '').toLowerCase();
     if (q)
       list = list.filter((r) =>

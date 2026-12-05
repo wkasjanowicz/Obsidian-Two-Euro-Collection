@@ -30,6 +30,7 @@ export const lifecycleMethods = {
       sortMode: 'yearAsc',
       groupBy: 'none',
       statsOpen: false,
+      cover: '',
       ...(this.settings.dashboardState && typeof this.settings.dashboardState === 'object'
         ? this.settings.dashboardState
         : {}),

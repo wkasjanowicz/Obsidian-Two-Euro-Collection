@@ -55,6 +55,8 @@ export interface DashboardState {
   sortMode: string;
   groupBy: string;
   statsOpen: boolean;
+  /** Cover dot filter: '' (all), 'exact', 'reference', 'missing' or 'own'. */
+  cover?: string;
 }
 
 export interface Amount {

@@ -150,6 +150,17 @@ export class EuroFiltersView extends ItemView {
       ['swap', 'filter.swap'],
     ].forEach(([v, k]) => mode.createEl('option', { text: t(k), attr: { value: v } }));
     mode.value = state.mode || 'all';
+    // Filter by the cover dot in the top right corner of a card.
+    c.createDiv({ cls: 'twoeuro-sidebar-label', text: t('filter.cover') });
+    const cover = c.createEl('select', { cls: 'twoeuro-sidebar-select' });
+    [
+      ['', 'filter.cover.all'],
+      ['exact', 'filter.cover.exact'],
+      ['reference', 'filter.cover.reference'],
+      ['missing', 'filter.cover.missing'],
+      ['own', 'filter.cover.own'],
+    ].forEach(([v, k]) => cover.createEl('option', { text: t(k), attr: { value: v } }));
+    cover.value = state.cover || '';
     c.createDiv({ cls: 'twoeuro-sidebar-label', text: t('sort.label') });
     const sort = c.createEl('select', { cls: 'twoeuro-sidebar-select' });
     [
@@ -196,6 +207,7 @@ export class EuroFiltersView extends ItemView {
     const apply = () => {
       p.setDashboardState({
         mode: mode.value,
+        cover: cover.value,
         country: country.value,
         year: year.value,
         searchText: search.value,
@@ -208,6 +220,7 @@ export class EuroFiltersView extends ItemView {
     country.onchange = apply;
     year.onchange = apply;
     mode.onchange = apply;
+    cover.onchange = apply;
     sort.onchange = apply;
     groupBy.onchange = apply;
     columns.oninput = () => {

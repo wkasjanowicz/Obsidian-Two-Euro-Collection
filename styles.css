@@ -42,14 +42,14 @@
     z-index:10;
 }
 
-.twoeuro-image-indicator.is-exact{
+.twoeuro-image-indicator.is-cover-exact{
     background:#22c55e; /* zielona */
 }
 
-.twoeuro-image-indicator.is-reference{
+.twoeuro-image-indicator.is-cover-reference{
     background:#f59e0b; /* pomarańczowa */
 }
-.twoeuro-image-indicator.is-missing-reference{background:#ef4444;}
+.twoeuro-image-indicator.is-cover-missing{background:#ef4444;}
 .twoeuro-sidebar{padding:12px}.twoeuro-sidebar h3{margin:4px 0 12px}.twoeuro-sidebar-actions{display:flex;flex-direction:column;gap:7px;margin-bottom:12px}.twoeuro-sidebar-actions button{width:100%;font-size:.78rem}.twoeuro-sidebar-label{font-size:.72rem;color:var(--text-muted);margin:10px 0 4px}.twoeuro-sidebar-search,.twoeuro-sidebar-select{width:100%;box-sizing:border-box;padding:7px 8px;border:1px solid var(--background-modifier-border);border-radius:6px;background:var(--background-primary);color:var(--text-normal)}
 .twoeuro-sidebar-slider-row{display:flex;align-items:center;gap:8px}.twoeuro-sidebar-slider-row input[type="range"]{flex:1;min-width:0}.twoeuro-sidebar-slider-value{min-width:22px;text-align:right;font-size:.75rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
 
@@ -68,7 +68,7 @@
 
 .twoeuro-sidebar-image-action{margin:6px 0 8px}.twoeuro-sidebar-image-action .twoeuro-sidebar-label{margin-top:0}.twoeuro-sidebar-process{width:100%;margin-top:6px;font-size:.72rem}.twoeuro-sidebar-image-action select:disabled,.twoeuro-sidebar-process:disabled{pointer-events:none;opacity:.45}
 
-.twoeuro-image-indicator.is-own-cover{background:#3b82f6;}
+.twoeuro-image-indicator.is-cover-own{background:#3b82f6;}
 
 .twoeuro-cover-manager{max-width:960px}.twoeuro-cover-manager-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(280px,1fr);gap:18px}.twoeuro-cover-manager-preview{min-height:320px;display:flex;align-items:center;justify-content:center;background:transparent}.twoeuro-cover-manager-preview img{max-width:100%;max-height:62vh;object-fit:contain;background:transparent}.twoeuro-cover-manager-data{display:flex;flex-direction:column;gap:7px}.twoeuro-cover-manager-field{display:grid;grid-template-columns:minmax(130px,.8fr) 1.2fr;gap:9px;font-size:.82rem}.twoeuro-cover-manager-key{font-weight:600;color:var(--text-muted)}.twoeuro-cover-manager-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-top:16px}.twoeuro-cover-manager-actions select,.twoeuro-cover-manager-actions button{width:100%}.twoeuro-cover-manager-file{display:none}@media(max-width:700px){.twoeuro-cover-manager-layout{grid-template-columns:1fr}.twoeuro-cover-manager-preview{min-height:220px}.twoeuro-cover-manager-actions{grid-template-columns:1fr}}
 .twoeuro-cover-manager-left{min-width:0}.twoeuro-cover-manager-section{font-size:.85rem;font-weight:650;color:var(--interactive-accent);margin:14px 0 7px}.twoeuro-cover-manager-action-group{display:grid;grid-template-columns:1fr;gap:7px}.twoeuro-cover-manager-action-group button{width:100%;min-height:34px}.twoeuro-cover-manager-save{display:flex;justify-content:flex-end;margin:10px 0 2px}.twoeuro-cover-manager-save button{min-width:130px}.twoeuro-cover-manager-data .setting-item{padding:7px 0}.twoeuro-cover-manager-data .setting-item-info{margin-right:12px}@media(min-width:900px){.twoeuro-cover-manager-action-group{grid-template-columns:repeat(2,minmax(0,1fr))}}
