@@ -54,6 +54,7 @@ export class EuroFiltersView extends ItemView {
       ['missing', 'export.kindMissing'],
       ['owned', 'export.kindOwned'],
       ['swap', 'export.kindSwap'],
+      ['list', 'export.kindList'],
     ].forEach(([v, k]) => exportKind.createEl('option', { text: t(k), attr: { value: v } }));
     exportKind.value = p.exportKind || 'missing';
     exportKind.onchange = () => {
@@ -156,6 +157,9 @@ export class EuroFiltersView extends ItemView {
       ['yearDesc', 'sort.yearDesc'],
       ['countryAsc', 'sort.countryAsc'],
       ['countryDesc', 'sort.countryDesc'],
+      ['addedDesc', 'sort.addedDesc'],
+      ['acquiredDesc', 'sort.acquiredDesc'],
+      ['changedDesc', 'sort.changedDesc'],
     ].forEach(([v, k]) => sort.createEl('option', { text: t(k), attr: { value: v } }));
     sort.value = state.sortMode || 'yearAsc';
     c.createDiv({ cls: 'twoeuro-sidebar-label', text: t('group.label') });

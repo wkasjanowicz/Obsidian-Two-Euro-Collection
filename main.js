@@ -164,6 +164,10 @@ var toNum = (v) => {
   const n = Number(s);
   return Number.isFinite(n) ? n : null;
 };
+function localDateTime(date) {
+  const pad = (n) => String(n).padStart(2, "0");
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
 function normalizeCoinTitle(value) {
   const title = tx(value).replace(/\s+/g, " ").trim();
   return title.replace(/^2\s*Euros?\b\.?/i, "2 Euro");
@@ -491,6 +495,9 @@ var BASE_LANGUAGE = {
   "sort.yearDesc": "Year: descending",
   "sort.countryAsc": "Country: ascending",
   "sort.countryDesc": "Country: descending",
+  "sort.addedDesc": "Recently added",
+  "sort.acquiredDesc": "Recently acquired",
+  "sort.changedDesc": "Recently changed",
   "coin.edit": "Edit coin",
   "coin.add": "Add coin",
   "coin.country": "Country",
@@ -650,6 +657,7 @@ var BASE_LANGUAGE = {
   "command.abort": "Stop the running synchronization or batch operation",
   "command.exportOwned": "Export owned coins (filtered range) to Markdown and CSV",
   "command.exportSwap": "Export coins for swap (filtered range) to Markdown and CSV",
+  "command.exportList": "Export coin list (filtered range) as a table to Markdown and CSV",
   "command.valueSnapshot": "Save collection value snapshot",
   "command.diagnostics": "Copy diagnostics for a bug report",
   "notice.valueSnapshot": "Collection value snapshot saved.",
@@ -673,6 +681,13 @@ var BASE_LANGUAGE = {
   "export.kindMissing": "Missing coins",
   "export.kindOwned": "Owned coins",
   "export.kindSwap": "Coins for swap",
+  "export.kindList": "Coin list (table)",
+  "export.titleList": "Coin list",
+  "export.fileList": "Coin list {date}",
+  "export.listColumns": "No.,Country,Motif,Mintage,Price paid,Owned",
+  "export.listCsvColumns": "No.,Year,Country,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity",
+  "export.listOwned": "Owned: {owned} / {total}",
+  "export.yes": "yes",
   "export.columnQuantity": "Quantity",
   "export.columnSpare": "Spare pieces",
   "settings.applyFolders": "Apply folder settings",
@@ -802,6 +817,9 @@ var pl_default = {
     "sort.yearDesc": "Rok: malejąco",
     "sort.countryAsc": "Kraj: rosnąco",
     "sort.countryDesc": "Kraj: malejąco",
+    "sort.addedDesc": "Ostatnio dodane",
+    "sort.acquiredDesc": "Ostatnio nabyte",
+    "sort.changedDesc": "Ostatnio zmienione",
     "coin.edit": "Edytuj monetę",
     "coin.add": "Dodaj monetę",
     "coin.country": "Kraj",
@@ -961,6 +979,7 @@ var pl_default = {
     "command.abort": "Przerwij trwającą synchronizację lub operację wsadową",
     "command.exportOwned": "Eksportuj posiadane monety (wybrany zakres) do Markdown i CSV",
     "command.exportSwap": "Eksportuj monety do wymiany (wybrany zakres) do Markdown i CSV",
+    "command.exportList": "Eksportuj listę monet (wybrany zakres) jako tabelę do Markdown i CSV",
     "command.valueSnapshot": "Zapisz migawkę wartości kolekcji",
     "command.diagnostics": "Skopiuj diagnostykę do zgłoszenia błędu",
     "notice.valueSnapshot": "Zapisano migawkę wartości kolekcji.",
@@ -984,6 +1003,13 @@ var pl_default = {
     "export.kindMissing": "Brakujące monety",
     "export.kindOwned": "Posiadane monety",
     "export.kindSwap": "Monety do wymiany",
+    "export.kindList": "Lista monet (tabela)",
+    "export.titleList": "Lista monet",
+    "export.fileList": "Lista monet {date}",
+    "export.listColumns": "Lp.,Kraj,Motyw,Nakład,Cena zapłacona,Mam",
+    "export.listCsvColumns": "Lp.,Rocznik,Kraj,Motyw,Mennica,Nakład,Cena zapłacona,Waluta,Mam,Liczba sztuk",
+    "export.listOwned": "Posiadane: {owned} / {total}",
+    "export.yes": "tak",
     "export.columnQuantity": "Liczba sztuk",
     "export.columnSpare": "Sztuk na wymianę",
     "settings.applyFolders": "Zastosuj ustawienia folderów",
@@ -1114,6 +1140,9 @@ var de_default = {
     "sort.yearDesc": "Jahr: absteigend",
     "sort.countryAsc": "Land: aufsteigend",
     "sort.countryDesc": "Land: absteigend",
+    "sort.addedDesc": "Zuletzt hinzugefügt",
+    "sort.acquiredDesc": "Zuletzt erworben",
+    "sort.changedDesc": "Zuletzt geändert",
     "coin.edit": "Münze bearbeiten",
     "coin.add": "Münze hinzufügen",
     "coin.country": "Land",
@@ -1273,6 +1302,7 @@ var de_default = {
     "command.abort": "Laufende Synchronisierung oder Stapelverarbeitung stoppen",
     "command.exportOwned": "Vorhandene Münzen (gefilterter Bereich) als Markdown und CSV exportieren",
     "command.exportSwap": "Münzen zum Tausch (gefilterter Bereich) als Markdown und CSV exportieren",
+    "command.exportList": "Münzliste (gefilterter Bereich) als Tabelle in Markdown und CSV exportieren",
     "command.valueSnapshot": "Momentaufnahme des Sammlungswerts speichern",
     "command.diagnostics": "Diagnosedaten für einen Fehlerbericht kopieren",
     "notice.valueSnapshot": "Momentaufnahme des Sammlungswerts gespeichert.",
@@ -1296,6 +1326,13 @@ var de_default = {
     "export.kindMissing": "Fehlende Münzen",
     "export.kindOwned": "Vorhandene Münzen",
     "export.kindSwap": "Münzen zum Tausch",
+    "export.kindList": "Münzliste (Tabelle)",
+    "export.titleList": "Münzliste",
+    "export.fileList": "Münzliste {date}",
+    "export.listColumns": "Nr.,Land,Motiv,Auflage,Kaufpreis,Vorhanden",
+    "export.listCsvColumns": "Nr.,Jahr,Land,Motiv,Prägestätte,Auflage,Kaufpreis,Währung,Vorhanden,Anzahl",
+    "export.listOwned": "Vorhanden: {owned} / {total}",
+    "export.yes": "ja",
     "export.columnQuantity": "Anzahl",
     "export.columnSpare": "Doppelte Stücke",
     "settings.applyFolders": "Ordnereinstellungen übernehmen",
@@ -1426,6 +1463,9 @@ var fr_default = {
     "sort.yearDesc": "Année : décroissante",
     "sort.countryAsc": "Pays : croissant",
     "sort.countryDesc": "Pays : décroissant",
+    "sort.addedDesc": "Ajoutées récemment",
+    "sort.acquiredDesc": "Acquises récemment",
+    "sort.changedDesc": "Modifiées récemment",
     "coin.edit": "Modifier la pièce",
     "coin.add": "Ajouter une pièce",
     "coin.country": "Pays",
@@ -1585,6 +1625,7 @@ var fr_default = {
     "command.abort": "Arrêter la synchronisation ou l’opération en cours",
     "command.exportOwned": "Exporter les pièces possédées (plage filtrée) en Markdown et CSV",
     "command.exportSwap": "Exporter les pièces à échanger (plage filtrée) en Markdown et CSV",
+    "command.exportList": "Exporter la liste des pièces (plage filtrée) en tableau Markdown et CSV",
     "command.valueSnapshot": "Enregistrer un instantané de la valeur de la collection",
     "command.diagnostics": "Copier le diagnostic pour un rapport de bogue",
     "notice.valueSnapshot": "Instantané de la valeur de la collection enregistré.",
@@ -1608,6 +1649,13 @@ var fr_default = {
     "export.kindMissing": "Pièces manquantes",
     "export.kindOwned": "Pièces possédées",
     "export.kindSwap": "Pièces à échanger",
+    "export.kindList": "Liste des pièces (tableau)",
+    "export.titleList": "Liste des pièces",
+    "export.fileList": "Liste des pièces {date}",
+    "export.listColumns": "N°,Pays,Motif,Tirage,Prix payé,Possédée",
+    "export.listCsvColumns": "N°,Année,Pays,Motif,Atelier,Tirage,Prix payé,Devise,Possédée,Quantité",
+    "export.listOwned": "Possédées : {owned} / {total}",
+    "export.yes": "oui",
     "export.columnQuantity": "Quantité",
     "export.columnSpare": "Exemplaires en double",
     "settings.applyFolders": "Appliquer les paramètres des dossiers",
@@ -1989,6 +2037,7 @@ var coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
+    fm.added = localDateTime(/* @__PURE__ */ new Date());
     const body = `---
 ${(0, import_obsidian4.stringifyYaml)(fm).trimEnd()}
 ---
@@ -2071,6 +2120,23 @@ ${embed}`);
   invalidateRows() {
     this._rowsCache = null;
   },
+  /*
+   * When a coin was added and last changed. "added" is written to new notes,
+   * so it survives copying or syncing the vault; older notes fall back to the
+   * file's creation time.
+   */
+  /**
+   * @param {import('obsidian').TFile} file
+   * @param {unknown} added
+   */
+  coinTimes(file, added) {
+    const stat = file.stat || { ctime: 0, mtime: 0 };
+    const parsed = Date.parse(tx(added));
+    return {
+      added: Number.isFinite(parsed) ? parsed : Number(stat.ctime) || 0,
+      changed: Number(stat.mtime) || 0
+    };
+  },
   readRows() {
     return this.filesInFolder(this.coins(), "md").map((file) => {
       const m = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
@@ -2093,6 +2159,7 @@ ${embed}`);
         numista_issue_id: tx(m.numista_issue_id),
         numista_url: tx(m.numista_url),
         mintage: m.mintage,
+        ...this.coinTimes(file, m.added),
         cover: tx(m.cover),
         cover_url: tx(m.cover_url),
         reference_year: tx(m.reference_year),
@@ -2233,7 +2300,8 @@ ${embed}`);
           /** @type {import('../types').NumistaValue[]} */
           fm.numismatic_values
         ) : cached.numismatic_values || [],
-        numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc
+        numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
+        ...this.coinTimes(file, fm.added ?? cached.added)
       }
     );
   }
@@ -4553,7 +4621,8 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
     [
       ["missing", "export.kindMissing"],
       ["owned", "export.kindOwned"],
-      ["swap", "export.kindSwap"]
+      ["swap", "export.kindSwap"],
+      ["list", "export.kindList"]
     ].forEach(([v, k]) => exportKind.createEl("option", { text: t(k), attr: { value: v } }));
     exportKind.value = p.exportKind || "missing";
     exportKind.onchange = () => {
@@ -4653,7 +4722,10 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
       ["yearAsc", "sort.yearAsc"],
       ["yearDesc", "sort.yearDesc"],
       ["countryAsc", "sort.countryAsc"],
-      ["countryDesc", "sort.countryDesc"]
+      ["countryDesc", "sort.countryDesc"],
+      ["addedDesc", "sort.addedDesc"],
+      ["acquiredDesc", "sort.acquiredDesc"],
+      ["changedDesc", "sort.changedDesc"]
     ].forEach(([v, k]) => sort.createEl("option", { text: t(k), attr: { value: v } }));
     sort.value = state.sortMode || "yearAsc";
     c.createDiv({ cls: "twoeuro-sidebar-label", text: t("group.label") });
@@ -4725,9 +4797,21 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
 
 // src/collection.js
 var compareText = (a, b, locale) => tx(a).localeCompare(tx(b), locale, { numeric: true, sensitivity: "base" });
+var acquiredAt = (row) => {
+  const time = Date.parse(tx(row.acquisition_date));
+  return Number.isFinite(time) ? time : -Infinity;
+};
+var compareNewest = (a, b) => {
+  const timeA = acquiredAt(a), timeB = acquiredAt(b);
+  if (timeA === timeB) return 0;
+  return timeB > timeA ? 1 : -1;
+};
 function sortRows(list, sortMode = "yearAsc", locale = "en") {
   return [...list].sort((a, b) => {
-    const yearA = Number(a.year) || 0, yearB = Number(b.year) || 0, countryCmp = compareText(a.country, b.country, locale), titleCmp = compareText(a.title, b.title, locale), mintCmp = compareText(a.mint_mark, b.mint_mark, locale);
+    const yearA = Number(a.year) || 0, yearB = Number(b.year) || 0, countryCmp = compareText(a.country, b.country, locale), titleCmp = compareText(a.title, b.title, locale), mintCmp = compareText(a.mint_mark, b.mint_mark, locale), byYear = yearA - yearB || countryCmp || titleCmp || mintCmp;
+    if (sortMode === "addedDesc") return (b.added || 0) - (a.added || 0) || byYear;
+    if (sortMode === "changedDesc") return (b.changed || 0) - (a.changed || 0) || byYear;
+    if (sortMode === "acquiredDesc") return compareNewest(a, b) || byYear;
     if (sortMode === "yearDesc") return yearB - yearA || countryCmp || titleCmp || mintCmp;
     if (sortMode === "countryAsc") return countryCmp || yearA - yearB || titleCmp || mintCmp;
     if (sortMode === "countryDesc") return -countryCmp || yearA - yearB || titleCmp || mintCmp;
@@ -4828,11 +4912,11 @@ function formatMoney(amount, currency, locale = "en") {
   return code ? `${number} ${currency}` : number;
 }
 function toCsv(header, records) {
-  const cell = (value) => {
+  const cell2 = (value) => {
     const text = asText(value);
     return /[",\r\n;]/.test(text) ? `"${text.replace(/"/g, '""')}"` : text;
   };
-  return [header, ...records].map((record) => record.map(cell).join(",")).join("\r\n") + "\r\n";
+  return [header, ...records].map((record) => record.map(cell2).join(",")).join("\r\n") + "\r\n";
 }
 function addValueSnapshot(history, stats, date, limit = 120) {
   const entry = {
@@ -5343,12 +5427,60 @@ var KINDS = {
   owned: { title: "export.titleOwned", file: "export.fileOwned" },
   swap: { title: "export.titleSwap", file: "export.fileSwap" }
 };
+var cell = (value) => tx(value).replace(/\s*\r?\n\s*/g, " ").replace(/\|/g, "\\|");
+var coinMotif = (title) => {
+  const inner = tx(title).replace(/^2\s*Euro\b\s*/i, "").replace(/^\((.*)\)$/, "$1").trim();
+  return inner || tx(title);
+};
 var exportMethods = {
   exportMissingCoins() {
     return this.exportCoinList("missing");
   },
   /*
-   * Writes a coin list (missing, owned or for swap) within the current
+   * Coins within the current country / year / type / search filters (the
+   * owned / missing / swap mode is left to the export) and a label for it.
+   */
+  exportScope() {
+    const state = this.getDashboardState();
+    const scopeState = {
+      ...state,
+      mode: ["commemorative", "national"].includes(state.mode) ? state.mode : "all"
+    };
+    const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : ""].concat(scopeState.mode !== "all" ? [this.t(`filter.${scopeState.mode}`)] : []).filter(Boolean);
+    return {
+      rows: this.filterRowsByState(this.getRows(), scopeState),
+      scope: scopeParts.length ? scopeParts.join(" · ") : this.t("export.scopeAll")
+    };
+  },
+  /*
+   * Writes the Markdown note and the CSV file next to each other in the
+   * collection folder (replacing an export from the same day) and opens the note.
+   */
+  /**
+   * @param {string} base
+   * @param {string} markdown
+   * @param {string} csv
+   * @param {number} count
+   */
+  async writeExport(base, markdown, csv, count) {
+    await this.ensureStructure();
+    const write = async (path, content) => {
+      const existing = this.app.vault.getAbstractFileByPath(path);
+      if (existing instanceof import_obsidian20.TFile) await this.app.vault.modify(existing, content);
+      else await this.app.vault.create(path, content);
+      return this.app.vault.getAbstractFileByPath(path);
+    };
+    const mdFile = await write(`${base}.md`, markdown);
+    await write(`${base}.csv`, `\uFEFF${csv}`);
+    const name = base.split("/").pop();
+    new import_obsidian20.Notice(this.t("notice.exportDone", { count, md: `${name}.md`, csv: `${name}.csv` }));
+    if (mdFile instanceof import_obsidian20.TFile && this.app.workspace.getLeaf)
+      await this.app.workspace.getLeaf(true).openFile(mdFile);
+    return { count, markdownPath: `${base}.md`, csvPath: `${base}.csv` };
+  },
+  /*
+   * Writes a coin list (missing, owned or for swap; "list" is the
+   * table of all coins, see exportCoinTable) within the current
    * country / year / type / search filters to a Markdown checklist and a CSV
    * file in the collection folder, then opens the Markdown note.
    */
@@ -5356,12 +5488,9 @@ var exportMethods = {
    * @param {string} [kind]
    */
   async exportCoinList(kind = "missing") {
+    if (kind === "list") return this.exportCoinTable();
     const config = KINDS[kind] || KINDS.missing;
-    const state = this.getDashboardState();
-    const scopeState = {
-      ...state,
-      mode: ["commemorative", "national"].includes(state.mode) ? state.mode : "all"
-    };
+    const { rows, scope } = this.exportScope();
     const locale = this.getLanguage() === "pl" ? "pl" : "en";
     const quantity = (row) => Math.max(1, Number(row.quantity) || 1);
     const selectors = {
@@ -5370,11 +5499,7 @@ var exportMethods = {
       swap: (row) => row.owned && quantity(row) > 1
     };
     const select = selectors[kind] || selectors.missing;
-    const items = sortRows(
-      this.filterRowsByState(this.getRows(), scopeState).filter(select),
-      "countryAsc",
-      locale
-    );
+    const items = sortRows(rows.filter(select), "countryAsc", locale);
     if (!items.length) {
       new import_obsidian20.Notice(this.t("notice.exportNone"));
       return null;
@@ -5382,8 +5507,6 @@ var exportMethods = {
     const pieces = (row) => kind === "swap" ? quantity(row) - 1 : kind === "owned" ? quantity(row) : null;
     const date = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
     const typeLabel = (row) => row.coin_type === "national" ? this.t("coin.national") : this.t("coin.commemorative");
-    const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : ""].concat(scopeState.mode !== "all" ? [this.t(`filter.${scopeState.mode}`)] : []).filter(Boolean);
-    const scope = scopeParts.length ? scopeParts.join(" · ") : this.t("export.scopeAll");
     const lines = [
       `# ${this.t(config.title)}`,
       "",
@@ -5425,23 +5548,85 @@ var exportMethods = {
         return record;
       })
     );
-    await this.ensureStructure();
     const base = this.join(this.root(), this.t(config.file, { date }));
-    const write = async (path, content) => {
-      const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian20.TFile) await this.app.vault.modify(existing, content);
-      else await this.app.vault.create(path, content);
-      return this.app.vault.getAbstractFileByPath(path);
+    return this.writeExport(base, markdown, csv, items.length);
+  },
+  /*
+   * A printable list of all coins in the filtered range, like a collector's
+   * checklist: one table per year with number, country, motif, mintage,
+   * price paid and whether the coin is owned. Obsidian can print the note
+   * or export it to PDF.
+   */
+  async exportCoinTable() {
+    const { rows, scope } = this.exportScope();
+    const locale = this.getLanguage() === "pl" ? "pl" : "en";
+    const items = sortRows(rows, "yearAsc", locale);
+    if (!items.length) {
+      new import_obsidian20.Notice(this.t("notice.exportNone"));
+      return null;
+    }
+    const date = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+    const numbers = new Intl.NumberFormat(locale);
+    const mintage = (row) => {
+      const value = toNum(row.mintage);
+      return value === null ? "" : numbers.format(value);
     };
-    const mdFile = await write(`${base}.md`, markdown);
-    await write(`${base}.csv`, `\uFEFF${csv}`);
-    const name = base.split("/").pop();
-    new import_obsidian20.Notice(
-      this.t("notice.exportDone", { count: items.length, md: `${name}.md`, csv: `${name}.csv` })
+    const price = (row) => {
+      const value = toNum(row.acquisition_price);
+      return value === null ? "" : formatMoney(value, row.acquisition_currency, locale);
+    };
+    const quantity = (row) => Math.max(1, Number(row.quantity) || 1);
+    const ownedMark = (row) => row.owned ? `✓${quantity(row) > 1 ? ` ×${quantity(row)}` : ""}` : "";
+    const motif = (row) => coinMotif(row.title) + (row.mint_mark ? ` · ${row.mint_mark}` : "");
+    const owned = items.filter((row) => row.owned).length;
+    const columns = this.t("export.listColumns").split(",");
+    const lines = [
+      `# ${this.t("export.titleList")}`,
+      "",
+      this.t("export.scope", { scope }),
+      this.t("export.generated", { date, count: items.length }),
+      this.t("export.listOwned", { owned, total: items.length })
+    ];
+    let number = 0;
+    let currentYear = null;
+    for (const row of items) {
+      if (row.year !== currentYear) {
+        currentYear = row.year;
+        const yearRows = items.filter((item) => item.year === currentYear);
+        const yearOwned = yearRows.filter((item) => item.owned).length;
+        lines.push(
+          "",
+          `## ${currentYear} (${yearOwned} / ${yearRows.length})`,
+          "",
+          `| ${columns.join(" | ")} |`,
+          // Number, mintage and price are right-aligned, the owned mark centred.
+          "| --: | --- | --- | --: | --: | :-: |"
+        );
+      }
+      number++;
+      lines.push(
+        `| ${[`${number}.`, row.country, motif(row), mintage(row), price(row), ownedMark(row)].map(cell).join(" | ")} |`
+      );
+    }
+    const markdown = `${lines.join("\n").replace(/^\n+/, "")}
+`;
+    const csv = toCsv(
+      this.t("export.listCsvColumns").split(","),
+      items.map((row, index) => [
+        index + 1,
+        row.year,
+        row.country,
+        coinMotif(row.title),
+        row.mint_mark,
+        toNum(row.mintage) ?? "",
+        toNum(row.acquisition_price) ?? "",
+        toNum(row.acquisition_price) === null ? "" : row.acquisition_currency,
+        row.owned ? this.t("export.yes") : "",
+        row.owned ? quantity(row) : ""
+      ])
     );
-    if (mdFile instanceof import_obsidian20.TFile && this.app.workspace.getLeaf)
-      await this.app.workspace.getLeaf(true).openFile(mdFile);
-    return { count: items.length, markdownPath: `${base}.md`, csvPath: `${base}.csv` };
+    const base = this.join(this.root(), this.t("export.fileList", { date }));
+    return this.writeExport(base, markdown, csv, items.length);
   }
 };
 
@@ -6228,6 +6413,11 @@ var lifecycleMethods = {
       id: "two-euro-export-swap",
       name: this.t("command.exportSwap"),
       callback: () => this.exportCoinList("swap")
+    });
+    this.addCommand({
+      id: "two-euro-export-list",
+      name: this.t("command.exportList"),
+      callback: () => this.exportCoinList("list")
     });
     this.addCommand({
       id: "two-euro-value-snapshot",

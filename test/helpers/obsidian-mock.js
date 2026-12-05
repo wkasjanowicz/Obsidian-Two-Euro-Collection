@@ -23,7 +23,11 @@ class TFile extends TAbstractFile {
   }
   get stat() {
     const data = this.vault.files.get(this.path);
-    return { size: typeof data === 'string' ? Buffer.byteLength(data) : data?.byteLength || 0 };
+    const times = this.vault.times.get(this.path) || { ctime: 0, mtime: 0 };
+    return {
+      size: typeof data === 'string' ? Buffer.byteLength(data) : data?.byteLength || 0,
+      ...times,
+    };
   }
 }
 class TFolder extends TAbstractFile {
@@ -107,6 +111,14 @@ const splitFrontmatter = (content) => {
 function createApp(initialFiles = {}) {
   const vault = {
     files: new Map(),
+    // Creation and modification times; a counter keeps their order exact in tests.
+    times: new Map(),
+    clock: 1_700_000_000_000,
+    touch(path) {
+      const now = ++this.clock;
+      const times = this.times.get(path);
+      this.times.set(path, { ctime: times ? times.ctime : now, mtime: now });
+    },
     folders: new Set(),
     trashed: [],
     handlers: {},
@@ -128,6 +140,7 @@ function createApp(initialFiles = {}) {
       path = normalizePath(path);
       this.addParents(path);
       this.files.set(path, data);
+      this.touch(path);
       return new TFile(this, path);
     },
     async create(path, data) {
@@ -147,10 +160,12 @@ function createApp(initialFiles = {}) {
     },
     async modify(file, data) {
       this.files.set(file.path, data);
+      this.touch(file.path);
     },
     async process(file, fn) {
       const next = fn(this.files.get(file.path));
       this.files.set(file.path, next);
+      this.touch(file.path);
       return next;
     },
     getResourcePath(file) {
@@ -204,6 +219,7 @@ function createApp(initialFiles = {}) {
           file.path,
           match ? head + content.slice(match[0].length) : `${head}\n${content}`
         );
+        vault.touch(file.path);
       },
       async renameFile(file, newPath) {
         newPath = normalizePath(newPath);
@@ -222,9 +238,12 @@ function createApp(initialFiles = {}) {
           return;
         }
         const data = vault.files.get(file.path);
+        const times = vault.times.get(file.path);
         vault.files.delete(file.path);
+        vault.times.delete(file.path);
         file.path = normalizePath(newPath);
         vault.write(file.path, data);
+        if (times) vault.times.set(file.path, { ...times });
       },
       async trashFile(file) {
         vault.files.delete(file.path);

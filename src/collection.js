@@ -15,6 +15,26 @@ const compareText = (a, b, locale) =>
   tx(a).localeCompare(tx(b), locale, { numeric: true, sensitivity: 'base' });
 
 /**
+ * Acquisition date as a timestamp; coins without a valid date sort last.
+ * @param {{ acquisition_date?: unknown }} row
+ */
+const acquiredAt = (row) => {
+  const time = Date.parse(tx(row.acquisition_date));
+  return Number.isFinite(time) ? time : -Infinity;
+};
+
+/**
+ * @param {{ acquisition_date?: unknown }} a
+ * @param {{ acquisition_date?: unknown }} b
+ */
+const compareNewest = (a, b) => {
+  const timeA = acquiredAt(a),
+    timeB = acquiredAt(b);
+  if (timeA === timeB) return 0;
+  return timeB > timeA ? 1 : -1;
+};
+
+/**
  * @template {import('./types').CoinRow} T
  * @param {T[]} list
  * @param {string} [sortMode]
@@ -27,7 +47,12 @@ export function sortRows(list, sortMode = 'yearAsc', locale = 'en') {
       yearB = Number(b.year) || 0,
       countryCmp = compareText(a.country, b.country, locale),
       titleCmp = compareText(a.title, b.title, locale),
-      mintCmp = compareText(a.mint_mark, b.mint_mark, locale);
+      mintCmp = compareText(a.mint_mark, b.mint_mark, locale),
+      byYear = yearA - yearB || countryCmp || titleCmp || mintCmp;
+    // History sorts: newest first; coins with the same time keep the year order.
+    if (sortMode === 'addedDesc') return (b.added || 0) - (a.added || 0) || byYear;
+    if (sortMode === 'changedDesc') return (b.changed || 0) - (a.changed || 0) || byYear;
+    if (sortMode === 'acquiredDesc') return compareNewest(a, b) || byYear;
     if (sortMode === 'yearDesc') return yearB - yearA || countryCmp || titleCmp || mintCmp;
     if (sortMode === 'countryAsc') return countryCmp || yearA - yearB || titleCmp || mintCmp;
     if (sortMode === 'countryDesc') return -countryCmp || yearA - yearB || titleCmp || mintCmp;

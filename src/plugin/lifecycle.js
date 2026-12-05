@@ -143,6 +143,11 @@ export const lifecycleMethods = {
       callback: () => this.exportCoinList('swap'),
     });
     this.addCommand({
+      id: 'two-euro-export-list',
+      name: this.t('command.exportList'),
+      callback: () => this.exportCoinList('list'),
+    });
+    this.addCommand({
       id: 'two-euro-value-snapshot',
       name: this.t('command.valueSnapshot'),
       callback: async () => {

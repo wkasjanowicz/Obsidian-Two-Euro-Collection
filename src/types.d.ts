@@ -126,6 +126,10 @@ export type CoinRow = {
   numista_issue_id: string;
   numista_url: string;
   mintage: unknown;
+  /** When the coin was added: the note's `added` property, else the file's creation time (ms). */
+  added: number;
+  /** When the note was last changed (ms). */
+  changed: number;
   cover: string;
   cover_url: string;
   reference_year: string;

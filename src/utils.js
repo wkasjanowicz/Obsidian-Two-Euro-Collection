@@ -83,6 +83,16 @@ export const toNum = (v) => {
 };
 
 /**
+ * Local date and time as Obsidian writes date-time properties: 2026-12-05T13:03.
+ * @param {Date} date
+ * @returns {string}
+ */
+export function localDateTime(date) {
+  const pad = (/** @type {number} */ n) => String(n).padStart(2, '0');
+  return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+}
+
+/**
  * @param {unknown} value
  * @returns {string}
  */

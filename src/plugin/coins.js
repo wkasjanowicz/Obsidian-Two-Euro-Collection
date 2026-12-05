@@ -1,5 +1,13 @@
 import { TFile, parseYaml, stringifyYaml } from 'obsidian';
-import { tx, clean, isTrue, toNum, normalizeCoinTitle, countryName } from '../utils.js';
+import {
+  tx,
+  clean,
+  isTrue,
+  toNum,
+  normalizeCoinTitle,
+  countryName,
+  localDateTime,
+} from '../utils.js';
 
 /**
  * Obsidian's parseYaml without the implicit `any`.
@@ -99,6 +107,8 @@ export const coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
+    // A new note records when the coin was added (local time, as Obsidian shows it).
+    fm.added = localDateTime(new Date());
     const body = `---\n${stringifyYaml(fm).trimEnd()}\n---\n\n# ${tx(fm.title)}\n\n${fm.cover ? `!${tx(fm.cover)}\n` : ''}`;
     return this.app.vault.create(await this.uniquePath(this.notePath(fm)), body);
   },
@@ -177,6 +187,24 @@ export const coinsMethods = {
   invalidateRows() {
     this._rowsCache = null;
   },
+  /*
+   * When a coin was added and last changed. "added" is written to new notes,
+   * so it survives copying or syncing the vault; older notes fall back to the
+   * file's creation time.
+   */
+  /**
+   * @param {import('obsidian').TFile} file
+   * @param {unknown} added
+   */
+  coinTimes(file, added) {
+    const stat = file.stat || { ctime: 0, mtime: 0 };
+    const parsed = Date.parse(tx(added));
+    return {
+      added: Number.isFinite(parsed) ? parsed : Number(stat.ctime) || 0,
+      changed: Number(stat.mtime) || 0,
+    };
+  },
+
   readRows() {
     return this.filesInFolder(this.coins(), 'md')
       .map((file) => {
@@ -201,6 +229,7 @@ export const coinsMethods = {
           numista_issue_id: tx(m.numista_issue_id),
           numista_url: tx(m.numista_url),
           mintage: m.mintage,
+          ...this.coinTimes(file, m.added),
           cover: tx(m.cover),
           cover_url: tx(m.cover_url),
           reference_year: tx(m.reference_year),
@@ -360,6 +389,7 @@ export const coinsMethods = {
         ? /** @type {import('../types').NumistaValue[]} */ (fm.numismatic_values)
         : cached.numismatic_values || [],
       numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
+      ...this.coinTimes(file, fm.added ?? cached.added),
     });
   },
 };
