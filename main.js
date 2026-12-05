@@ -503,8 +503,8 @@ var BASE_LANGUAGE = {
   "coin.country": "Country",
   "coin.year": "Year",
   "coin.title": "Title / design",
-  "coin.localTitle": "Title in your language",
-  "coin.localTitleDesc": "Shown instead of the Numista title when the plugin uses this language. Synchronization does not change it.",
+  "coin.customTitle": "Own title",
+  "coin.customTitleDesc": "Your name for the coin, e.g. in your language. Shown instead of the Numista title when the plugin is not in English. Synchronization does not change it.",
   "coin.type": "Type",
   "coin.national": "National",
   "coin.commemorative": "Commemorative",
@@ -827,8 +827,8 @@ var pl_default = {
     "coin.country": "Kraj",
     "coin.year": "Rok",
     "coin.title": "Tytuł / motyw",
-    "coin.localTitle": "Tytuł po polsku",
-    "coin.localTitleDesc": "Wyświetlany zamiast tytułu z Numista, gdy wtyczka działa po polsku. Synchronizacja go nie zmienia.",
+    "coin.customTitle": "Własna nazwa",
+    "coin.customTitleDesc": "Twoja nazwa monety, np. po polsku. Wyświetlana zamiast tytułu z Numista, gdy wtyczka nie działa po angielsku. Synchronizacja jej nie zmienia.",
     "coin.type": "Typ",
     "coin.national": "Narodowa",
     "coin.commemorative": "Okolicznościowa",
@@ -1152,8 +1152,8 @@ var de_default = {
     "coin.country": "Land",
     "coin.year": "Jahr",
     "coin.title": "Titel / Motiv",
-    "coin.localTitle": "Titel auf Deutsch",
-    "coin.localTitleDesc": "Wird statt des Numista-Titels angezeigt, wenn das Plugin Deutsch verwendet. Die Synchronisierung ändert ihn nicht.",
+    "coin.customTitle": "Eigener Titel",
+    "coin.customTitleDesc": "Dein Name für die Münze, z. B. auf Deutsch. Wird statt des Numista-Titels angezeigt, wenn das Plugin nicht auf Englisch ist. Die Synchronisierung ändert ihn nicht.",
     "coin.type": "Typ",
     "coin.national": "Umlaufmünze",
     "coin.commemorative": "Gedenkmünze",
@@ -1477,8 +1477,8 @@ var fr_default = {
     "coin.country": "Pays",
     "coin.year": "Année",
     "coin.title": "Titre / motif",
-    "coin.localTitle": "Titre en français",
-    "coin.localTitleDesc": "Affiché à la place du titre Numista lorsque le plugin est en français. La synchronisation ne le modifie pas.",
+    "coin.customTitle": "Titre personnel",
+    "coin.customTitleDesc": "Votre nom pour la pièce, par exemple en français. Affiché à la place du titre Numista lorsque le plugin n’est pas en anglais. La synchronisation ne le modifie pas.",
     "coin.type": "Type",
     "coin.national": "Courante",
     "coin.commemorative": "Commémorative",
@@ -2023,9 +2023,7 @@ var coinsMethods = {
       numismatic_value_unc: d.numismatic_value_unc ?? void 0
     };
     const managedKeys = Object.keys(fm);
-    const localTitles = {};
-    for (const [key, value] of Object.entries(d))
-      if (/^title_[a-z]{2}$/.test(key) && value !== void 0) localTitles[key] = tx(value);
+    const customTitle = d.title_custom === void 0 ? null : tx(d.title_custom);
     Object.keys(fm).forEach(
       (k) => (fm[k] === void 0 || fm[k] === null || fm[k] === "") && delete fm[k]
     );
@@ -2039,10 +2037,8 @@ var coinsMethods = {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
           }
-          for (const [key, value] of Object.entries(localTitles)) {
-            if (value) current[key] = value;
-            else delete current[key];
-          }
+          if (customTitle) current.title_custom = customTitle;
+          else if (customTitle !== null) delete current.title_custom;
         }
       );
       await this.app.vault.process(
@@ -2052,7 +2048,7 @@ var coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
-    for (const [key, value] of Object.entries(localTitles)) if (value) fm[key] = value;
+    if (customTitle) fm.title_custom = customTitle;
     fm.added = localDateTime(/* @__PURE__ */ new Date());
     const body = `---
 ${(0, import_obsidian4.stringifyYaml)(fm).trimEnd()}
@@ -2154,30 +2150,17 @@ ${embed}`);
     };
   },
   /*
-   * Titles in other languages: title_pl, title_de, … properties. They are
-   * written by the user (or imported) and never changed by synchronization.
+   * The title to show. title_custom is the user's own name for the coin,
+   * usually in their language (Numista titles are in English): it is shown
+   * whenever the interface is not in English. In English, and for coins
+   * without one, the Numista title is shown.
    */
   /**
-   * @param {Record<string, unknown>} frontmatter
-   * @returns {Record<string, string>}
-   */
-  localTitles(frontmatter) {
-    const titles = {};
-    for (const [key, value] of Object.entries(frontmatter || {})) {
-      const match = /^title_([a-z]{2})$/.exec(key);
-      if (match && tx(value)) titles[match[1]] = tx(value);
-    }
-    return titles;
-  },
-  /*
-   * The title to show: in the interface language when the coin has one,
-   * otherwise the Numista title.
-   */
-  /**
-   * @param {{ title?: unknown, local_titles?: Record<string, string> }} row
+   * @param {{ title?: unknown, title_custom?: unknown }} row
    */
   coinTitle(row) {
-    return tx(row.local_titles?.[this.getLanguage()]) || tx(row.title);
+    const custom = tx(row.title_custom);
+    return custom && this.getLanguage() !== "en" ? custom : tx(row.title);
   },
   readRows() {
     return this.filesInFolder(this.coins(), "md").map((file) => {
@@ -2202,7 +2185,7 @@ ${embed}`);
         numista_url: tx(m.numista_url),
         mintage: m.mintage,
         ...this.coinTimes(file, m.added),
-        local_titles: this.localTitles(m),
+        title_custom: tx(m.title_custom),
         cover: tx(m.cover),
         cover_url: tx(m.cover_url),
         reference_year: tx(m.reference_year),
@@ -2263,7 +2246,7 @@ ${embed}`);
     const q = (state.searchText || "").toLowerCase();
     if (q)
       list = list.filter(
-        (r) => [r.country, r.title, ...Object.values(r.local_titles || {}), r.year, r.mint_mark].join(" ").toLowerCase().includes(q)
+        (r) => [r.country, r.title, r.title_custom, r.year, r.mint_mark].join(" ").toLowerCase().includes(q)
       );
     return list;
   },
@@ -2345,7 +2328,7 @@ ${embed}`);
         ) : cached.numismatic_values || [],
         numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
         ...this.coinTimes(file, fm.added ?? cached.added),
-        local_titles: match ? this.localTitles(fm) : cached.local_titles || {}
+        title_custom: tx(match ? fm.title_custom : cached.title_custom)
       }
     );
   }
@@ -4382,12 +4365,7 @@ var CoinModal = class extends import_obsidian15.Modal {
     input("coin.country", "country");
     input("coin.year", "year");
     input("coin.title", "title");
-    const lang = p.getLanguage();
-    if (lang !== "en") {
-      const key = `title_${lang}`;
-      f[key] = tx(f.local_titles?.[lang]);
-      input("coin.localTitle", key, "", "coin.localTitleDesc");
-    }
+    input("coin.customTitle", "title_custom", "", "coin.customTitleDesc");
     new import_obsidian15.Setting(c).setName(t("coin.type")).addDropdown(
       (d) => d.addOption("commemorative", t("coin.commemorative")).addOption("national", t("coin.national")).setValue(f.coin_type || "commemorative").onChange((v) => {
         f.coin_type = v;
@@ -4485,12 +4463,7 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
     input("coin.country", "country");
     input("coin.year", "year");
     input("coin.title", "title");
-    const lang = p.getLanguage();
-    if (lang !== "en") {
-      const key = `title_${lang}`;
-      f[key] = tx(f.local_titles?.[lang]);
-      input("coin.localTitle", key, "", "coin.localTitleDesc");
-    }
+    input("coin.customTitle", "title_custom", "", "coin.customTitleDesc");
     new import_obsidian16.Setting(container).setName(t("coin.type")).addDropdown(
       (d) => d.addOption("commemorative", t("coin.commemorative")).addOption("national", t("coin.national")).setValue(f.coin_type || "commemorative").onChange((v) => f.coin_type = v)
     );

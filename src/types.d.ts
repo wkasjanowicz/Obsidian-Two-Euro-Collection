@@ -130,8 +130,8 @@ export type CoinRow = {
   added: number;
   /** When the note was last changed (ms). */
   changed: number;
-  /** Titles in other languages from the note's title_<language> properties, e.g. { pl: '...' }. */
-  local_titles: Record<string, string>;
+  /** The user's own name for the coin (title_custom), shown when the interface is not in English. */
+  title_custom: string;
   cover: string;
   cover_url: string;
   reference_year: string;

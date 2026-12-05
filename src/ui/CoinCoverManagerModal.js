@@ -49,13 +49,8 @@ export class CoinCoverManagerModal extends Modal {
     input('coin.country', 'country');
     input('coin.year', 'year');
     input('coin.title', 'title');
-    // The title in the interface language (title_pl, …), kept by synchronization.
-    const lang = p.getLanguage();
-    if (lang !== 'en') {
-      const key = `title_${lang}`;
-      f[key] = tx(f.local_titles?.[lang]);
-      input('coin.localTitle', key, '', 'coin.localTitleDesc');
-    }
+    // The user's own name for the coin, kept by synchronization.
+    input('coin.customTitle', 'title_custom', '', 'coin.customTitleDesc');
     new Setting(container).setName(t('coin.type')).addDropdown((d) =>
       d
         .addOption('commemorative', t('coin.commemorative'))
