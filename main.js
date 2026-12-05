@@ -684,8 +684,8 @@ var BASE_LANGUAGE = {
   "export.kindList": "Coin list (table)",
   "export.titleList": "Coin list",
   "export.fileList": "Coin list {date}",
-  "export.listColumns": "No.,Country,Motif,Mintage,Price paid,Owned",
-  "export.listCsvColumns": "No.,Year,Country,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity",
+  "export.listColumns": "No.,Country,Type,Motif,Mintage,Price paid ({currency}),Owned",
+  "export.listCsvColumns": "No.,Year,Country,Type,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity",
   "export.listOwned": "Owned: {owned} / {total}",
   "export.yes": "yes",
   "export.columnQuantity": "Quantity",
@@ -1006,8 +1006,8 @@ var pl_default = {
     "export.kindList": "Lista monet (tabela)",
     "export.titleList": "Lista monet",
     "export.fileList": "Lista monet {date}",
-    "export.listColumns": "Lp.,Kraj,Motyw,Nakład,Cena zapłacona,Mam",
-    "export.listCsvColumns": "Lp.,Rocznik,Kraj,Motyw,Mennica,Nakład,Cena zapłacona,Waluta,Mam,Liczba sztuk",
+    "export.listColumns": "Lp.,Kraj,Rodzaj,Motyw,Nakład,Cena zapłacona ({currency}),Mam",
+    "export.listCsvColumns": "Lp.,Rocznik,Kraj,Rodzaj,Motyw,Mennica,Nakład,Cena zapłacona,Waluta,Mam,Liczba sztuk",
     "export.listOwned": "Posiadane: {owned} / {total}",
     "export.yes": "tak",
     "export.columnQuantity": "Liczba sztuk",
@@ -1329,8 +1329,8 @@ var de_default = {
     "export.kindList": "Münzliste (Tabelle)",
     "export.titleList": "Münzliste",
     "export.fileList": "Münzliste {date}",
-    "export.listColumns": "Nr.,Land,Motiv,Auflage,Kaufpreis,Vorhanden",
-    "export.listCsvColumns": "Nr.,Jahr,Land,Motiv,Prägestätte,Auflage,Kaufpreis,Währung,Vorhanden,Anzahl",
+    "export.listColumns": "Nr.,Land,Art,Motiv,Auflage,Kaufpreis ({currency}),Vorhanden",
+    "export.listCsvColumns": "Nr.,Jahr,Land,Art,Motiv,Prägestätte,Auflage,Kaufpreis,Währung,Vorhanden,Anzahl",
     "export.listOwned": "Vorhanden: {owned} / {total}",
     "export.yes": "ja",
     "export.columnQuantity": "Anzahl",
@@ -1652,8 +1652,8 @@ var fr_default = {
     "export.kindList": "Liste des pièces (tableau)",
     "export.titleList": "Liste des pièces",
     "export.fileList": "Liste des pièces {date}",
-    "export.listColumns": "N°,Pays,Motif,Tirage,Prix payé,Possédée",
-    "export.listCsvColumns": "N°,Année,Pays,Motif,Atelier,Tirage,Prix payé,Devise,Possédée,Quantité",
+    "export.listColumns": "N°,Pays,Type,Motif,Tirage,Prix payé ({currency}),Possédée",
+    "export.listCsvColumns": "N°,Année,Pays,Type,Motif,Atelier,Tirage,Prix payé,Devise,Possédée,Quantité",
     "export.listOwned": "Possédées : {owned} / {total}",
     "export.yes": "oui",
     "export.columnQuantity": "Quantité",
@@ -5571,15 +5571,29 @@ var exportMethods = {
       const value = toNum(row.mintage);
       return value === null ? "" : numbers.format(value);
     };
+    const paid = (row) => row.owned ? toNum(row.acquisition_price) : null;
+    const currencyOf = (row) => tx(row.acquisition_currency).toUpperCase();
+    const currencies = /* @__PURE__ */ new Map();
+    for (const row of items)
+      if (paid(row) !== null && currencyOf(row))
+        currencies.set(currencyOf(row), (currencies.get(currencyOf(row)) || 0) + 1);
+    const listCurrency = [...currencies.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || tx(this.settings.defaultCurrency).toUpperCase() || "PLN";
+    const amounts2 = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2
+    });
     const price = (row) => {
-      const value = toNum(row.acquisition_price);
-      return value === null ? "" : formatMoney(value, row.acquisition_currency, locale);
+      const value = paid(row);
+      if (value === null) return "";
+      const currency = currencyOf(row);
+      return currency && currency !== listCurrency ? formatMoney(value, currency, locale) : amounts2.format(value);
     };
+    const typeLabel = (row) => row.coin_type === "national" ? this.t("coin.national") : this.t("coin.commemorative");
     const quantity = (row) => Math.max(1, Number(row.quantity) || 1);
     const ownedMark = (row) => row.owned ? `✓${quantity(row) > 1 ? ` ×${quantity(row)}` : ""}` : "";
     const motif = (row) => coinMotif(row.title) + (row.mint_mark ? ` · ${row.mint_mark}` : "");
     const owned = items.filter((row) => row.owned).length;
-    const columns = this.t("export.listColumns").split(",");
+    const columns = this.t("export.listColumns", { currency: listCurrency }).split(",");
     const lines = [
       `# ${this.t("export.titleList")}`,
       "",
@@ -5600,12 +5614,20 @@ var exportMethods = {
           "",
           `| ${columns.join(" | ")} |`,
           // Number, mintage and price are right-aligned, the owned mark centred.
-          "| --: | --- | --- | --: | --: | :-: |"
+          "| --: | --- | --- | --- | --: | --: | :-: |"
         );
       }
       number++;
       lines.push(
-        `| ${[`${number}.`, row.country, motif(row), mintage(row), price(row), ownedMark(row)].map(cell).join(" | ")} |`
+        `| ${[
+          `${number}.`,
+          row.country,
+          typeLabel(row),
+          motif(row),
+          mintage(row),
+          price(row),
+          ownedMark(row)
+        ].map(cell).join(" | ")} |`
       );
     }
     const markdown = `${lines.join("\n").replace(/^\n+/, "")}
@@ -5616,11 +5638,12 @@ var exportMethods = {
         index + 1,
         row.year,
         row.country,
+        typeLabel(row),
         coinMotif(row.title),
         row.mint_mark,
         toNum(row.mintage) ?? "",
-        toNum(row.acquisition_price) ?? "",
-        toNum(row.acquisition_price) === null ? "" : row.acquisition_currency,
+        paid(row) ?? "",
+        paid(row) === null ? "" : currencyOf(row),
         row.owned ? this.t("export.yes") : "",
         row.owned ? quantity(row) : ""
       ])

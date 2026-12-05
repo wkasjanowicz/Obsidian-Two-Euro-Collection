@@ -305,8 +305,9 @@ export const BASE_LANGUAGE = {
   'export.kindList': 'Coin list (table)',
   'export.titleList': 'Coin list',
   'export.fileList': 'Coin list {date}',
-  'export.listColumns': 'No.,Country,Motif,Mintage,Price paid,Owned',
-  'export.listCsvColumns': 'No.,Year,Country,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity',
+  'export.listColumns': 'No.,Country,Type,Motif,Mintage,Price paid ({currency}),Owned',
+  'export.listCsvColumns':
+    'No.,Year,Country,Type,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity',
   'export.listOwned': 'Owned: {owned} / {total}',
   'export.yes': 'yes',
   'export.columnQuantity': 'Quantity',

@@ -104,14 +104,20 @@ test('coin list table', async (t) => {
       year: '2004',
       title: '2 Euro (Olympic Games | Athens)',
       mintage: 35000000,
+      // A price left on a coin you do not have is not shown.
+      acquisition_price: 0,
+      acquisition_currency: 'PLN',
     }),
     '2 Euro/Coins/Germany/c.md': coinNote({
       country: 'Germany',
       year: '2006',
       title: '2 Euro (Holstentor)',
       mint_mark: 'A',
+      coin_type: 'national',
       owned: true,
       quantity: 1,
+      acquisition_price: 4,
+      acquisition_currency: 'EUR',
     }),
   };
 
@@ -124,27 +130,38 @@ test('coin list table', async (t) => {
     assert.match(md, /Posiadane: 2 \/ 3/);
     assert.match(md, /## 2004 \(1 \/ 2\)/);
     assert.match(md, /## 2006 \(1 \/ 1\)/);
-    assert.match(md, /\| Lp\. \| Kraj \| Motyw \| Nakład \| Cena zapłacona \| Mam \|/);
+    assert.match(
+      md,
+      /\| Lp\. \| Kraj \| Rodzaj \| Motyw \| Nakład \| Cena zapłacona \(PLN\) \| Mam \|/
+    );
     const lines = md.split('\n').filter((line) => /^\| \d+\. \|/.test(line));
     assert.equal(lines.length, 3, 'numbering runs over all years');
     assert.match(
       lines[0],
-      /^\| 1\. \| Finland \| EU enlargement \| 1\s000\s000 \| 12,50\szł \| ✓ ×2 \|$/
+      /^\| 1\. \| Finland \| Okolicznościowa \| EU enlargement \| 1\s000\s000 \| 12,50 \| ✓ ×2 \|$/
     );
     assert.match(
       lines[1],
-      /^\| 2\. \| Greece \| Olympic Games \\\| Athens \| 35\s000\s000 \| {2}\| {2}\|$/
+      /^\| 2\. \| Greece \| Okolicznościowa \| Olympic Games \\\| Athens \| 35\s000\s000 \| {2}\| {2}\|$/
     );
-    assert.match(lines[2], /^\| 3\. \| Germany \| Holstentor · A \| {2}\| {2}\| ✓ \|$/);
+    // A price in another currency than the header keeps its symbol.
+    assert.match(
+      lines[2],
+      /^\| 3\. \| Germany \| Narodowa \| Holstentor · A \| {2}\| 4,00\s€ \| ✓ \|$/
+    );
   });
 
   await t.test('the CSV has the same coins with year, mint and currency', async () => {
     const { plugin, vault } = await createPlugin({ files });
     const result = await plugin.exportCoinList('list');
     const csv = vault.files.get(result.csvPath).replace(/^﻿/, '').trim().split('\r\n');
-    assert.equal(csv[0], 'No.,Year,Country,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity');
-    assert.equal(csv[1], '1,2004,Finland,EU enlargement,,1000000,12.5,PLN,yes,2');
-    assert.equal(csv[3], '3,2006,Germany,Holstentor,A,,,,yes,1');
+    assert.equal(
+      csv[0],
+      'No.,Year,Country,Type,Motif,Mint,Mintage,Price paid,Currency,Owned,Quantity'
+    );
+    assert.equal(csv[1], '1,2004,Finland,Commemorative,EU enlargement,,1000000,12.5,PLN,yes,2');
+    assert.equal(csv[2], '2,2004,Greece,Commemorative,Olympic Games | Athens,,35000000,,,,');
+    assert.equal(csv[3], '3,2006,Germany,National,Holstentor,A,,4,EUR,yes,1');
   });
 
   await t.test('follows the country filter', async () => {
@@ -167,7 +184,7 @@ test('coin list table', async (t) => {
     });
     const result = await plugin.exportCoinList('list');
     const md = vault.files.get(result.markdownPath);
-    assert.match(md, /\| Italy \| Expo \(Milan\) \|/);
-    assert.match(md, /\| Italy \| Rome \|/);
+    assert.match(md, /\| Italy \| Commemorative \| Expo \(Milan\) \|/);
+    assert.match(md, /\| Italy \| Commemorative \| Rome \|/);
   });
 });

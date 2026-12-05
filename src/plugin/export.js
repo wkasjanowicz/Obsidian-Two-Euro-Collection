@@ -192,11 +192,41 @@ export const exportMethods = {
       const value = toNum(row.mintage);
       return value === null ? '' : numbers.format(value);
     };
+    /*
+     * The price paid matters only for coins you have; a price left on a
+     * missing coin (often a default 0) is not shown.
+     */
+    /** @param {CoinRow} row */
+    const paid = (row) => (row.owned ? toNum(row.acquisition_price) : null);
+    /** @param {CoinRow} row */
+    const currencyOf = (row) => tx(row.acquisition_currency).toUpperCase();
+    // The currency of most prices goes to the column header, so rows show plain amounts.
+    /** @type {Map<string, number>} */
+    const currencies = new Map();
+    for (const row of items)
+      if (paid(row) !== null && currencyOf(row))
+        currencies.set(currencyOf(row), (currencies.get(currencyOf(row)) || 0) + 1);
+    const listCurrency =
+      [...currencies.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] ||
+      tx(this.settings.defaultCurrency).toUpperCase() ||
+      'PLN';
+    const amounts = new Intl.NumberFormat(locale, {
+      minimumFractionDigits: 2,
+      maximumFractionDigits: 2,
+    });
     /** @param {CoinRow} row */
     const price = (row) => {
-      const value = toNum(row.acquisition_price);
-      return value === null ? '' : formatMoney(value, row.acquisition_currency, locale);
+      const value = paid(row);
+      if (value === null) return '';
+      const currency = currencyOf(row);
+      // A price in another currency keeps its own symbol.
+      return currency && currency !== listCurrency
+        ? formatMoney(value, currency, locale)
+        : amounts.format(value);
     };
+    /** @param {CoinRow} row */
+    const typeLabel = (row) =>
+      row.coin_type === 'national' ? this.t('coin.national') : this.t('coin.commemorative');
     /** @param {CoinRow} row */
     const quantity = (row) => Math.max(1, Number(row.quantity) || 1);
     /** @param {CoinRow} row */
@@ -206,7 +236,7 @@ export const exportMethods = {
     const motif = (row) => coinMotif(row.title) + (row.mint_mark ? ` · ${row.mint_mark}` : '');
 
     const owned = items.filter((row) => row.owned).length;
-    const columns = this.t('export.listColumns').split(',');
+    const columns = this.t('export.listColumns', { currency: listCurrency }).split(',');
     const lines = [
       `# ${this.t('export.titleList')}`,
       '',
@@ -227,12 +257,20 @@ export const exportMethods = {
           '',
           `| ${columns.join(' | ')} |`,
           // Number, mintage and price are right-aligned, the owned mark centred.
-          '| --: | --- | --- | --: | --: | :-: |'
+          '| --: | --- | --- | --- | --: | --: | :-: |'
         );
       }
       number++;
       lines.push(
-        `| ${[`${number}.`, row.country, motif(row), mintage(row), price(row), ownedMark(row)]
+        `| ${[
+          `${number}.`,
+          row.country,
+          typeLabel(row),
+          motif(row),
+          mintage(row),
+          price(row),
+          ownedMark(row),
+        ]
           .map(cell)
           .join(' | ')} |`
       );
@@ -245,11 +283,12 @@ export const exportMethods = {
         index + 1,
         row.year,
         row.country,
+        typeLabel(row),
         coinMotif(row.title),
         row.mint_mark,
         toNum(row.mintage) ?? '',
-        toNum(row.acquisition_price) ?? '',
-        toNum(row.acquisition_price) === null ? '' : row.acquisition_currency,
+        paid(row) ?? '',
+        paid(row) === null ? '' : currencyOf(row),
         row.owned ? this.t('export.yes') : '',
         row.owned ? quantity(row) : '',
       ])
