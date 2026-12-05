@@ -20,8 +20,10 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Rozpoznawanie monet dodanych ręcznie i łączenie ich z Numista zamiast tworzenia duplikatów.
 - Aktualizacja cen Numista na żądanie i historia wartości kolekcji.
 - Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), wydatki i monety do wymiany.
-- Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ i monety do wymiany.
-- Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown i pliku CSV.
+- Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ, monety do wymiany i kolor kropki okładki.
+- Sortowanie według roku, kraju lub historii: ostatnio dodane, ostatnio nabyte i ostatnio zmienione monety.
+- Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown oraz lista monet do druku (tabela dla każdego rocznika z nakładem, ceną zapłaconą i oznaczeniem posiadania); każda także jako plik CSV.
+- Własne nazwy monet (np. po polsku) wyświetlane zamiast angielskich tytułów z Numista.
 - Cotygodniowe sprawdzanie w Numiście nowych monet 2 euro, których nie ma jeszcze w kolekcji, z propozycją synchronizacji.
 - Widok kolekcji w Bazach (Bases) Obsidiana: galeria okładek i tabele wszystkich, brakujących, posiadanych monet i monet do wymiany.
 - Pobieranie okładek do vaulta; własne okładki, blokada okładki, okładki referencyjne i dane o autorze zdjęcia.
@@ -202,6 +204,7 @@ country: Finland
 year: '1999'
 coin_type: national
 title: 2 Euro (1st type, 1st map)
+title_custom: ''
 mint_mark: M
 owned: true
 quantity: 1
@@ -216,8 +219,11 @@ cover: '[[11 - Collections/2 Euro/Covers/Finland-1999-National-M.png]]'
 reference_year: '1999'
 cover_locked: true
 own_cover: false
+added: 2026-01-15T10:30
 ---
 ````
+
+`title_custom` to Twoja własna nazwa monety (zob. [Własne nazwy monet](#własne-nazwy-monet)); pole jest puste, jeśli jej nie ustawisz. `added` zapisuje moment utworzenia notatki i służy do sortowania **Ostatnio dodane**; notatki utworzone przed wersją 0.7.5 nie mają tego pola i używana jest data utworzenia pliku.
 
 Notatki można przeglądać i edytować bezpośrednio, ale bezpieczniej używać edytora wtyczki, ponieważ normalizuje on pola i odświeża dashboard.
 
@@ -266,7 +272,7 @@ Kropka w prawym górnym rogu obrazu opisuje stan okładki:
 - **Czerwona**: brakuje roku referencyjnego albo nie udało się odnaleźć wskazanej okładki referencyjnej.
 - **Niebieska**: używana jest własna, chroniona okładka.
 
-Kolory kropek opisują obraz i referencję. Nie oznaczają posiadania monety.
+Kolory kropek opisują obraz i referencję. Nie oznaczają posiadania monety. Aby wyświetlić tylko monety z kropką w jednym kolorze, użyj filtra **Kropka okładki** w panelu bocznym.
 
 ## Filtrowanie i sortowanie
 
@@ -280,14 +286,18 @@ Otwórz prawy panel poleceniem **2 Euro Collection: Otwórz panel kolekcji**. Do
 - **Brakujące**;
 - **Okolicznościowe**;
 - **Narodowe**;
-- **Do wymiany (2+)**: posiadane monety, których masz co najmniej dwie sztuki.
+- **Do wymiany (2+)**: posiadane monety, których masz co najmniej dwie sztuki;
+- **Kropka okładki**: monety, których [kropka na obrazie](#kolory-kropek-na-obrazach) jest zielona, pomarańczowa, czerwona lub niebieska.
 
 Dostępne sortowanie:
 
 - Rok: rosnąco;
 - Rok: malejąco;
 - Kraj: rosnąco;
-- Kraj: malejąco.
+- Kraj: malejąco;
+- **Ostatnio dodane**: najnowsze notatki monet na początku (pole `added`, a gdy go brak — data utworzenia pliku). Monety dodane jedną synchronizacją mają tę samą datę i zachowują kolejność według roku;
+- **Ostatnio nabyte**: według daty nabycia, od najnowszej; monety bez daty są na końcu;
+- **Ostatnio zmienione**: według ostatniej zmiany notatki, od najnowszej. Zmianą jest też aktualizacja cen i okładek z Numista.
 
 **Grupowanie** według kraju lub roku dodaje nagłówki z postępem każdej grupy (na przykład `France 34 / 41`). Kolejność grup idzie za kierunkiem sortowania.
 
@@ -318,6 +328,23 @@ W panelu bocznym wybierz **Brakujące monety**, **Posiadane monety** albo **Mone
 
 Lista do wymiany zawiera liczbę zapasowych sztuk, lista posiadanych — liczbę sztuk.
 
+### Lista monet (tabela)
+
+Wybierz **Lista monet (tabela)** i kliknij **Eksportuj listę** albo użyj polecenia **Eksportuj listę monet (wybrany zakres) jako tabelę do Markdown i CSV**. Lista obejmuje wszystkie monety z przefiltrowanego zakresu (posiadane i brakujące), jak drukowana lista kolekcjonera: osobna tabela dla każdego rocznika, z postępem rocznika w nagłówku, na przykład `2004 (2 / 6)`. Kolumny:
+
+| Lp. | Kraj | Rodzaj | Motyw | Nakład | Cena zapłacona (PLN) | Mam |
+| --: | --- | --- | --- | --: | --: | :-: |
+| 1. | Finland | Okolicznościowa | Rozszerzenie Unii Europejskiej o 10 nowych państw | 1 000 000 | 12,50 | ✓ |
+| 2. | Greece | Okolicznościowa | Igrzyska Olimpijskie w Atenach w 2004r. | 35 000 000 | 9,00 | ✓ ×3 |
+| 3. | Vatican | Okolicznościowa | 75-ta rocznica istnienia Państwa Watykańskiego | 85 000 | | |
+
+- numeracja biegnie przez wszystkie roczniki;
+- motyw to własna nazwa monety, gdy interfejs nie jest po angielsku (zob. [Własne nazwy monet](#własne-nazwy-monet)), a w przeciwnym razie tytuł z Numista bez otoczki „2 Euro (...)”; po nim dopisywana jest mennica, na przykład `Holstentor · A`;
+- cena zapłacona jest pokazywana tylko dla posiadanych monet. Waluta większości cen jest w nagłówku kolumny; cena w innej walucie zachowuje swój symbol, na przykład `4,00 €`;
+- **Mam** pokazuje ✓, a ×N, gdy masz więcej niż jedną sztukę.
+
+Aby wydrukować listę lub zapisać ją jako PDF, otwórz notatkę i użyj **Eksportuj do PDF** w Obsidianie. Plik CSV zawiera te same monety z osobnymi kolumnami rocznika, mennicy i waluty.
+
 ## Widok w Bazach (Bases)
 
 Polecenie **Otwórz kolekcję w Bazach (Bases)** (albo **Ustawienia → Widok w Bazach → Otwórz**) tworzy plik `.base` obok panelu kolekcji i go otwiera. [Bazy (Bases)](https://help.obsidian.md/bases) to wbudowany w Obsidiana widok notatek w formie bazy danych; plik zawiera:
@@ -338,6 +365,7 @@ Pola edytowalne:
 - Kraj;
 - Rok;
 - Tytuł / motyw;
+- Własna nazwa (`title_custom`, zob. [Własne nazwy monet](#własne-nazwy-monet));
 - Typ;
 - Mennica;
 - Mam tę monetę;
@@ -424,6 +452,12 @@ W prawym panelu lub ustawieniach wtyczki można wybrać:
 - **Deutsch**;
 - **Français**.
 
+### Własne nazwy monet
+
+Tytuły z Numista są po angielsku. Każda notatka monety ma pole `title_custom` na Twoją własną nazwę monety, na przykład po polsku; jest puste, dopóki go nie wypełnisz. Ustawisz je w edytorze monety (**Własna nazwa**) albo bezpośrednio w notatce.
+
+Gdy język interfejsu jest inny niż angielski, karty, lista monet i pozostałe eksportowane listy pokazują własną nazwę; po przełączeniu interfejsu na angielski znów widać tytuły z Numista. Monety bez własnej nazwy zawsze pokazują tytuł z Numista. Wyszukiwarka znajduje monety po obu nazwach. Synchronizacja z Numista nigdy nie zmienia ani nie usuwa pola `title_custom`.
+
 ### Foldery i domyślna waluta
 
 Nazwy folderów, nazwę notatki dashboardu i domyślną walutę zakupu ustawiasz w ustawieniach wtyczki. Zmiany folderów zatwierdzasz przyciskiem **Zastosuj ustawienia folderów**: istniejące monety, okładki i dashboard zostaną przeniesione w nowe miejsce, a odnośniki do okładek w notatkach monet — zaktualizowane.
@@ -441,6 +475,7 @@ Otwórz paletę poleceń i wyszukaj **2 Euro Collection**. Najważniejsze polece
 - Aktualizuj ceny Numista przefiltrowanych monet;
 - Pobierz brakujące okładki;
 - Eksportuj brakujące / posiadane / wymienne monety do Markdown i CSV;
+- Eksportuj listę monet (wybrany zakres) jako tabelę do Markdown i CSV;
 - Zapisz migawkę wartości kolekcji;
 - Przerwij trwającą synchronizację lub operację wsadową;
 - Usuń tło z okładki aktualnej monety;

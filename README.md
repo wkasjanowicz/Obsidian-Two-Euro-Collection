@@ -20,8 +20,10 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Recognizes coins you added manually and links them to Numista instead of creating duplicates.
 - Updates Numista prices on demand and keeps a history of the collection value.
 - Shows statistics: progress by country and year, collection value (UNC), money spent and coins for swap.
-- Groups the grid by country or year; filters by text, country, year, ownership, type and coins for swap.
-- Exports lists of missing, owned or swap coins to a Markdown checklist and a CSV file.
+- Groups the grid by country or year; filters by text, country, year, ownership, type, coins for swap and cover dot colour.
+- Sorts by year, country, or by history: recently added, recently acquired or recently changed coins.
+- Exports lists of missing, owned or swap coins to a Markdown checklist, and a printable coin list (a table per year with mintage, price paid and ownership); each also as a CSV file.
+- Own coin names (for example in your language) shown instead of the English Numista titles.
 - Checks Numista weekly for new 2 euro coins that are not in the collection yet and offers to synchronize them.
 - Creates an Obsidian Bases view of the collection: cover gallery and tables of all, missing, owned and swap coins.
 - Downloads coin covers into the vault; supports custom covers, cover locking, reference covers and photo attribution.
@@ -202,6 +204,7 @@ country: Finland
 year: '1999'
 coin_type: national
 title: 2 Euro (1st type, 1st map)
+title_custom: ''
 mint_mark: M
 owned: true
 quantity: 1
@@ -216,8 +219,11 @@ cover: '[[11 - Collections/2 Euro/Covers/Finland-1999-National-M.png]]'
 reference_year: '1999'
 cover_locked: true
 own_cover: false
+added: 2026-01-15T10:30
 ---
 ````
+
+`title_custom` is your own name for the coin (see [Own coin names](#own-coin-names)); it is empty when you have not set one. `added` records when the note was created and is used by the **Recently added** sorting; notes created before version 0.7.5 have no `added` and use the file's creation date instead.
 
 You may inspect or edit these notes directly, but using the plugin editor is safer because it normalizes fields and refreshes the dashboard.
 
@@ -266,7 +272,7 @@ The dot in the upper-right corner of a coin image describes the cover state:
 - **Red**: the reference year is missing or the requested reference image could not be resolved.
 - **Blue**: a custom cover is in use and protected.
 
-These dots indicate image/reference status. They do not indicate whether the coin is owned.
+These dots indicate image/reference status. They do not indicate whether the coin is owned. To show only coins with a dot of one colour, use the **Cover dot** filter in the side panel.
 
 ## Filtering and sorting
 
@@ -280,14 +286,18 @@ Open the right sidebar with **2 Euro Collection: Open collection panel**. The da
 - **Missing**;
 - **Commemorative**;
 - **National**;
-- **For swap (2+)**: owned coins you have at least two pieces of.
+- **For swap (2+)**: owned coins you have at least two pieces of;
+- **Cover dot**: coins whose [image indicator dot](#image-indicator-dots) is green, orange, red or blue.
 
 Available sorting modes:
 
 - Year: ascending;
 - Year: descending;
 - Country: ascending;
-- Country: descending.
+- Country: descending;
+- **Recently added**: newest coin notes first (the `added` property, otherwise the file's creation date). Coins added by one synchronization have the same date and keep the year order;
+- **Recently acquired**: by acquisition date, newest first; coins without a date come last;
+- **Recently changed**: by the last change of the note, newest first. Price and cover updates from Numista also count as changes.
 
 **Group by** country or year adds headings with the progress of each group (for example `France 34 / 41`). The group order follows the sort direction.
 
@@ -318,6 +328,23 @@ In the side panel choose **Missing coins**, **Owned coins** or **Coins for swap*
 
 The swap list includes the number of spare pieces, the owned list the quantity.
 
+### Coin list (table)
+
+Choose **Coin list (table)** and click **Export list**, or use the command **Export coin list (filtered range) as a table to Markdown and CSV**. It lists all coins in the filtered range (owned and missing), like a printed collector's checklist: one table per year, with the year's progress in the heading, for example `2004 (2 / 6)`. Columns:
+
+| No. | Country | Type | Motif | Mintage | Price paid (PLN) | Owned |
+| --: | --- | --- | --- | --: | --: | :-: |
+| 1. | Finland | Commemorative | Enlargement of the European Union | 1 000 000 | 12.50 | ✓ |
+| 2. | Greece | Commemorative | Olympic Games | 35 000 000 | 9.00 | ✓ ×3 |
+| 3. | Vatican | Commemorative | State anniversary | 85 000 | | |
+
+- numbering runs through all years;
+- the motif is the own coin name when the interface is not in English (see [Own coin names](#own-coin-names)), otherwise the Numista title without the "2 Euro (...)" wrapper; a mint mark is added after it, for example `Holstentor · A`;
+- the price paid is shown only for coins you own. The currency of most prices is in the column header; a price in another currency keeps its symbol, for example `4.00 €`;
+- **Owned** shows ✓, and ×N when you have more than one piece.
+
+To print the list or save it as PDF, open the note and use Obsidian's **Export to PDF**. The CSV file has the same coins with separate year, mint and currency columns.
+
 ## Bases view
 
 **Open collection in Bases** (command, or **Settings → Bases view → Open**) creates a `.base` file next to the dashboard and opens it. [Bases](https://help.obsidian.md/bases) is Obsidian's built-in database view of notes; the file contains:
@@ -338,6 +365,7 @@ Editable fields include:
 - Country;
 - Year;
 - Title / design;
+- Own title (`title_custom`, see [Own coin names](#own-coin-names));
 - Type;
 - Mint;
 - I own this coin;
@@ -424,6 +452,12 @@ In the right sidebar or plugin settings you can choose:
 - **Deutsch**;
 - **Français**.
 
+### Own coin names
+
+Numista titles are in English. Every coin note has a `title_custom` property for your own name of the coin, for example in your language; it is empty until you fill it in. Set it in the coin editor (**Own title**) or directly in the note.
+
+When the interface language is not English, the cards, the coin list and the other exported lists show the own name; switching the interface to English shows the Numista titles again. Coins without an own name always show the Numista title. The search finds coins by both names. Synchronization with Numista never changes or removes `title_custom`.
+
 ### Folders and default currency
 
 The folder names, the dashboard note name and the default purchase currency are set in the plugin settings. Folder changes are applied with **Apply folder settings**: existing coins, covers and the dashboard are moved to the new location and cover links in coin notes are updated.
@@ -441,6 +475,7 @@ Open the Command Palette and search for **2 Euro Collection**. Important command
 - Update Numista prices of filtered coins;
 - Download missing covers;
 - Export missing / owned / swap coins to Markdown and CSV;
+- Export coin list (filtered range) as a table to Markdown and CSV;
 - Save collection value snapshot;
 - Stop the running synchronization or batch operation;
 - Remove background from current coin cover;
