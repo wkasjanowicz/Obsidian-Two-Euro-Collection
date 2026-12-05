@@ -51,14 +51,30 @@ test('own coin title', async (t) => {
     assert.match(vault.files.get(path), /mintage: 90000/);
   });
 
-  await t.test('the editor changes or removes the own title', async () => {
+  await t.test('the editor changes the own title, clearing it leaves it empty', async () => {
     const { plugin, vault } = await createPlugin({ files: files(), language: 'pl' });
     const row = plugin.getRows()[0];
     await plugin.upsert({ ...row, title_custom: 'Rada Europy' }, row.file);
     assert.match(vault.files.get(path), /title_custom: Rada Europy/);
     plugin.invalidateRows();
     await plugin.upsert({ ...plugin.getRows()[0], title_custom: '' }, row.file);
-    assert.doesNotMatch(vault.files.get(path), /title_custom/);
+    assert.match(vault.files.get(path), /title_custom: ""/);
+  });
+
+  await t.test('synchronization adds an empty own title to an older note', async () => {
+    const older = '2 Euro/Coins/Malta/old.md';
+    const { plugin, vault } = await createPlugin({
+      files: { [older]: coinNote({ country: 'Malta', year: '2020', title: 'Old' }) },
+    });
+    const row = plugin.getRows()[0];
+    await plugin.upsert({ country: 'Malta', year: '2020', title: 'Old', mintage: 5 }, row.file);
+    assert.match(vault.files.get(older), /title_custom: ""/);
+  });
+
+  await t.test('a new coin note has an own title right after the title', async () => {
+    const { plugin, vault } = await createPlugin();
+    const file = await plugin.upsert({ country: 'Malta', year: '2025', title: 'Mdina' }, null);
+    assert.match(vault.files.get(file.path), /\ntitle: Mdina\ntitle_custom: ""\n/);
   });
 
   await t.test('a new coin can be saved with an own title', async () => {

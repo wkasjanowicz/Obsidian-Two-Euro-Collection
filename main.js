@@ -2037,8 +2037,9 @@ var coinsMethods = {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
           }
-          if (customTitle) current.title_custom = customTitle;
-          else if (customTitle !== null) delete current.title_custom;
+          if (customTitle !== null) current.title_custom = customTitle;
+          else if (!Object.prototype.hasOwnProperty.call(current, "title_custom"))
+            current.title_custom = "";
         }
       );
       await this.app.vault.process(
@@ -2048,7 +2049,13 @@ var coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
-    if (customTitle) fm.title_custom = customTitle;
+    const ordered = {};
+    for (const [key, value] of Object.entries(fm)) {
+      ordered[key] = value;
+      if (key === "title") ordered.title_custom = customTitle || "";
+    }
+    Object.keys(fm).forEach((key) => delete fm[key]);
+    Object.assign(fm, ordered);
     fm.added = localDateTime(/* @__PURE__ */ new Date());
     const body = `---
 ${(0, import_obsidian4.stringifyYaml)(fm).trimEnd()}

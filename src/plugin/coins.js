@@ -83,8 +83,9 @@ export const coinsMethods = {
     };
     const managedKeys = Object.keys(fm);
     /*
-     * title_custom (the user's own name for the coin) is written only when
-     * the form sends it (empty removes it); synchronization never sends it.
+     * title_custom (the user's own name for the coin) is in every coin note,
+     * empty when there is none. It is changed only when the form sends it;
+     * synchronization never sends it, it only adds an empty one if missing.
      */
     const customTitle = d.title_custom === undefined ? null : tx(d.title_custom);
     Object.keys(fm).forEach(
@@ -104,8 +105,9 @@ export const coinsMethods = {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
           }
-          if (customTitle) current.title_custom = customTitle;
-          else if (customTitle !== null) delete current.title_custom;
+          if (customTitle !== null) current.title_custom = customTitle;
+          else if (!Object.prototype.hasOwnProperty.call(current, 'title_custom'))
+            current.title_custom = '';
         }
       );
       await this.app.vault.process(file, (content) =>
@@ -114,7 +116,15 @@ export const coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
-    if (customTitle) fm.title_custom = customTitle;
+    // title_custom goes right after the title, so the two names are side by side.
+    /** @type {Record<string, unknown>} */
+    const ordered = {};
+    for (const [key, value] of Object.entries(fm)) {
+      ordered[key] = value;
+      if (key === 'title') ordered.title_custom = customTitle || '';
+    }
+    Object.keys(fm).forEach((key) => delete fm[key]);
+    Object.assign(fm, ordered);
     // A new note records when the coin was added (local time, as Obsidian shows it).
     fm.added = localDateTime(new Date());
     const body = `---\n${stringifyYaml(fm).trimEnd()}\n---\n\n# ${tx(fm.title)}\n\n${fm.cover ? `!${tx(fm.cover)}\n` : ''}`;
