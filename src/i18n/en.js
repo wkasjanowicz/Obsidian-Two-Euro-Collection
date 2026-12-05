@@ -95,6 +95,9 @@ export const BASE_LANGUAGE = {
   'coin.country': 'Country',
   'coin.year': 'Year',
   'coin.title': 'Title / design',
+  'coin.localTitle': 'Title in your language',
+  'coin.localTitleDesc':
+    'Shown instead of the Numista title when the plugin uses this language. Synchronization does not change it.',
   'coin.type': 'Type',
   'coin.national': 'National',
   'coin.commemorative': 'Commemorative',

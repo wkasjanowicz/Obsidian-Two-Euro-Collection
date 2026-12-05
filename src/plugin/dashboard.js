@@ -393,7 +393,7 @@ export const dashboardMethods = {
   renderCoinCard(grid, r, referenceCoverIndex) {
     const card = grid.createDiv({
       cls: `twoeuro-card ${r.owned ? 'is-owned' : 'is-missing'} ${(this.selectedCoinPaths || new Set()).has(r.file.path) ? 'is-selected' : ''}`,
-      attr: { tabindex: '0', 'aria-label': `${r.country} ${r.year} ${r.title}` },
+      attr: { tabindex: '0', 'aria-label': `${r.country} ${r.year} ${this.coinTitle(r)}` },
     });
     const selectWrap = card.createDiv({ cls: 'twoeuro-card-select' }),
       selectBox = selectWrap.createEl('input', {
@@ -432,20 +432,20 @@ export const dashboardMethods = {
       cover.createEl('img', {
         attr: {
           src,
-          alt: r.title,
+          alt: this.coinTitle(r),
           // Load covers only when the card scrolls into view (faster on large collections).
           loading: 'lazy',
           decoding: 'async',
           title:
             coverResolution.usesReference && coverResolution.source
               ? this.t('image.reference', { year: coverResolution.source.year })
-              : r.title,
+              : this.coinTitle(r),
         },
       });
     else cover.createDiv({ cls: 'twoeuro-placeholder', text: '2 €' });
     const info = card.createDiv({ cls: 'twoeuro-info' });
     info.createDiv({ cls: 'twoeuro-country', text: r.country });
-    info.createDiv({ cls: 'twoeuro-title', text: r.title });
+    info.createDiv({ cls: 'twoeuro-title', text: this.coinTitle(r) });
     info.createDiv({
       cls: 'twoeuro-meta',
       text: `${r.year} · ${r.coin_type === 'national' ? this.t('coin.national') : this.t('coin.commemorative')}${r.mint_mark ? ` · ${r.mint_mark}` : ''}`,

@@ -90,6 +90,8 @@
     "coin.country": "Kraj",
     "coin.year": "Rok",
     "coin.title": "Tytuł / motyw",
+    "coin.localTitle": "Tytuł po polsku",
+    "coin.localTitleDesc": "Wyświetlany zamiast tytułu z Numista, gdy wtyczka działa po polsku. Synchronizacja go nie zmienia.",
     "coin.type": "Typ",
     "coin.national": "Narodowa",
     "coin.commemorative": "Okolicznościowa",

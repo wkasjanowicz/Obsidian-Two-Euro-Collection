@@ -138,7 +138,7 @@ export const exportMethods = {
         const count = items.filter((item) => item.country === currentCountry).length;
         lines.push(`## ${currentCountry} (${count})`, '');
       }
-      const parts = [row.year, row.title, typeLabel(row)];
+      const parts = [row.year, this.coinTitle(row), typeLabel(row)];
       if (row.mint_mark) parts.push(row.mint_mark);
       if (pieces(row) !== null) parts.push(`×${pieces(row)}`);
       const link = row.numista_url ? ` · [Numista](${row.numista_url})` : '';
@@ -233,7 +233,8 @@ export const exportMethods = {
     const ownedMark = (row) =>
       row.owned ? `✓${quantity(row) > 1 ? ` ×${quantity(row)}` : ''}` : '';
     /** @param {CoinRow} row */
-    const motif = (row) => coinMotif(row.title) + (row.mint_mark ? ` · ${row.mint_mark}` : '');
+    const motif = (row) =>
+      coinMotif(this.coinTitle(row)) + (row.mint_mark ? ` · ${row.mint_mark}` : '');
 
     const owned = items.filter((row) => row.owned).length;
     const columns = this.t('export.listColumns', { currency: listCurrency }).split(',');
@@ -284,7 +285,7 @@ export const exportMethods = {
         row.year,
         row.country,
         typeLabel(row),
-        coinMotif(row.title),
+        coinMotif(this.coinTitle(row)),
         row.mint_mark,
         toNum(row.mintage) ?? '',
         paid(row) ?? '',

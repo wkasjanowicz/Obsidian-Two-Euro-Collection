@@ -82,6 +82,14 @@ export const coinsMethods = {
       numismatic_value_unc: d.numismatic_value_unc ?? undefined,
     };
     const managedKeys = Object.keys(fm);
+    /*
+     * title_<language> fields are written only when the form sends them
+     * (an empty one removes the property); synchronization never sends them.
+     */
+    /** @type {Record<string, string>} */
+    const localTitles = {};
+    for (const [key, value] of Object.entries(d))
+      if (/^title_[a-z]{2}$/.test(key) && value !== undefined) localTitles[key] = tx(value);
     Object.keys(fm).forEach(
       (k) => (fm[k] === undefined || fm[k] === null || fm[k] === '') && delete fm[k]
     );
@@ -99,6 +107,10 @@ export const coinsMethods = {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
           }
+          for (const [key, value] of Object.entries(localTitles)) {
+            if (value) current[key] = value;
+            else delete current[key];
+          }
         }
       );
       await this.app.vault.process(file, (content) =>
@@ -107,6 +119,7 @@ export const coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
+    for (const [key, value] of Object.entries(localTitles)) if (value) fm[key] = value;
     // A new note records when the coin was added (local time, as Obsidian shows it).
     fm.added = localDateTime(new Date());
     const body = `---\n${stringifyYaml(fm).trimEnd()}\n---\n\n# ${tx(fm.title)}\n\n${fm.cover ? `!${tx(fm.cover)}\n` : ''}`;
@@ -205,6 +218,35 @@ export const coinsMethods = {
     };
   },
 
+  /*
+   * Titles in other languages: title_pl, title_de, … properties. They are
+   * written by the user (or imported) and never changed by synchronization.
+   */
+  /**
+   * @param {Record<string, unknown>} frontmatter
+   * @returns {Record<string, string>}
+   */
+  localTitles(frontmatter) {
+    /** @type {Record<string, string>} */
+    const titles = {};
+    for (const [key, value] of Object.entries(frontmatter || {})) {
+      const match = /^title_([a-z]{2})$/.exec(key);
+      if (match && tx(value)) titles[match[1]] = tx(value);
+    }
+    return titles;
+  },
+
+  /*
+   * The title to show: in the interface language when the coin has one,
+   * otherwise the Numista title.
+   */
+  /**
+   * @param {{ title?: unknown, local_titles?: Record<string, string> }} row
+   */
+  coinTitle(row) {
+    return tx(row.local_titles?.[this.getLanguage()]) || tx(row.title);
+  },
+
   readRows() {
     return this.filesInFolder(this.coins(), 'md')
       .map((file) => {
@@ -230,6 +272,7 @@ export const coinsMethods = {
           numista_url: tx(m.numista_url),
           mintage: m.mintage,
           ...this.coinTimes(file, m.added),
+          local_titles: this.localTitles(m),
           cover: tx(m.cover),
           cover_url: tx(m.cover_url),
           reference_year: tx(m.reference_year),
@@ -302,7 +345,10 @@ export const coinsMethods = {
     const q = (state.searchText || '').toLowerCase();
     if (q)
       list = list.filter((r) =>
-        [r.country, r.title, r.year, r.mint_mark].join(' ').toLowerCase().includes(q)
+        [r.country, r.title, ...Object.values(r.local_titles || {}), r.year, r.mint_mark]
+          .join(' ')
+          .toLowerCase()
+          .includes(q)
       );
     return list;
   },
@@ -390,6 +436,7 @@ export const coinsMethods = {
         : cached.numismatic_values || [],
       numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
       ...this.coinTimes(file, fm.added ?? cached.added),
+      local_titles: match ? this.localTitles(fm) : cached.local_titles || {},
     });
   },
 };

@@ -503,6 +503,8 @@ var BASE_LANGUAGE = {
   "coin.country": "Country",
   "coin.year": "Year",
   "coin.title": "Title / design",
+  "coin.localTitle": "Title in your language",
+  "coin.localTitleDesc": "Shown instead of the Numista title when the plugin uses this language. Synchronization does not change it.",
   "coin.type": "Type",
   "coin.national": "National",
   "coin.commemorative": "Commemorative",
@@ -825,6 +827,8 @@ var pl_default = {
     "coin.country": "Kraj",
     "coin.year": "Rok",
     "coin.title": "Tytuł / motyw",
+    "coin.localTitle": "Tytuł po polsku",
+    "coin.localTitleDesc": "Wyświetlany zamiast tytułu z Numista, gdy wtyczka działa po polsku. Synchronizacja go nie zmienia.",
     "coin.type": "Typ",
     "coin.national": "Narodowa",
     "coin.commemorative": "Okolicznościowa",
@@ -1148,6 +1152,8 @@ var de_default = {
     "coin.country": "Land",
     "coin.year": "Jahr",
     "coin.title": "Titel / Motiv",
+    "coin.localTitle": "Titel auf Deutsch",
+    "coin.localTitleDesc": "Wird statt des Numista-Titels angezeigt, wenn das Plugin Deutsch verwendet. Die Synchronisierung ändert ihn nicht.",
     "coin.type": "Typ",
     "coin.national": "Umlaufmünze",
     "coin.commemorative": "Gedenkmünze",
@@ -1471,6 +1477,8 @@ var fr_default = {
     "coin.country": "Pays",
     "coin.year": "Année",
     "coin.title": "Titre / motif",
+    "coin.localTitle": "Titre en français",
+    "coin.localTitleDesc": "Affiché à la place du titre Numista lorsque le plugin est en français. La synchronisation ne le modifie pas.",
     "coin.type": "Type",
     "coin.national": "Courante",
     "coin.commemorative": "Commémorative",
@@ -2015,6 +2023,9 @@ var coinsMethods = {
       numismatic_value_unc: d.numismatic_value_unc ?? void 0
     };
     const managedKeys = Object.keys(fm);
+    const localTitles = {};
+    for (const [key, value] of Object.entries(d))
+      if (/^title_[a-z]{2}$/.test(key) && value !== void 0) localTitles[key] = tx(value);
     Object.keys(fm).forEach(
       (k) => (fm[k] === void 0 || fm[k] === null || fm[k] === "") && delete fm[k]
     );
@@ -2028,6 +2039,10 @@ var coinsMethods = {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
           }
+          for (const [key, value] of Object.entries(localTitles)) {
+            if (value) current[key] = value;
+            else delete current[key];
+          }
         }
       );
       await this.app.vault.process(
@@ -2037,6 +2052,7 @@ var coinsMethods = {
       if (options.rename) await this.renameCoinFile(file, fm);
       return file;
     }
+    for (const [key, value] of Object.entries(localTitles)) if (value) fm[key] = value;
     fm.added = localDateTime(/* @__PURE__ */ new Date());
     const body = `---
 ${(0, import_obsidian4.stringifyYaml)(fm).trimEnd()}
@@ -2137,6 +2153,32 @@ ${embed}`);
       changed: Number(stat.mtime) || 0
     };
   },
+  /*
+   * Titles in other languages: title_pl, title_de, … properties. They are
+   * written by the user (or imported) and never changed by synchronization.
+   */
+  /**
+   * @param {Record<string, unknown>} frontmatter
+   * @returns {Record<string, string>}
+   */
+  localTitles(frontmatter) {
+    const titles = {};
+    for (const [key, value] of Object.entries(frontmatter || {})) {
+      const match = /^title_([a-z]{2})$/.exec(key);
+      if (match && tx(value)) titles[match[1]] = tx(value);
+    }
+    return titles;
+  },
+  /*
+   * The title to show: in the interface language when the coin has one,
+   * otherwise the Numista title.
+   */
+  /**
+   * @param {{ title?: unknown, local_titles?: Record<string, string> }} row
+   */
+  coinTitle(row) {
+    return tx(row.local_titles?.[this.getLanguage()]) || tx(row.title);
+  },
   readRows() {
     return this.filesInFolder(this.coins(), "md").map((file) => {
       const m = this.app.metadataCache.getFileCache(file)?.frontmatter || {};
@@ -2160,6 +2202,7 @@ ${embed}`);
         numista_url: tx(m.numista_url),
         mintage: m.mintage,
         ...this.coinTimes(file, m.added),
+        local_titles: this.localTitles(m),
         cover: tx(m.cover),
         cover_url: tx(m.cover_url),
         reference_year: tx(m.reference_year),
@@ -2220,7 +2263,7 @@ ${embed}`);
     const q = (state.searchText || "").toLowerCase();
     if (q)
       list = list.filter(
-        (r) => [r.country, r.title, r.year, r.mint_mark].join(" ").toLowerCase().includes(q)
+        (r) => [r.country, r.title, ...Object.values(r.local_titles || {}), r.year, r.mint_mark].join(" ").toLowerCase().includes(q)
       );
     return list;
   },
@@ -2301,7 +2344,8 @@ ${embed}`);
           fm.numismatic_values
         ) : cached.numismatic_values || [],
         numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
-        ...this.coinTimes(file, fm.added ?? cached.added)
+        ...this.coinTimes(file, fm.added ?? cached.added),
+        local_titles: match ? this.localTitles(fm) : cached.local_titles || {}
       }
     );
   }
@@ -4338,6 +4382,12 @@ var CoinModal = class extends import_obsidian15.Modal {
     input("coin.country", "country");
     input("coin.year", "year");
     input("coin.title", "title");
+    const lang = p.getLanguage();
+    if (lang !== "en") {
+      const key = `title_${lang}`;
+      f[key] = tx(f.local_titles?.[lang]);
+      input("coin.localTitle", key, "", "coin.localTitleDesc");
+    }
     new import_obsidian15.Setting(c).setName(t("coin.type")).addDropdown(
       (d) => d.addOption("commemorative", t("coin.commemorative")).addOption("national", t("coin.national")).setValue(f.coin_type || "commemorative").onChange((v) => {
         f.coin_type = v;
@@ -4435,6 +4485,12 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
     input("coin.country", "country");
     input("coin.year", "year");
     input("coin.title", "title");
+    const lang = p.getLanguage();
+    if (lang !== "en") {
+      const key = `title_${lang}`;
+      f[key] = tx(f.local_titles?.[lang]);
+      input("coin.localTitle", key, "", "coin.localTitleDesc");
+    }
     new import_obsidian16.Setting(container).setName(t("coin.type")).addDropdown(
       (d) => d.addOption("commemorative", t("coin.commemorative")).addOption("national", t("coin.national")).setValue(f.coin_type || "commemorative").onChange((v) => f.coin_type = v)
     );
@@ -5265,7 +5321,7 @@ var dashboardMethods = {
   renderCoinCard(grid, r, referenceCoverIndex) {
     const card = grid.createDiv({
       cls: `twoeuro-card ${r.owned ? "is-owned" : "is-missing"} ${(this.selectedCoinPaths || /* @__PURE__ */ new Set()).has(r.file.path) ? "is-selected" : ""}`,
-      attr: { tabindex: "0", "aria-label": `${r.country} ${r.year} ${r.title}` }
+      attr: { tabindex: "0", "aria-label": `${r.country} ${r.year} ${this.coinTitle(r)}` }
     });
     const selectWrap = card.createDiv({ cls: "twoeuro-card-select" }), selectBox = selectWrap.createEl("input", {
       attr: { type: "checkbox", "aria-label": this.t("sidebar.selected", { count: 1 }) }
@@ -5300,17 +5356,17 @@ var dashboardMethods = {
       cover.createEl("img", {
         attr: {
           src,
-          alt: r.title,
+          alt: this.coinTitle(r),
           // Load covers only when the card scrolls into view (faster on large collections).
           loading: "lazy",
           decoding: "async",
-          title: coverResolution.usesReference && coverResolution.source ? this.t("image.reference", { year: coverResolution.source.year }) : r.title
+          title: coverResolution.usesReference && coverResolution.source ? this.t("image.reference", { year: coverResolution.source.year }) : this.coinTitle(r)
         }
       });
     else cover.createDiv({ cls: "twoeuro-placeholder", text: "2 €" });
     const info = card.createDiv({ cls: "twoeuro-info" });
     info.createDiv({ cls: "twoeuro-country", text: r.country });
-    info.createDiv({ cls: "twoeuro-title", text: r.title });
+    info.createDiv({ cls: "twoeuro-title", text: this.coinTitle(r) });
     info.createDiv({
       cls: "twoeuro-meta",
       text: `${r.year} · ${r.coin_type === "national" ? this.t("coin.national") : this.t("coin.commemorative")}${r.mint_mark ? ` · ${r.mint_mark}` : ""}`
@@ -5521,7 +5577,7 @@ var exportMethods = {
         const count = items.filter((item) => item.country === currentCountry).length;
         lines.push(`## ${currentCountry} (${count})`, "");
       }
-      const parts = [row.year, row.title, typeLabel(row)];
+      const parts = [row.year, this.coinTitle(row), typeLabel(row)];
       if (row.mint_mark) parts.push(row.mint_mark);
       if (pieces(row) !== null) parts.push(`×${pieces(row)}`);
       const link = row.numista_url ? ` · [Numista](${row.numista_url})` : "";
@@ -5591,7 +5647,7 @@ var exportMethods = {
     const typeLabel = (row) => row.coin_type === "national" ? this.t("coin.national") : this.t("coin.commemorative");
     const quantity = (row) => Math.max(1, Number(row.quantity) || 1);
     const ownedMark = (row) => row.owned ? `✓${quantity(row) > 1 ? ` ×${quantity(row)}` : ""}` : "";
-    const motif = (row) => coinMotif(row.title) + (row.mint_mark ? ` · ${row.mint_mark}` : "");
+    const motif = (row) => coinMotif(this.coinTitle(row)) + (row.mint_mark ? ` · ${row.mint_mark}` : "");
     const owned = items.filter((row) => row.owned).length;
     const columns = this.t("export.listColumns", { currency: listCurrency }).split(",");
     const lines = [
@@ -5639,7 +5695,7 @@ var exportMethods = {
         row.year,
         row.country,
         typeLabel(row),
-        coinMotif(row.title),
+        coinMotif(this.coinTitle(row)),
         row.mint_mark,
         toNum(row.mintage) ?? "",
         paid(row) ?? "",

@@ -58,6 +58,13 @@ export class CoinModal extends Modal {
     input('coin.country', 'country');
     input('coin.year', 'year');
     input('coin.title', 'title');
+    // The title in the interface language (title_pl, …), kept by synchronization.
+    const lang = p.getLanguage();
+    if (lang !== 'en') {
+      const key = `title_${lang}`;
+      f[key] = tx(f.local_titles?.[lang]);
+      input('coin.localTitle', key, '', 'coin.localTitleDesc');
+    }
     new Setting(c).setName(t('coin.type')).addDropdown((d) =>
       d
         .addOption('commemorative', t('coin.commemorative'))
