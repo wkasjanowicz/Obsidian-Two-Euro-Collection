@@ -33,7 +33,7 @@
     "sharp": "^0.35.5",
     "topojson-client": "3.1.0",
     "topojson-simplify": "3.0.3",
-    "typescript": "^5.9.3",
+    "typescript": "^7.0.2",
     "typescript-eslint": "^8.70.1",
     "world-atlas": "2.0.2",
     "yaml": "^2.9.1"
