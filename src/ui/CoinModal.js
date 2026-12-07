@@ -124,6 +124,7 @@ export class CoinModal extends Modal {
     new Setting(c)
       .setName(t('coin.notes'))
       .addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => (f.notes = v)));
+    p.renderChangeLog(c, this.row);
     const actions = c.createDiv({ cls: 'twoeuro-actions' });
     actions.createEl('button', { text: t('action.cancel') }).onclick = () => this.close();
     actions.createEl('button', { text: t('action.save'), cls: 'mod-cta' }).onclick = async () => {
@@ -131,7 +132,7 @@ export class CoinModal extends Modal {
         new Notice(t('error.required'));
         return;
       }
-      await p.upsert(f, this.row && this.row.file, { rename: true });
+      await p.upsert(f, this.row && this.row.file, { rename: true, log: true });
       await p.refreshDashboards();
       new Notice(t('notice.saved'));
       this.close();

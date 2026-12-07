@@ -20,6 +20,7 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Rozpoznawanie monet dodanych ręcznie i łączenie ich z Numista zamiast tworzenia duplikatów.
 - Aktualizacja cen Numista na żądanie i historia wartości kolekcji.
 - Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), wydatki i monety do wymiany oraz mapa Europy pokolorowana według postępu w każdym kraju.
+- Wspólne emisje wszystkich krajów strefy euro (2007, 2009, 2012, 2015, 2022) z postępem kraj po kraju.
 - Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ, monety do wymiany i kolor kropki okładki.
 - Sortowanie według roku, kraju lub historii: ostatnio dodane, ostatnio nabyte i ostatnio zmienione monety.
 - Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown oraz lista monet do druku (tabela dla każdego rocznika z nakładem, ceną zapłaconą i oznaczeniem posiadania); każda także jako plik CSV.
@@ -28,7 +29,7 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Widok kolekcji w Bazach (Bases) Obsidiana: galeria okładek i tabele wszystkich, brakujących, posiadanych monet i monet do wymiany.
 - Pobieranie okładek do vaulta; własne okładki, blokada okładki, okładki referencyjne i dane o autorze zdjęcia.
 - Usuwanie tła ze zdjęć (białego, czarnego lub dowolnego jednolitego) i zapis okładek w lekkim formacie WebP.
-- Oznaczanie posiadania, liczby sztuk, daty i ceny zakupu za sztukę, waluty, stanu oraz uwag.
+- Oznaczanie posiadania, liczby sztuk, daty i ceny zakupu za sztukę, waluty, stanu oraz uwag, z historią zmian każdej monety.
 - Zaznaczanie wielu monet, duplikowanie, usuwanie i przetwarzanie obrazów.
 - Interfejs po polsku, angielsku, niemiecku i francusku.
 - Obsługa desktopu i telefonu.
@@ -220,10 +221,15 @@ reference_year: '1999'
 cover_locked: true
 own_cover: false
 added: 2026-01-15T10:30
+change_log:
+  - date: 2026-01-15T10:32
+    field: owned
+    from: false
+    to: true
 ---
 ````
 
-`title_custom` to Twoja własna nazwa monety (zob. [Własne nazwy monet](#własne-nazwy-monet)); pole jest puste, jeśli jej nie ustawisz. `added` zapisuje moment utworzenia notatki i służy do sortowania **Ostatnio dodane**; notatki utworzone przed wersją 0.7.5 nie mają tego pola i używana jest data utworzenia pliku.
+`title_custom` to Twoja własna nazwa monety (zob. [Własne nazwy monet](#własne-nazwy-monet)); pole jest puste, jeśli jej nie ustawisz. `added` zapisuje moment utworzenia notatki i służy do sortowania **Ostatnio dodane**; notatki utworzone przed wersją 0.7.5 nie mają tego pola i używana jest data utworzenia pliku. `change_log` to lista zmian wprowadzonych w edytorach (zob. [Historia zmian](#historia-zmian)).
 
 Notatki można przeglądać i edytować bezpośrednio, ale bezpieczniej używać edytora wtyczki, ponieważ normalizuje on pola i odświeża dashboard.
 
@@ -318,6 +324,18 @@ Rozwiń **Statystyki** nad siatką. Wszystkie liczby dotyczą monet pasujących 
 - postęp **według kraju** i **według roku** z paskami postępu;
 - **mapa postępu** Europy: każdy kraj strefy euro jest pokolorowany od jasnego odcienia (nic nie posiadasz) do pełnej zieleni (komplet), kraje bez monet w filtrach są szare. Andora, Monako, San Marino, Watykan, Malta i Luksemburg mają też kropki, łatwiejsze do kliknięcia. Najedź na kraj, aby zobaczyć `posiadane / wszystkie (procent)`; kliknij, aby pokazać tylko jego monety, kliknij ponownie, aby pokazać wszystkie kraje. Mapa uwzględnia wszystkie filtry poza krajem, więc po kliknięciu jednego kraju pozostałe nadal są widoczne.
 
+### Wspólne emisje
+
+Pod statystykami zwijana sekcja **Wspólne emisje** pokazuje monety okolicznościowe wydane przez wszystkie kraje strefy euro z tym samym wzorem: 2007 Traktaty Rzymskie, 2009 Unia Gospodarcza i Walutowa, 2012 10 lat banknotów i monet euro, 2015 Flaga Unii Europejskiej i 2022 Program Erasmus. Moneta należy do wspólnej emisji, gdy zgadzają się jej rok i tytuł z Numista; uczestnikami są kraje, które mają monetę tej emisji w Twojej kolekcji.
+
+Dla każdej emisji widać `posiadane / wszystkie kraje`, pasek postępu i etykietę każdego kraju:
+
+- zielona ✓: masz wszystkie monety tego kraju z tej emisji;
+- pomarańczowa ✓ z licznikiem, np. `Germany 4/5`: masz część mennic lub wariantów;
+- szara ○: brak.
+
+Kliknij etykietę, aby otworzyć edytor pierwszej brakującej monety tego kraju i zaznaczyć **Mam tę monetę**. Sekcja zawsze obejmuje całą kolekcję, niezależnie od filtrów, i pamięta, czy jest rozwinięta.
+
 **Historia wartości** zapisuje jedną migawkę całej kolekcji dziennie. Migawka zapisuje się automatycznie po **Aktualizuj ceny** albo ręcznie poleceniem **Zapisz migawkę wartości kolekcji**.
 
 ## Eksport list
@@ -383,6 +401,16 @@ Pola edytowalne:
 - Licencja zdjęcia.
 
 Pole wartości numizmatycznej jest tylko do odczytu, ponieważ jest uzupełniane z Numista.
+
+### Historia zmian
+
+Oba edytory pokazują zwijaną sekcję **Historia zmian** z tym, co i kiedy zmieniono, od najnowszych, np. `Mam tę monetę: nie → tak` albo `Cena zakupu (za sztukę): — → 12.5`. Historia jest zapisywana w notatce we właściwości `change_log` (30 najnowszych wpisów) i obejmuje:
+
+- zmiany zapisane w edytorach monety (posiadanie, liczba sztuk, dane zakupu, stan, nazwy, typ, mennica, ustawienia okładki; w przypadku uwag tylko fakt zmiany);
+- dodanie monety w edytorze;
+- zmiany okładki: usunięcie tła, styl katalogowy, wczytanie własnego obrazu.
+
+Synchronizacja z Numista i aktualizacja cen nie są zapisywane. **Cofnij zmianę** przywraca notatkę razem z jej wcześniejszą historią.
 
 ### Filtr podpowiedzi roku referencyjnego
 

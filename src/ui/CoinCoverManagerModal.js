@@ -132,7 +132,7 @@ export class CoinCoverManagerModal extends Modal {
       if (!clean(this.form.country) || !tx(this.form.year) || !clean(this.form.title))
         throw new Error(t('error.required'));
       await p.snapshotCoinState(fresh);
-      await p.upsert(this.form, fresh.file, { rename: true });
+      await p.upsert(this.form, fresh.file, { rename: true, log: true });
       await p.refreshDashboards();
     };
     /** @param {() => Promise<unknown>} fn */
@@ -219,6 +219,7 @@ export class CoinCoverManagerModal extends Modal {
         new Notice(ok ? t('coverManager.undoDone') : t('coverManager.noUndo'));
       });
     history.createEl('button', { text: t('coverManager.close') }).onclick = () => this.close();
+    p.renderChangeLog(left, fresh);
     return Promise.resolve();
   }
   onClose() {

@@ -329,6 +329,25 @@
     "bases.viewAll": "Alle Münzen",
     "bases.viewMissing": "Fehlend",
     "bases.viewOwned": "Vorhanden",
-    "bases.viewSwap": "Zum Tausch"
+    "bases.viewSwap": "Zum Tausch",
+    "joint.title": "Gemeinschaftsausgaben ({complete} von {total} vollständig)",
+    "joint.scope": "Münzen, die alle Euro-Länder mit gleichem Motiv ausgegeben haben. Ganze Sammlung, ohne Filter. Klicke auf ein Land, um seine Münze zu öffnen.",
+    "joint.countries": "{owned} / {total} Länder",
+    "joint.issue.rome": "Römische Verträge",
+    "joint.issue.emu": "Wirtschafts- und Währungsunion",
+    "joint.issue.cash": "10 Jahre Euro-Bargeld",
+    "joint.issue.flag": "Europaflagge",
+    "joint.issue.erasmus": "Erasmus-Programm",
+    "joint.chip.owned": "{country}: vorhanden",
+    "joint.chip.partial": "{country}: einige Prägestätten oder Varianten fehlen",
+    "joint.chip.missing": "{country}: fehlt, klicken, um die Münze zu öffnen",
+    "changeLog.title": "Änderungsverlauf ({count})",
+    "changeLog.created": "Münze hinzugefügt",
+    "changeLog.changed": "geändert",
+    "changeLog.yes": "ja",
+    "changeLog.no": "nein",
+    "changeLog.cover.background": "Bild: Hintergrund entfernt",
+    "changeLog.cover.catalog": "Bild: Katalogstil",
+    "changeLog.cover.own": "Bild: eigenes Bild geladen"
   }
 }

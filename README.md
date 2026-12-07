@@ -20,6 +20,7 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Recognizes coins you added manually and links them to Numista instead of creating duplicates.
 - Updates Numista prices on demand and keeps a history of the collection value.
 - Shows statistics: progress by country and year, collection value (UNC), money spent and coins for swap, and a map of Europe shaded by the progress of each country.
+- Tracks the joint issues of all euro countries (2007, 2009, 2012, 2015, 2022) country by country.
 - Groups the grid by country or year; filters by text, country, year, ownership, type, coins for swap and cover dot colour.
 - Sorts by year, country, or by history: recently added, recently acquired or recently changed coins.
 - Exports lists of missing, owned or swap coins to a Markdown checklist, and a printable coin list (a table per year with mintage, price paid and ownership); each also as a CSV file.
@@ -28,7 +29,7 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Creates an Obsidian Bases view of the collection: cover gallery and tables of all, missing, owned and swap coins.
 - Downloads coin covers into the vault; supports custom covers, cover locking, reference covers and photo attribution.
 - Removes image backgrounds (white, black or any uniform colour) and saves covers as compact WebP images.
-- Tracks ownership, quantity, acquisition date, price per piece, currency, condition and notes.
+- Tracks ownership, quantity, acquisition date, price per piece, currency, condition and notes, with a change history of each coin.
 - Supports batch selection, duplication, deletion and image processing.
 - Interface in English, Polish, German and French.
 - Works on desktop and mobile.
@@ -220,10 +221,15 @@ reference_year: '1999'
 cover_locked: true
 own_cover: false
 added: 2026-01-15T10:30
+change_log:
+  - date: 2026-01-15T10:32
+    field: owned
+    from: false
+    to: true
 ---
 ````
 
-`title_custom` is your own name for the coin (see [Own coin names](#own-coin-names)); it is empty when you have not set one. `added` records when the note was created and is used by the **Recently added** sorting; notes created before version 0.7.5 have no `added` and use the file's creation date instead.
+`title_custom` is your own name for the coin (see [Own coin names](#own-coin-names)); it is empty when you have not set one. `added` records when the note was created and is used by the **Recently added** sorting; notes created before version 0.7.5 have no `added` and use the file's creation date instead. `change_log` lists the changes you made in the editors (see [Change history](#change-history)).
 
 You may inspect or edit these notes directly, but using the plugin editor is safer because it normalizes fields and refreshes the dashboard.
 
@@ -318,6 +324,18 @@ Expand **Statistics** above the grid. All figures are calculated for the coins m
 - progress **by country** and **by year** with progress bars;
 - a **progress map** of Europe: each euro country is shaded from a light tint (nothing owned) to full green (complete), countries without coins in the filters are grey. Andorra, Monaco, San Marino, the Vatican, Malta and Luxembourg are also shown as dots, which are easier to click. Hover a country to see `owned / total (percent)`; click it to show only its coins, click it again to show all countries. The map uses all filters except the country, so the other countries stay visible after clicking one.
 
+### Joint issues
+
+Below the statistics, the folded **Joint issues** section lists the commemorative coins issued by all euro countries with the same design: 2007 Treaty of Rome, 2009 Economic and Monetary Union, 2012 ten years of euro cash, 2015 EU flag and 2022 Erasmus programme. A coin belongs to a joint issue when its year and its Numista title match; the participants are the countries that have a coin of that issue in your collection.
+
+For each issue you see `owned / total countries`, a progress bar and a chip per country:
+
+- green ✓: you own all of the country's coins of the issue;
+- orange ✓ with a count, e.g. `Germany 4/5`: you own some mints or variants;
+- grey ○: missing.
+
+Click a chip to open the editor of that country's first missing coin and tick **I own this coin**. The section always covers the whole collection, whatever the filters, and remembers whether it is open.
+
 The **value history** stores one snapshot of the whole collection per day. A snapshot is saved automatically after **Update prices**, or manually with the command **Save collection value snapshot**.
 
 ## Exporting lists
@@ -383,6 +401,16 @@ Editable fields include:
 - Photo license.
 
 The numismatic value field is read-only because it is populated from Numista.
+
+### Change history
+
+Both editors show a folded **Change history** section with what you changed and when, newest first, for example `I own this coin: no → yes` or `Acquisition price (per piece): — → 12.5`. It is kept in the note as the `change_log` property (the 30 newest entries) and records:
+
+- changes saved in the coin editors (ownership, quantity, acquisition data, condition, names, type, mint, cover settings; for notes only the fact that they changed);
+- adding a coin in the editor;
+- cover changes: background removed, catalog style, own image loaded.
+
+Synchronization with Numista and price updates are not recorded. **Undo change** restores the note together with its earlier history.
 
 ### Reference-year editing filter
 

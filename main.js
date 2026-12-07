@@ -742,7 +742,26 @@ var BASE_LANGUAGE = {
   "bases.viewAll": "All coins",
   "bases.viewMissing": "Missing",
   "bases.viewOwned": "Owned",
-  "bases.viewSwap": "For swap"
+  "bases.viewSwap": "For swap",
+  "joint.title": "Joint issues ({complete} of {total} complete)",
+  "joint.scope": "Coins issued by all euro countries with the same design. Whole collection, filters not applied. Click a country to open its coin.",
+  "joint.countries": "{owned} / {total} countries",
+  "joint.issue.rome": "Treaty of Rome",
+  "joint.issue.emu": "Economic and Monetary Union",
+  "joint.issue.cash": "10 years of euro cash",
+  "joint.issue.flag": "EU flag",
+  "joint.issue.erasmus": "Erasmus programme",
+  "joint.chip.owned": "{country}: owned",
+  "joint.chip.partial": "{country}: some mints or variants missing",
+  "joint.chip.missing": "{country}: missing, click to open the coin",
+  "changeLog.title": "Change history ({count})",
+  "changeLog.created": "Coin added",
+  "changeLog.changed": "changed",
+  "changeLog.yes": "yes",
+  "changeLog.no": "no",
+  "changeLog.cover.background": "Cover: background removed",
+  "changeLog.cover.catalog": "Cover: catalog style",
+  "changeLog.cover.own": "Cover: own image loaded"
 };
 
 // Languages/pl.json
@@ -1077,7 +1096,26 @@ var pl_default = {
     "bases.viewAll": "Wszystkie monety",
     "bases.viewMissing": "Brakujące",
     "bases.viewOwned": "Posiadane",
-    "bases.viewSwap": "Do wymiany"
+    "bases.viewSwap": "Do wymiany",
+    "joint.title": "Wspólne emisje (kompletne: {complete} z {total})",
+    "joint.scope": "Monety wydane przez wszystkie kraje strefy euro z tym samym wzorem. Cała kolekcja, bez filtrów. Kliknij kraj, aby otworzyć jego monetę.",
+    "joint.countries": "{owned} / {total} krajów",
+    "joint.issue.rome": "Traktaty Rzymskie",
+    "joint.issue.emu": "Unia Gospodarcza i Walutowa",
+    "joint.issue.cash": "10 lat banknotów i monet euro",
+    "joint.issue.flag": "Flaga Unii Europejskiej",
+    "joint.issue.erasmus": "Program Erasmus",
+    "joint.chip.owned": "{country}: posiadana",
+    "joint.chip.partial": "{country}: brakuje części mennic lub wariantów",
+    "joint.chip.missing": "{country}: brak, kliknij, aby otworzyć monetę",
+    "changeLog.title": "Historia zmian ({count})",
+    "changeLog.created": "Dodano monetę",
+    "changeLog.changed": "zmieniono",
+    "changeLog.yes": "tak",
+    "changeLog.no": "nie",
+    "changeLog.cover.background": "Okładka: usunięto tło",
+    "changeLog.cover.catalog": "Okładka: styl katalogowy",
+    "changeLog.cover.own": "Okładka: wczytano własny obraz"
   }
 };
 
@@ -1413,7 +1451,26 @@ var de_default = {
     "bases.viewAll": "Alle Münzen",
     "bases.viewMissing": "Fehlend",
     "bases.viewOwned": "Vorhanden",
-    "bases.viewSwap": "Zum Tausch"
+    "bases.viewSwap": "Zum Tausch",
+    "joint.title": "Gemeinschaftsausgaben ({complete} von {total} vollständig)",
+    "joint.scope": "Münzen, die alle Euro-Länder mit gleichem Motiv ausgegeben haben. Ganze Sammlung, ohne Filter. Klicke auf ein Land, um seine Münze zu öffnen.",
+    "joint.countries": "{owned} / {total} Länder",
+    "joint.issue.rome": "Römische Verträge",
+    "joint.issue.emu": "Wirtschafts- und Währungsunion",
+    "joint.issue.cash": "10 Jahre Euro-Bargeld",
+    "joint.issue.flag": "Europaflagge",
+    "joint.issue.erasmus": "Erasmus-Programm",
+    "joint.chip.owned": "{country}: vorhanden",
+    "joint.chip.partial": "{country}: einige Prägestätten oder Varianten fehlen",
+    "joint.chip.missing": "{country}: fehlt, klicken, um die Münze zu öffnen",
+    "changeLog.title": "Änderungsverlauf ({count})",
+    "changeLog.created": "Münze hinzugefügt",
+    "changeLog.changed": "geändert",
+    "changeLog.yes": "ja",
+    "changeLog.no": "nein",
+    "changeLog.cover.background": "Bild: Hintergrund entfernt",
+    "changeLog.cover.catalog": "Bild: Katalogstil",
+    "changeLog.cover.own": "Bild: eigenes Bild geladen"
   }
 };
 
@@ -1749,7 +1806,26 @@ var fr_default = {
     "bases.viewAll": "Toutes les pièces",
     "bases.viewMissing": "Manquantes",
     "bases.viewOwned": "Possédées",
-    "bases.viewSwap": "À échanger"
+    "bases.viewSwap": "À échanger",
+    "joint.title": "Émissions communes ({complete} sur {total} complètes)",
+    "joint.scope": "Pièces émises par tous les pays de la zone euro avec le même motif. Toute la collection, sans filtres. Cliquez sur un pays pour ouvrir sa pièce.",
+    "joint.countries": "{owned} / {total} pays",
+    "joint.issue.rome": "Traité de Rome",
+    "joint.issue.emu": "Union économique et monétaire",
+    "joint.issue.cash": "10 ans des billets et pièces en euros",
+    "joint.issue.flag": "Drapeau de l'Union européenne",
+    "joint.issue.erasmus": "Programme Erasmus",
+    "joint.chip.owned": "{country} : possédée",
+    "joint.chip.partial": "{country} : il manque des ateliers ou des variantes",
+    "joint.chip.missing": "{country} : manquante, cliquez pour ouvrir la pièce",
+    "changeLog.title": "Historique des modifications ({count})",
+    "changeLog.created": "Pièce ajoutée",
+    "changeLog.changed": "modifié",
+    "changeLog.yes": "oui",
+    "changeLog.no": "non",
+    "changeLog.cover.background": "Image : arrière-plan supprimé",
+    "changeLog.cover.catalog": "Image : style catalogue",
+    "changeLog.cover.own": "Image : image personnelle chargée"
   }
 };
 
@@ -2008,6 +2084,79 @@ ${list}`)) {
 
 // src/plugin/coins.js
 var import_obsidian4 = require("obsidian");
+
+// src/changelog.js
+var CHANGE_LOG_LIMIT = 30;
+var CHANGE_FIELDS = {
+  owned: "bool",
+  quantity: "number",
+  acquisition_date: "text",
+  acquisition_price: "number",
+  acquisition_currency: "text",
+  condition: "text",
+  notes: "hidden",
+  title: "text",
+  title_custom: "text",
+  coin_type: "text",
+  mint_mark: "text",
+  country: "text",
+  year: "text",
+  reference_year: "text",
+  cover_locked: "bool",
+  own_cover: "bool"
+};
+var normalize = (kind, value) => {
+  if (kind === "bool") return isTrue(value);
+  if (kind === "number") return toNum(value) ?? "";
+  return tx(value);
+};
+function diffCoinFields(before, after) {
+  const changes = [];
+  for (const [field, kind] of Object.entries(CHANGE_FIELDS)) {
+    const from = normalize(kind, before[field]), to = normalize(kind, after[field]);
+    if (from === to) continue;
+    changes.push(kind === "hidden" ? { field } : { field, from, to });
+  }
+  return changes;
+}
+function addChangeLog(frontmatter, entries, date = /* @__PURE__ */ new Date()) {
+  if (!entries.length) return;
+  const previous = Array.isArray(frontmatter.change_log) ? frontmatter.change_log : [];
+  const stamp = localDateTime(date);
+  frontmatter.change_log = [
+    ...entries.map((entry) => ({ date: stamp, ...entry })),
+    ...previous
+  ].slice(0, CHANGE_LOG_LIMIT);
+}
+function readChangeLog(value) {
+  if (!Array.isArray(value)) return [];
+  const entries = [];
+  for (
+    const item of
+    /** @type {unknown[]} */
+    value
+  ) {
+    if (!item || typeof item !== "object") continue;
+    const entry = (
+      /** @type {Record<string, unknown>} */
+      item
+    ), field = tx(entry.field);
+    if (!field) continue;
+    const clean2 = { date: tx(entry.date), field };
+    for (
+      const key of
+      /** @type {const} */
+      ["from", "to"]
+    ) {
+      const v = entry[key];
+      if (typeof v === "boolean" || typeof v === "number" || typeof v === "string") clean2[key] = v;
+    }
+    entries.push(clean2);
+  }
+  return entries;
+}
+
+// src/plugin/coins.js
 var parseYamlText = (text) => (0, import_obsidian4.parseYaml)(text);
 var coinsMethods = {
   /**
@@ -2023,7 +2172,7 @@ var coinsMethods = {
   /**
    * @param {CoinData} d
    * @param {import('obsidian').TFile | null} [file]
-   * @param {{ rename?: boolean }} [options]
+   * @param {{ rename?: boolean, log?: boolean }} [options] log: record the changes in change_log (edits made by the user)
    */
   async upsert(d, file, options = {}) {
     await this.ensureStructure();
@@ -2077,6 +2226,7 @@ var coinsMethods = {
         file,
         (current) => {
           previousCover = tx(current.cover);
+          const before = { ...current };
           for (const key of managedKeys) {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
@@ -2084,6 +2234,7 @@ var coinsMethods = {
           if (customTitle !== null) current.title_custom = customTitle;
           else if (!Object.prototype.hasOwnProperty.call(current, "title_custom"))
             current.title_custom = "";
+          if (options.log) addChangeLog(current, diffCoinFields(before, current));
         }
       );
       await this.app.vault.process(
@@ -2100,6 +2251,7 @@ var coinsMethods = {
     }
     Object.keys(fm).forEach((key) => delete fm[key]);
     Object.assign(fm, ordered);
+    if (options.log) addChangeLog(fm, [{ field: "created" }]);
     fm.added = localDateTime(/* @__PURE__ */ new Date());
     const body = `---
 ${(0, import_obsidian4.stringifyYaml)(fm).trimEnd()}
@@ -2237,6 +2389,7 @@ ${embed}`);
         mintage: m.mintage,
         ...this.coinTimes(file, m.added),
         title_custom: tx(m.title_custom),
+        change_log: readChangeLog(m.change_log),
         cover: tx(m.cover),
         cover_url: tx(m.cover_url),
         reference_year: tx(m.reference_year),
@@ -2385,7 +2538,8 @@ ${embed}`);
         ) : cached.numismatic_values || [],
         numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
         ...this.coinTimes(file, fm.added ?? cached.added),
-        title_custom: tx(match ? fm.title_custom : cached.title_custom)
+        title_custom: tx(match ? fm.title_custom : cached.title_custom),
+        change_log: match ? readChangeLog(fm.change_log) : cached.change_log || []
       }
     );
   }
@@ -4079,6 +4233,7 @@ var imagesMethods = {
         fm.cover = `[[${pngPath}]]`;
         fm.reference_year = tx(row.year);
         fm.cover_locked = true;
+        addChangeLog(fm, [{ field: "cover", to: "background" }]);
       }
     );
     return { ok: true, pngPath, usedReference: sourceRow.file?.path !== row.file.path };
@@ -4212,6 +4367,7 @@ var imagesMethods = {
         fm.reference_year = tx(row.year);
         fm.cover_locked = true;
         fm.image_preset = "catalog-coin";
+        addChangeLog(fm, [{ field: "cover", to: "catalog" }]);
       }
     );
     return {
@@ -4468,6 +4624,7 @@ var CoinModal = class extends import_obsidian15.Modal {
       x.inputEl.readOnly = true;
     });
     new import_obsidian15.Setting(c).setName(t("coin.notes")).addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => f.notes = v));
+    p.renderChangeLog(c, this.row);
     const actions = c.createDiv({ cls: "twoeuro-actions" });
     actions.createEl("button", { text: t("action.cancel") }).onclick = () => this.close();
     actions.createEl("button", { text: t("action.save"), cls: "mod-cta" }).onclick = async () => {
@@ -4475,7 +4632,7 @@ var CoinModal = class extends import_obsidian15.Modal {
         new import_obsidian15.Notice(t("error.required"));
         return;
       }
-      await p.upsert(f, this.row && this.row.file, { rename: true });
+      await p.upsert(f, this.row && this.row.file, { rename: true, log: true });
       await p.refreshDashboards();
       new import_obsidian15.Notice(t("notice.saved"));
       this.close();
@@ -4574,7 +4731,7 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
       if (!clean(this.form.country) || !tx(this.form.year) || !clean(this.form.title))
         throw new Error(t("error.required"));
       await p.snapshotCoinState(fresh);
-      await p.upsert(this.form, fresh.file, { rename: true });
+      await p.upsert(this.form, fresh.file, { rename: true, log: true });
       await p.refreshDashboards();
     };
     const run = async (fn) => {
@@ -4652,6 +4809,7 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
       new import_obsidian16.Notice(ok ? t("coverManager.undoDone") : t("coverManager.noUndo"));
     });
     history.createEl("button", { text: t("coverManager.close") }).onclick = () => this.close();
+    p.renderChangeLog(left, fresh);
     return Promise.resolve();
   }
   onClose() {
@@ -5043,6 +5201,7 @@ var dashboardMethods = {
         sortMode: "yearAsc",
         groupBy: "none",
         statsOpen: false,
+        jointOpen: false,
         cover: ""
       }
     };
@@ -5224,6 +5383,7 @@ var dashboardMethods = {
     });
     const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: "" }) : list;
     this.renderStats(el, list, state, locale, mapRows);
+    this.renderJointIssues(el, rows, state);
     const groups = groupRows(list, state.groupBy, state.sortMode, locale);
     const grid = el.createDiv({ cls: "twoeuro-grid" });
     grid.addEventListener("keydown", (event) => this.handleGridKeydown(grid, event));
@@ -5529,6 +5689,7 @@ var historyMethods = {
         fm.reference_year = tx(row.year);
         fm.cover_locked = true;
         fm.own_cover = true;
+        addChangeLog(fm, [{ field: "cover", to: "own" }]);
       }
     );
   }
@@ -6912,6 +7073,184 @@ var mapMethods = {
   }
 };
 
+// src/joint.js
+var JOINT_ISSUES = [
+  { id: "rome", year: "2007", pattern: /treaty of rome/i },
+  { id: "emu", year: "2009", pattern: /economic and monetary union/i },
+  { id: "cash", year: "2012", pattern: /euro cash/i },
+  { id: "flag", year: "2015", pattern: /european union flag/i },
+  { id: "erasmus", year: "2022", pattern: /erasmus/i }
+];
+function jointIssues(rows) {
+  const result = [];
+  for (const issue of JOINT_ISSUES) {
+    const byCountry = /* @__PURE__ */ new Map();
+    for (const row of rows) {
+      if (tx(row.year) !== issue.year || !issue.pattern.test(tx(row.title))) continue;
+      const country = countryName(row.country);
+      const entry = byCountry.get(country) || { country, owned: 0, total: 0, rows: [] };
+      entry.total++;
+      if (row.owned) entry.owned++;
+      entry.rows.push(row);
+      byCountry.set(country, entry);
+    }
+    if (!byCountry.size) continue;
+    const countries = [...byCountry.values()].sort((a, b) => a.country.localeCompare(b.country));
+    result.push({
+      id: issue.id,
+      year: issue.year,
+      countries,
+      ownedCountries: countries.filter((entry) => entry.owned > 0).length
+    });
+  }
+  return result;
+}
+
+// src/plugin/joint.js
+var jointMethods = {
+  /**
+   * @param {HTMLElement} container
+   * @param {CoinRow[]} rows all coins
+   * @param {DashboardState} state
+   */
+  renderJointIssues(container, rows, state) {
+    const issues = jointIssues(rows);
+    if (!issues.length) return null;
+    const details = container.createEl("details", { cls: "twoeuro-stats twoeuro-joint" });
+    details.open = Boolean(state.jointOpen);
+    details.addEventListener("toggle", () => this.setDashboardState({ jointOpen: details.open }));
+    const complete = issues.filter((issue) => issue.ownedCountries === issue.countries.length);
+    details.createEl("summary", {
+      text: this.t("joint.title", { complete: complete.length, total: issues.length })
+    });
+    details.createDiv({ cls: "twoeuro-stats-scope", text: this.t("joint.scope") });
+    for (const issue of issues) {
+      const box = details.createDiv({ cls: "twoeuro-joint-issue" });
+      const head = box.createDiv({ cls: "twoeuro-joint-head" });
+      head.createSpan({
+        cls: "twoeuro-joint-name",
+        text: `${issue.year} · ${this.t(`joint.issue.${issue.id}`)}`
+      });
+      const share = issue.ownedCountries / issue.countries.length;
+      head.createSpan({
+        cls: "twoeuro-joint-count",
+        text: this.t("joint.countries", {
+          owned: issue.ownedCountries,
+          total: issue.countries.length
+        })
+      });
+      const bar = box.createDiv({
+        cls: "twoeuro-joint-bar",
+        attr: {
+          role: "progressbar",
+          "aria-valuemin": "0",
+          "aria-valuemax": String(issue.countries.length),
+          "aria-valuenow": String(issue.ownedCountries)
+        }
+      });
+      bar.style.setProperty("--twoeuro-joint-share", `${Math.round(share * 100)}%`);
+      bar.createDiv({ cls: "twoeuro-joint-bar-fill" });
+      const chips = box.createDiv({ cls: "twoeuro-joint-chips" });
+      for (const entry of issue.countries) {
+        const status = entry.owned === 0 ? "missing" : entry.owned === entry.total ? "owned" : "partial";
+        const chip = chips.createEl("button", {
+          cls: `twoeuro-joint-chip is-${status}`,
+          text: `${status === "missing" ? "○" : "✓"} ${entry.country}${entry.total > 1 ? ` ${entry.owned}/${entry.total}` : ""}`,
+          attr: {
+            type: "button",
+            title: this.t(`joint.chip.${status}`, { country: entry.country })
+          }
+        });
+        const target = entry.rows.find((row) => !row.owned) || entry.rows[0];
+        chip.onclick = (event) => {
+          event.stopPropagation();
+          this.currentCoinFile = target.file;
+          new CoinModal(this.app, this, target).open();
+        };
+      }
+    }
+    return details;
+  }
+};
+
+// src/ui/changeLogView.js
+var FIELD_LABELS = (
+  /** @type {Record<string, string>} */
+  {
+    owned: "coin.owned",
+    quantity: "coin.quantity",
+    acquisition_date: "coin.date",
+    acquisition_price: "coin.price",
+    acquisition_currency: "coin.currency",
+    condition: "coin.condition",
+    notes: "coin.notes",
+    title: "coin.title",
+    title_custom: "coin.customTitle",
+    coin_type: "coin.type",
+    mint_mark: "coin.mint",
+    country: "coin.country",
+    year: "coin.year",
+    reference_year: "coin.referenceYear",
+    cover_locked: "coin.coverLocked",
+    own_cover: "coin.ownCover"
+  }
+);
+function formatChangeDate(stamp, locale) {
+  const m = stamp.match(/^(\d{4})-(\d{2})-(\d{2})(?:T(\d{2}):(\d{2}))?/);
+  if (!m) return stamp;
+  const date = new Date(+m[1], +m[2] - 1, +m[3], +(m[4] || 0), +(m[5] || 0));
+  try {
+    return date.toLocaleString(locale, {
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      ...m[4] ? { hour: "2-digit", minute: "2-digit" } : {}
+    });
+  } catch {
+    return stamp;
+  }
+}
+function describeChange(entry, t) {
+  if (entry.field === "created") return t("changeLog.created");
+  if (entry.field === "cover") return t(`changeLog.cover.${tx(entry.to) || "own"}`);
+  const label = FIELD_LABELS[entry.field] ? t(FIELD_LABELS[entry.field]) : entry.field;
+  if (!("to" in entry) && !("from" in entry)) return `${label}: ${t("changeLog.changed")}`;
+  const show = (value) => {
+    if (typeof value === "boolean") return t(value ? "changeLog.yes" : "changeLog.no");
+    const text = tx(value);
+    if (!text) return "—";
+    if (entry.field === "coin_type")
+      return t(text === "national" ? "coin.national" : "coin.commemorative");
+    return text;
+  };
+  return `${label}: ${show(entry.from)} → ${show(entry.to)}`;
+}
+
+// src/plugin/changelog.js
+var changeLogMethods = {
+  /**
+   * The folded "Change history" section of the coin editors.
+   * @param {HTMLElement} container
+   * @param {import('../types').CoinRow | null | undefined} row
+   */
+  renderChangeLog(container, row) {
+    const entries = row?.change_log || [];
+    if (!entries.length) return null;
+    const t = (key) => this.t(key), locale = this.getLanguage(), details = container.createEl("details", { cls: "twoeuro-change-log" });
+    details.createEl("summary", { text: this.t("changeLog.title", { count: entries.length }) });
+    const list = details.createEl("ul");
+    for (const entry of entries) {
+      const item = list.createEl("li");
+      item.createSpan({
+        cls: "twoeuro-change-log-date",
+        text: formatChangeDate(entry.date, locale)
+      });
+      item.createSpan({ cls: "twoeuro-change-log-text", text: describeChange(entry, t) });
+    }
+    return details;
+  }
+};
+
 // src/main.js
 var TwoEuroCollectionPlugin = class extends import_obsidian27.Plugin {
   async onload() {
@@ -6951,5 +7290,7 @@ Object.assign(
   operationsMethods,
   cacheMethods,
   diagnosticsMethods,
-  mapMethods
+  mapMethods,
+  jointMethods,
+  changeLogMethods
 );

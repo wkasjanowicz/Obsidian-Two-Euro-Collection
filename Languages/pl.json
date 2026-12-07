@@ -329,6 +329,25 @@
     "bases.viewAll": "Wszystkie monety",
     "bases.viewMissing": "Brakujące",
     "bases.viewOwned": "Posiadane",
-    "bases.viewSwap": "Do wymiany"
+    "bases.viewSwap": "Do wymiany",
+    "joint.title": "Wspólne emisje (kompletne: {complete} z {total})",
+    "joint.scope": "Monety wydane przez wszystkie kraje strefy euro z tym samym wzorem. Cała kolekcja, bez filtrów. Kliknij kraj, aby otworzyć jego monetę.",
+    "joint.countries": "{owned} / {total} krajów",
+    "joint.issue.rome": "Traktaty Rzymskie",
+    "joint.issue.emu": "Unia Gospodarcza i Walutowa",
+    "joint.issue.cash": "10 lat banknotów i monet euro",
+    "joint.issue.flag": "Flaga Unii Europejskiej",
+    "joint.issue.erasmus": "Program Erasmus",
+    "joint.chip.owned": "{country}: posiadana",
+    "joint.chip.partial": "{country}: brakuje części mennic lub wariantów",
+    "joint.chip.missing": "{country}: brak, kliknij, aby otworzyć monetę",
+    "changeLog.title": "Historia zmian ({count})",
+    "changeLog.created": "Dodano monetę",
+    "changeLog.changed": "zmieniono",
+    "changeLog.yes": "tak",
+    "changeLog.no": "nie",
+    "changeLog.cover.background": "Okładka: usunięto tło",
+    "changeLog.cover.catalog": "Okładka: styl katalogowy",
+    "changeLog.cover.own": "Okładka: wczytano własny obraz"
   }
 }

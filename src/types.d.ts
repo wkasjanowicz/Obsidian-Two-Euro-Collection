@@ -24,6 +24,8 @@ import type { cacheMethods } from './plugin/cache.js';
 import type { diagnosticsMethods } from './plugin/diagnostics.js';
 import type { lifecycleMethods } from './plugin/lifecycle.js';
 import type { mapMethods } from './plugin/map.js';
+import type { jointMethods } from './plugin/joint.js';
+import type { changeLogMethods } from './plugin/changelog.js';
 import type { EuroSettings } from './ui/EuroSettings.js';
 
 type Mixins = typeof lifecycleMethods &
@@ -47,7 +49,19 @@ type Mixins = typeof lifecycleMethods &
   typeof operationsMethods &
   typeof cacheMethods &
   typeof diagnosticsMethods &
-  typeof mapMethods;
+  typeof mapMethods &
+  typeof jointMethods &
+  typeof changeLogMethods;
+
+/** One entry of a coin's change history (change_log property). */
+export interface ChangeEntry {
+  /** Local date and time, e.g. 2026-12-07T23:20. */
+  date: string;
+  /** A field of CHANGE_FIELDS, or created, cover. */
+  field: string;
+  from?: boolean | number | string;
+  to?: boolean | number | string;
+}
 
 export interface DashboardState {
   mode: string;
@@ -57,6 +71,8 @@ export interface DashboardState {
   sortMode: string;
   groupBy: string;
   statsOpen: boolean;
+  /** The joint issues section is unfolded. */
+  jointOpen?: boolean;
   /** Cover dot filter: '' (all), 'exact', 'reference', 'missing' or 'own'. */
   cover?: string;
 }
@@ -136,6 +152,8 @@ export type CoinRow = {
   changed: number;
   /** The user's own name for the coin (title_custom), shown when the interface is not in English. */
   title_custom: string;
+  /** Changes made by the user (change_log), newest first. */
+  change_log: ChangeEntry[];
   cover: string;
   cover_url: string;
   reference_year: string;

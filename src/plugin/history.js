@@ -1,5 +1,6 @@
 import { TFile } from 'obsidian';
 import { tx, clean, parseJson } from '../utils.js';
+import { addChangeLog } from '../changelog.js';
 
 /** @typedef {import('../types').CoinRow} CoinRow */
 
@@ -101,6 +102,7 @@ export const historyMethods = {
         fm.reference_year = tx(row.year);
         fm.cover_locked = true;
         fm.own_cover = true;
+        addChangeLog(fm, [{ field: 'cover', to: 'own' }]);
       }
     );
   },

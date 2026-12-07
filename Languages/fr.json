@@ -329,6 +329,25 @@
     "bases.viewAll": "Toutes les pièces",
     "bases.viewMissing": "Manquantes",
     "bases.viewOwned": "Possédées",
-    "bases.viewSwap": "À échanger"
+    "bases.viewSwap": "À échanger",
+    "joint.title": "Émissions communes ({complete} sur {total} complètes)",
+    "joint.scope": "Pièces émises par tous les pays de la zone euro avec le même motif. Toute la collection, sans filtres. Cliquez sur un pays pour ouvrir sa pièce.",
+    "joint.countries": "{owned} / {total} pays",
+    "joint.issue.rome": "Traité de Rome",
+    "joint.issue.emu": "Union économique et monétaire",
+    "joint.issue.cash": "10 ans des billets et pièces en euros",
+    "joint.issue.flag": "Drapeau de l'Union européenne",
+    "joint.issue.erasmus": "Programme Erasmus",
+    "joint.chip.owned": "{country} : possédée",
+    "joint.chip.partial": "{country} : il manque des ateliers ou des variantes",
+    "joint.chip.missing": "{country} : manquante, cliquez pour ouvrir la pièce",
+    "changeLog.title": "Historique des modifications ({count})",
+    "changeLog.created": "Pièce ajoutée",
+    "changeLog.changed": "modifié",
+    "changeLog.yes": "oui",
+    "changeLog.no": "non",
+    "changeLog.cover.background": "Image : arrière-plan supprimé",
+    "changeLog.cover.catalog": "Image : style catalogue",
+    "changeLog.cover.own": "Image : image personnelle chargée"
   }
 }

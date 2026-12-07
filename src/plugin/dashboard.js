@@ -21,6 +21,7 @@ export const dashboardMethods = {
         sortMode: 'yearAsc',
         groupBy: 'none',
         statsOpen: false,
+        jointOpen: false,
         cover: '',
       }),
     };
@@ -229,6 +230,7 @@ export const dashboardMethods = {
     // The map shows every country of the filtered range, so the country filter is left out.
     const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: '' }) : list;
     this.renderStats(el, list, state, locale, mapRows);
+    this.renderJointIssues(el, rows, state);
     const groups = groupRows(list, state.groupBy, state.sortMode, locale);
     const grid = el.createDiv({ cls: 'twoeuro-grid' });
     grid.addEventListener('keydown', (event) => this.handleGridKeydown(grid, event));

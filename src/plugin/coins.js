@@ -8,6 +8,7 @@ import {
   countryName,
   localDateTime,
 } from '../utils.js';
+import { addChangeLog, diffCoinFields, readChangeLog } from '../changelog.js';
 
 /**
  * Obsidian's parseYaml without the implicit `any`.
@@ -36,7 +37,7 @@ export const coinsMethods = {
   /**
    * @param {CoinData} d
    * @param {import('obsidian').TFile | null} [file]
-   * @param {{ rename?: boolean }} [options]
+   * @param {{ rename?: boolean, log?: boolean }} [options] log: record the changes in change_log (edits made by the user)
    */
   async upsert(d, file, options = {}) {
     await this.ensureStructure();
@@ -101,6 +102,7 @@ export const coinsMethods = {
         file,
         (/** @type {Record<string, unknown>} */ current) => {
           previousCover = tx(current.cover);
+          const before = { ...current };
           for (const key of managedKeys) {
             if (Object.prototype.hasOwnProperty.call(fm, key)) current[key] = fm[key];
             else delete current[key];
@@ -108,6 +110,7 @@ export const coinsMethods = {
           if (customTitle !== null) current.title_custom = customTitle;
           else if (!Object.prototype.hasOwnProperty.call(current, 'title_custom'))
             current.title_custom = '';
+          if (options.log) addChangeLog(current, diffCoinFields(before, current));
         }
       );
       await this.app.vault.process(file, (content) =>
@@ -125,6 +128,7 @@ export const coinsMethods = {
     }
     Object.keys(fm).forEach((key) => delete fm[key]);
     Object.assign(fm, ordered);
+    if (options.log) addChangeLog(fm, [{ field: 'created' }]);
     // A new note records when the coin was added (local time, as Obsidian shows it).
     fm.added = localDateTime(new Date());
     const body = `---\n${stringifyYaml(fm).trimEnd()}\n---\n\n# ${tx(fm.title)}\n\n${fm.cover ? `!${tx(fm.cover)}\n` : ''}`;
@@ -263,6 +267,7 @@ export const coinsMethods = {
           mintage: m.mintage,
           ...this.coinTimes(file, m.added),
           title_custom: tx(m.title_custom),
+          change_log: readChangeLog(m.change_log),
           cover: tx(m.cover),
           cover_url: tx(m.cover_url),
           reference_year: tx(m.reference_year),
@@ -434,6 +439,7 @@ export const coinsMethods = {
       numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
       ...this.coinTimes(file, fm.added ?? cached.added),
       title_custom: tx(match ? fm.title_custom : cached.title_custom),
+      change_log: match ? readChangeLog(fm.change_log) : cached.change_log || [],
     });
   },
 };

@@ -178,3 +178,21 @@
 .twoeuro-map-ramp{width:120px;height:8px;border-radius:4px;background:linear-gradient(to right,color-mix(in srgb,var(--color-green) 15%,var(--background-primary)),var(--color-green))}
 .twoeuro-map-swatch{width:10px;height:10px;border-radius:2px;margin-left:10px}
 .twoeuro-map-swatch.is-empty{background:var(--background-modifier-border)}
+.twoeuro-joint-issue{margin:0 0 12px}
+.twoeuro-joint-head{display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-size:.78rem;margin-bottom:4px}
+.twoeuro-joint-name{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.twoeuro-joint-count{color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.twoeuro-joint-bar{height:6px;border-radius:3px;background:var(--background-modifier-border);overflow:hidden;margin-bottom:6px}
+.twoeuro-joint-bar-fill{height:100%;width:var(--twoeuro-joint-share,0%);background:var(--color-green)}
+.twoeuro-joint-chips{display:flex;flex-wrap:wrap;gap:4px}
+.twoeuro-joint-chip{font-size:.68rem;padding:2px 8px;height:auto;min-height:22px;border-radius:11px;box-shadow:none;border:1px solid var(--background-modifier-border);background:var(--background-primary);color:var(--text-muted);cursor:pointer}
+.twoeuro-joint-chip.is-owned{border-color:var(--color-green);color:var(--text-normal);background:color-mix(in srgb,var(--color-green) 14%,var(--background-primary))}
+.twoeuro-joint-chip.is-partial{border-color:var(--color-orange);color:var(--text-normal)}
+.twoeuro-joint-chip:hover,.twoeuro-joint-chip:focus-visible{border-color:var(--text-normal)}
+.is-mobile .twoeuro-joint-chip{min-height:30px;font-size:.75rem}
+.twoeuro-change-log{margin:14px 0 6px;font-size:.75rem}
+.twoeuro-change-log>summary{cursor:pointer;font-weight:650;color:var(--interactive-accent)}
+.twoeuro-change-log ul{list-style:none;margin:6px 0 0;padding:0;max-height:220px;overflow:auto}
+.twoeuro-change-log li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:3px 0;border-bottom:1px solid var(--background-modifier-border)}
+.twoeuro-change-log-date{color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.twoeuro-change-log-text{overflow-wrap:anywhere}

@@ -1,6 +1,7 @@
 import { Notice, TFile } from 'obsidian';
 import { COVER_MAX_SIZE, COVER_WEBP_QUALITY } from '../constants.js';
 import { tx, clean, isTrue, countryName, errorText } from '../utils.js';
+import { addChangeLog } from '../changelog.js';
 import { removeBackgroundPixels } from '../images/background.js';
 
 /** @typedef {import('../types').CoinData} CoinData */
@@ -76,6 +77,7 @@ export const imagesMethods = {
         fm.cover = `[[${pngPath}]]`;
         fm.reference_year = tx(row.year);
         fm.cover_locked = true;
+        addChangeLog(fm, [{ field: 'cover', to: 'background' }]);
       }
     );
     return { ok: true, pngPath, usedReference: sourceRow.file?.path !== row.file.path };
@@ -252,6 +254,7 @@ export const imagesMethods = {
         fm.reference_year = tx(row.year);
         fm.cover_locked = true;
         fm.image_preset = 'catalog-coin';
+        addChangeLog(fm, [{ field: 'cover', to: 'catalog' }]);
       }
     );
     return {
