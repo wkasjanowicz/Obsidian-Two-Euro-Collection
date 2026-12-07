@@ -226,7 +226,9 @@ export const dashboardMethods = {
         total: list.length,
       }),
     });
-    this.renderStats(el, list, state, locale);
+    // The map shows every country of the filtered range, so the country filter is left out.
+    const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: '' }) : list;
+    this.renderStats(el, list, state, locale, mapRows);
     const groups = groupRows(list, state.groupBy, state.sortMode, locale);
     const grid = el.createDiv({ cls: 'twoeuro-grid' });
     grid.addEventListener('keydown', (event) => this.handleGridKeydown(grid, event));
@@ -251,8 +253,9 @@ export const dashboardMethods = {
    * @param {CoinRow[]} list
    * @param {DashboardState} state
    * @param {string} locale
+   * @param {CoinRow[]} [mapRows] coins for the progress map (filters without the country)
    */
-  renderStats(el, list, state, locale) {
+  renderStats(el, list, state, locale, mapRows = list) {
     const stats = computeStats(list, locale);
     const details = el.createEl('details', { cls: 'twoeuro-stats' });
     details.open = Boolean(state.statsOpen);
@@ -300,6 +303,7 @@ export const dashboardMethods = {
       String(stats.swapCoins),
       stats.swapCoins ? this.t('stats.swapPieces', { count: stats.swapPieces }) : ''
     );
+    this.renderProgressMap(details, mapRows, state);
     const tables = details.createDiv({ cls: 'twoeuro-stats-tables' });
     /**
      * @param {string} title

@@ -23,6 +23,7 @@ import type { operationsMethods } from './plugin/operations.js';
 import type { cacheMethods } from './plugin/cache.js';
 import type { diagnosticsMethods } from './plugin/diagnostics.js';
 import type { lifecycleMethods } from './plugin/lifecycle.js';
+import type { mapMethods } from './plugin/map.js';
 import type { EuroSettings } from './ui/EuroSettings.js';
 
 type Mixins = typeof lifecycleMethods &
@@ -45,7 +46,8 @@ type Mixins = typeof lifecycleMethods &
   typeof exportMethods &
   typeof operationsMethods &
   typeof cacheMethods &
-  typeof diagnosticsMethods;
+  typeof diagnosticsMethods &
+  typeof mapMethods;
 
 export interface DashboardState {
   mode: string;

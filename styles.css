@@ -162,3 +162,19 @@
 .is-mobile .twoeuro-sidebar-actions button,.is-mobile .twoeuro-sidebar-batch-actions button,.is-mobile .twoeuro-sidebar-process,.is-mobile .twoeuro-sidebar-clear{min-height:40px}
 .is-mobile .twoeuro-card-select{width:28px;height:28px}
 .is-mobile .twoeuro-card-select input{width:20px;height:20px}
+
+/* Progress map in the statistics panel: one hue, from a light tint (nothing owned) to full (complete) */
+.twoeuro-map{margin:4px 0 12px}
+.twoeuro-map-svg{display:block;width:100%;max-width:560px;height:auto;margin:4px auto 0}
+.twoeuro-map-land{fill:var(--background-modifier-border);stroke:var(--background-secondary);stroke-width:.6}
+.twoeuro-map-country{fill:color-mix(in srgb,var(--color-green) var(--twoeuro-map-level,15%),var(--background-primary));stroke:var(--background-secondary);stroke-width:.8;cursor:pointer;outline:none}
+.twoeuro-map-country.is-empty{fill:var(--background-modifier-border);cursor:default}
+.twoeuro-map-country:not(.is-empty):hover,.twoeuro-map-country:not(.is-empty):focus-visible{stroke:var(--text-normal);stroke-width:1.6}
+.twoeuro-map-country.is-selected{stroke:var(--interactive-accent);stroke-width:2.2}
+.twoeuro-map-dot{stroke:var(--text-muted);stroke-width:1.2}
+.is-mobile .twoeuro-map-dot{r:9px}
+.twoeuro-map-info{min-height:1.4em;text-align:center;font-size:.75rem;color:var(--text-muted);font-variant-numeric:tabular-nums}
+.twoeuro-map-legend{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;font-size:.68rem;color:var(--text-muted);margin-top:2px}
+.twoeuro-map-ramp{width:120px;height:8px;border-radius:4px;background:linear-gradient(to right,color-mix(in srgb,var(--color-green) 15%,var(--background-primary)),var(--color-green))}
+.twoeuro-map-swatch{width:10px;height:10px;border-radius:2px;margin-left:10px}
+.twoeuro-map-swatch.is-empty{background:var(--background-modifier-border)}

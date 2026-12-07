@@ -8,7 +8,12 @@ class FakeElement {
     this.attr = { ...(options.attr || {}) };
     this.children = [];
     this.listeners = {};
-    this.style = { setProperty() {} };
+    this.style = {
+      props: {},
+      setProperty(name, value) {
+        this.props[name] = value;
+      },
+    };
     this.open = false;
     this.isConnected = true;
   }
@@ -23,10 +28,15 @@ class FakeElement {
   createSpan(options) {
     return this.createEl('span', options);
   }
+  createSvg(tag, options) {
+    return this.createEl(tag, options);
+  }
   empty() {
     this.children = [];
   }
-  addClass() {}
+  addClass(...classes) {
+    this.cls = [this.cls, ...classes].filter(Boolean).join(' ');
+  }
   toggleClass() {}
   setText(text) {
     this.text = text;

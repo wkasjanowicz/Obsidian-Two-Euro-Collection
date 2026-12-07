@@ -21,6 +21,7 @@ import { operationsMethods } from './plugin/operations.js';
 import { cacheMethods } from './plugin/cache.js';
 import { diagnosticsMethods } from './plugin/diagnostics.js';
 import { lifecycleMethods } from './plugin/lifecycle.js';
+import { mapMethods } from './plugin/map.js';
 
 /**
  * The plugin class. Its behaviour lives in the method modules in src/plugin/,
@@ -66,5 +67,6 @@ Object.assign(
   exportMethods,
   operationsMethods,
   cacheMethods,
-  diagnosticsMethods
+  diagnosticsMethods,
+  mapMethods
 );

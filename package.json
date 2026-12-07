@@ -24,14 +24,18 @@
     "starter-pack:publish": "node scripts/publish-starter-pack.js"
   },
   "devDependencies": {
+    "d3-geo": "3.1.1",
     "esbuild": "^0.28.2",
     "eslint": "^9.39.1",
     "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.14.4",
     "prettier": "^3.9.10",
     "sharp": "^0.35.5",
+    "topojson-client": "3.1.0",
+    "topojson-simplify": "3.0.3",
     "typescript": "^5.9.3",
     "typescript-eslint": "^8.70.1",
+    "world-atlas": "2.0.2",
     "yaml": "^2.9.1"
   }
 }

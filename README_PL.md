@@ -19,7 +19,7 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Synchronizacja oficjalnych monet 2 euro z Numista. Domyślnie dodawane są tylko monety, których brakuje w kolekcji, więc posiadane monety nie zużywają zapytań API.
 - Rozpoznawanie monet dodanych ręcznie i łączenie ich z Numista zamiast tworzenia duplikatów.
 - Aktualizacja cen Numista na żądanie i historia wartości kolekcji.
-- Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), wydatki i monety do wymiany.
+- Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), wydatki i monety do wymiany oraz mapa Europy pokolorowana według postępu w każdym kraju.
 - Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ, monety do wymiany i kolor kropki okładki.
 - Sortowanie według roku, kraju lub historii: ostatnio dodane, ostatnio nabyte i ostatnio zmienione monety.
 - Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown oraz lista monet do druku (tabela dla każdego rocznika z nakładem, ceną zapłaconą i oznaczeniem posiadania); każda także jako plik CSV.
@@ -315,7 +315,8 @@ Rozwiń **Statystyki** nad siatką. Wszystkie liczby dotyczą monet pasujących 
 - **wartość kolekcji (UNC)**: cena UNC z Numista × liczba sztuk posiadanych monet;
 - **wydano na zakupy**: cena zakupu za sztukę × liczba sztuk, osobno dla każdej waluty;
 - **monety do wymiany** i liczba zapasowych sztuk;
-- postęp **według kraju** i **według roku** z paskami postępu.
+- postęp **według kraju** i **według roku** z paskami postępu;
+- **mapa postępu** Europy: każdy kraj strefy euro jest pokolorowany od jasnego odcienia (nic nie posiadasz) do pełnej zieleni (komplet), kraje bez monet w filtrach są szare. Andora, Monako, San Marino, Watykan, Malta i Luksemburg mają też kropki, łatwiejsze do kliknięcia. Najedź na kraj, aby zobaczyć `posiadane / wszystkie (procent)`; kliknij, aby pokazać tylko jego monety, kliknij ponownie, aby pokazać wszystkie kraje. Mapa uwzględnia wszystkie filtry poza krajem, więc po kliknięciu jednego kraju pozostałe nadal są widoczne.
 
 **Historia wartości** zapisuje jedną migawkę całej kolekcji dziennie. Migawka zapisuje się automatycznie po **Aktualizuj ceny** albo ręcznie poleceniem **Zapisz migawkę wartości kolekcji**.
 

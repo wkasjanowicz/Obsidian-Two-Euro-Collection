@@ -19,7 +19,7 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Synchronizes official 2 euro issues from Numista. By default only coins missing from the collection are added, so existing coins cost no API requests.
 - Recognizes coins you added manually and links them to Numista instead of creating duplicates.
 - Updates Numista prices on demand and keeps a history of the collection value.
-- Shows statistics: progress by country and year, collection value (UNC), money spent and coins for swap.
+- Shows statistics: progress by country and year, collection value (UNC), money spent and coins for swap, and a map of Europe shaded by the progress of each country.
 - Groups the grid by country or year; filters by text, country, year, ownership, type, coins for swap and cover dot colour.
 - Sorts by year, country, or by history: recently added, recently acquired or recently changed coins.
 - Exports lists of missing, owned or swap coins to a Markdown checklist, and a printable coin list (a table per year with mintage, price paid and ownership); each also as a CSV file.
@@ -315,7 +315,8 @@ Expand **Statistics** above the grid. All figures are calculated for the coins m
 - **collection value (UNC)**: Numista UNC price × quantity of owned coins;
 - **spent on purchases**: acquisition price per piece × quantity, per currency;
 - **coins for swap** and the number of spare pieces;
-- progress **by country** and **by year** with progress bars.
+- progress **by country** and **by year** with progress bars;
+- a **progress map** of Europe: each euro country is shaded from a light tint (nothing owned) to full green (complete), countries without coins in the filters are grey. Andorra, Monaco, San Marino, the Vatican, Malta and Luxembourg are also shown as dots, which are easier to click. Hover a country to see `owned / total (percent)`; click it to show only its coins, click it again to show all countries. The map uses all filters except the country, so the other countries stay visible after clicking one.
 
 The **value history** stores one snapshot of the whole collection per day. A snapshot is saved automatically after **Update prices**, or manually with the command **Save collection value snapshot**.
 
