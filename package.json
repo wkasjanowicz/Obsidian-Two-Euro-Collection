@@ -29,7 +29,7 @@
     "eslint": "^9.39.1",
     "eslint-plugin-obsidianmd": "^0.6.0",
     "obsidian": "^1.14.4",
-    "prettier": "^3.9.10",
+    "prettier": "^3.10.2",
     "sharp": "^0.35.5",
     "topojson-client": "3.1.0",
     "topojson-simplify": "3.0.3",
