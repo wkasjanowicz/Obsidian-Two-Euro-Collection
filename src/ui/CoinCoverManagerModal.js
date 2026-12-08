@@ -219,6 +219,7 @@ export class CoinCoverManagerModal extends Modal {
         new Notice(ok ? t('coverManager.undoDone') : t('coverManager.noUndo'));
       });
     history.createEl('button', { text: t('coverManager.close') }).onclick = () => this.close();
+    p.renderPriceHistory(left, fresh);
     p.renderChangeLog(left, fresh);
     return Promise.resolve();
   }

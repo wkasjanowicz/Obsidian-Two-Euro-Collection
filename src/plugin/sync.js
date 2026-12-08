@@ -512,7 +512,8 @@ export const syncMethods = {
         numismatic_values: valuation ? valuation.values : row.numismatic_values,
         numismatic_value_unc: valuation ? valuation.unc : row.numismatic_value_unc,
       },
-      row.file
+      row.file,
+      { prices: valuation }
     );
   },
 };

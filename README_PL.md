@@ -18,7 +18,7 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Generowanie i utrzymywanie katalogu monet 2 euro w plikach Markdown: osobna notatka dla każdej emisji i wariantu mennicy.
 - Synchronizacja oficjalnych monet 2 euro z Numista. Domyślnie dodawane są tylko monety, których brakuje w kolekcji, więc posiadane monety nie zużywają zapytań API.
 - Rozpoznawanie monet dodanych ręcznie i łączenie ich z Numista zamiast tworzenia duplikatów.
-- Aktualizacja cen Numista na żądanie i historia wartości kolekcji.
+- Aktualizacja cen Numista na żądanie, historia wartości kolekcji i historia cen każdej monety.
 - Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), wydatki i monety do wymiany oraz mapa Europy pokolorowana według postępu w każdym kraju.
 - Wspólne emisje wszystkich krajów strefy euro (2007, 2009, 2012, 2015, 2022) z postępem kraj po kraju.
 - Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ, monety do wymiany i kolor kropki okładki.
@@ -229,7 +229,7 @@ change_log:
 ---
 ````
 
-`title_custom` to Twoja własna nazwa monety (zob. [Własne nazwy monet](#własne-nazwy-monet)); pole jest puste, jeśli jej nie ustawisz. `added` zapisuje moment utworzenia notatki i służy do sortowania **Ostatnio dodane**; notatki utworzone przed wersją 0.7.5 nie mają tego pola i używana jest data utworzenia pliku. `change_log` to lista zmian wprowadzonych w edytorach (zob. [Historia zmian](#historia-zmian)).
+`title_custom` to Twoja własna nazwa monety (zob. [Własne nazwy monet](#własne-nazwy-monet)); pole jest puste, jeśli jej nie ustawisz. `added` zapisuje moment utworzenia notatki i służy do sortowania **Ostatnio dodane**; notatki utworzone przed wersją 0.7.5 nie mają tego pola i używana jest data utworzenia pliku. `change_log` to lista zmian wprowadzonych w edytorach (zob. [Historia zmian](#historia-zmian)). `price_history` przechowuje ceny z Numista w czasie (zob. [Historia cen](#historia-cen)).
 
 Notatki można przeglądać i edytować bezpośrednio, ale bezpieczniej używać edytora wtyczki, ponieważ normalizuje on pola i odświeża dashboard.
 
@@ -317,6 +317,12 @@ Klawiatura: strzałki przechodzą między kartami, **Enter** otwiera monetę, **
 
 Rozwiń **Statystyki** nad siatką. Wszystkie liczby dotyczą monet pasujących do bieżących filtrów:
 
+![Statystyki z mapą postępu](Assets/desktop-statistics-pl.png)
+
+Na zrzucie od góry: cztery karty podsumowania (posiadane monety, wartość kolekcji, wydatki, monety do wymiany), mapa postępu Europy z legendą, paski postępu według kraju i według roku oraz historia wartości całej kolekcji ze zmianą od poprzedniej migawki. Na mapie im jaśniejsza zieleń, tym więcej monet danego kraju masz; kraje spoza strefy euro są ciemnoszare, a małe kółka oznaczają mikropaństwa i Maltę. Liczby na zrzucie to przykładowe dane.
+
+Sekcja zawiera:
+
 - posiadane monety i postęp, na przykład `34 / 41 (83%)`;
 - **wartość kolekcji (UNC)**: cena UNC z Numista × liczba sztuk posiadanych monet;
 - **wydano na zakupy**: cena zakupu za sztukę × liczba sztuk, osobno dla każdej waluty;
@@ -327,6 +333,10 @@ Rozwiń **Statystyki** nad siatką. Wszystkie liczby dotyczą monet pasujących 
 ### Wspólne emisje
 
 Pod statystykami zwijana sekcja **Wspólne emisje** pokazuje monety okolicznościowe wydane przez wszystkie kraje strefy euro z tym samym wzorem: 2007 Traktaty Rzymskie, 2009 Unia Gospodarcza i Walutowa, 2012 10 lat banknotów i monet euro, 2015 Flaga Unii Europejskiej i 2022 Program Erasmus. Moneta należy do wspólnej emisji, gdy zgadzają się jej rok i tytuł z Numista; uczestnikami są kraje, które mają monetę tej emisji w Twojej kolekcji.
+
+![Sekcja Wspólne emisje](Assets/desktop-joint-issues-pl.png)
+
+Zrzut pokazuje rozwiniętą sekcję: osobny blok dla każdej wspólnej emisji, po lewej rok i nazwa, po prawej liczba krajów, które już masz, zielony pasek postępu, a pod nim wszystkie kraje uczestniczące. Niemcy mają pięć mennic (A, D, F, G, J), więc ich etykieta je liczy (`4/5`); w 2015 Holandia wydała też warianty kolorowe (`3/4`). Kraje są ułożone alfabetycznie według nazw angielskich. Posiadanie na zrzucie to przykładowe dane.
 
 Dla każdej emisji widać `posiadane / wszystkie kraje`, pasek postępu i etykietę każdego kraju:
 
@@ -401,6 +411,18 @@ Pola edytowalne:
 - Licencja zdjęcia.
 
 Pole wartości numizmatycznej jest tylko do odczytu, ponieważ jest uzupełniane z Numista.
+
+### Historia cen
+
+Gdy moneta ma ceny z Numista, oba edytory pokazują zwijaną sekcję **Historia cen**: wykres liniowy ceny w jednym stanie w czasie (domyślnie UNC; inny stan wybierzesz z listy) oraz tabelę wszystkich zapisanych cen, od najnowszych, z kolumną dla każdego stanu. Najedź na punkt, aby zobaczyć datę i cenę.
+
+Historia jest zapisywana w notatce we właściwości `price_history`, od najstarszych, bez limitu liczby wpisów. Uaktualnia się z Numista:
+
+- **Aktualizuj ceny** i **Uaktualnij dane z Numista** (w edytorze okładki i danych) dodają wpis, gdy ceny różnią się od ostatniego; niezmienione ceny niczego nie dodają;
+- tego samego dnia ostatni wpis jest zastępowany, więc jest najwyżej jeden wpis dziennie;
+- monety, które miały ceny przed tą wersją, zaczynają historię przy najbliższej aktualizacji cen.
+
+Wykres pojawia się od drugiego wpisu, więc co jakiś czas użyj **Aktualizuj ceny**.
 
 ### Historia zmian
 

@@ -9,6 +9,7 @@ import {
   localDateTime,
 } from '../utils.js';
 import { addChangeLog, diffCoinFields, readChangeLog } from '../changelog.js';
+import { addPriceHistory, readPriceHistory } from '../pricehistory.js';
 
 /**
  * Obsidian's parseYaml without the implicit `any`.
@@ -37,7 +38,9 @@ export const coinsMethods = {
   /**
    * @param {CoinData} d
    * @param {import('obsidian').TFile | null} [file]
-   * @param {{ rename?: boolean, log?: boolean }} [options] log: record the changes in change_log (edits made by the user)
+   * @param {{ rename?: boolean, log?: boolean, prices?: { currency: string, values: import('../types').NumistaValue[] } | null }} [options]
+   *   log: record the changes in change_log (edits made by the user);
+   *   prices: prices just downloaded from Numista, added to price_history
    */
   async upsert(d, file, options = {}) {
     await this.ensureStructure();
@@ -111,6 +114,7 @@ export const coinsMethods = {
           else if (!Object.prototype.hasOwnProperty.call(current, 'title_custom'))
             current.title_custom = '';
           if (options.log) addChangeLog(current, diffCoinFields(before, current));
+          if (options.prices) addPriceHistory(current, options.prices);
         }
       );
       await this.app.vault.process(file, (content) =>
@@ -129,6 +133,7 @@ export const coinsMethods = {
     Object.keys(fm).forEach((key) => delete fm[key]);
     Object.assign(fm, ordered);
     if (options.log) addChangeLog(fm, [{ field: 'created' }]);
+    if (options.prices) addPriceHistory(fm, options.prices);
     // A new note records when the coin was added (local time, as Obsidian shows it).
     fm.added = localDateTime(new Date());
     const body = `---\n${stringifyYaml(fm).trimEnd()}\n---\n\n# ${tx(fm.title)}\n\n${fm.cover ? `!${tx(fm.cover)}\n` : ''}`;
@@ -268,6 +273,7 @@ export const coinsMethods = {
           ...this.coinTimes(file, m.added),
           title_custom: tx(m.title_custom),
           change_log: readChangeLog(m.change_log),
+          price_history: readPriceHistory(m.price_history),
           cover: tx(m.cover),
           cover_url: tx(m.cover_url),
           reference_year: tx(m.reference_year),
@@ -440,6 +446,7 @@ export const coinsMethods = {
       ...this.coinTimes(file, fm.added ?? cached.added),
       title_custom: tx(match ? fm.title_custom : cached.title_custom),
       change_log: match ? readChangeLog(fm.change_log) : cached.change_log || [],
+      price_history: match ? readPriceHistory(fm.price_history) : cached.price_history || [],
     });
   },
 };

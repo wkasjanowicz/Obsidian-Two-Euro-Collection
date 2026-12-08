@@ -761,7 +761,12 @@ var BASE_LANGUAGE = {
   "changeLog.no": "no",
   "changeLog.cover.background": "Cover: background removed",
   "changeLog.cover.catalog": "Cover: catalog style",
-  "changeLog.cover.own": "Cover: own image loaded"
+  "changeLog.cover.own": "Cover: own image loaded",
+  "priceHistory.title": "Price history ({count})",
+  "priceHistory.onePoint": 'The chart appears when Numista prices change. Use "Update prices" from time to time.',
+  "priceHistory.grade": "Grade",
+  "priceHistory.date": "Date",
+  "priceHistory.chartLabel": "Numista {grade} price over time"
 };
 
 // Languages/pl.json
@@ -1115,7 +1120,12 @@ var pl_default = {
     "changeLog.no": "nie",
     "changeLog.cover.background": "Okładka: usunięto tło",
     "changeLog.cover.catalog": "Okładka: styl katalogowy",
-    "changeLog.cover.own": "Okładka: wczytano własny obraz"
+    "changeLog.cover.own": "Okładka: wczytano własny obraz",
+    "priceHistory.title": "Historia cen ({count})",
+    "priceHistory.onePoint": "Wykres pojawi się, gdy ceny w Numista się zmienią. Co jakiś czas użyj „Aktualizuj ceny”.",
+    "priceHistory.grade": "Stan",
+    "priceHistory.date": "Data",
+    "priceHistory.chartLabel": "Cena {grade} w Numista w czasie"
   }
 };
 
@@ -1470,7 +1480,12 @@ var de_default = {
     "changeLog.no": "nein",
     "changeLog.cover.background": "Bild: Hintergrund entfernt",
     "changeLog.cover.catalog": "Bild: Katalogstil",
-    "changeLog.cover.own": "Bild: eigenes Bild geladen"
+    "changeLog.cover.own": "Bild: eigenes Bild geladen",
+    "priceHistory.title": "Preisverlauf ({count})",
+    "priceHistory.onePoint": "Das Diagramm erscheint, wenn sich die Numista-Preise ändern. Nutze ab und zu „Preise aktualisieren“.",
+    "priceHistory.grade": "Erhaltung",
+    "priceHistory.date": "Datum",
+    "priceHistory.chartLabel": "Numista-Preis {grade} im Zeitverlauf"
   }
 };
 
@@ -1825,7 +1840,12 @@ var fr_default = {
     "changeLog.no": "non",
     "changeLog.cover.background": "Image : arrière-plan supprimé",
     "changeLog.cover.catalog": "Image : style catalogue",
-    "changeLog.cover.own": "Image : image personnelle chargée"
+    "changeLog.cover.own": "Image : image personnelle chargée",
+    "priceHistory.title": "Historique des prix ({count})",
+    "priceHistory.onePoint": "Le graphique apparaît quand les prix Numista changent. Utilisez « Mettre à jour les prix » de temps en temps.",
+    "priceHistory.grade": "État",
+    "priceHistory.date": "Date",
+    "priceHistory.chartLabel": "Prix Numista {grade} dans le temps"
   }
 };
 
@@ -2156,6 +2176,57 @@ function readChangeLog(value) {
   return entries;
 }
 
+// src/pricehistory.js
+var pricesByGrade = (values) => {
+  const prices = {};
+  for (const item of values) {
+    const grade = tx(item?.grade).toLowerCase(), price = Number(item?.price);
+    if (grade && Number.isFinite(price)) prices[grade] = price;
+  }
+  return prices;
+};
+var pricesKey = (prices) => JSON.stringify(
+  Object.keys(prices).sort().map((grade) => [grade, prices[grade]])
+);
+function readPriceHistory(value) {
+  if (!Array.isArray(value)) return [];
+  const entries = [];
+  for (
+    const item of
+    /** @type {unknown[]} */
+    value
+  ) {
+    if (!item || typeof item !== "object") continue;
+    const entry = (
+      /** @type {Record<string, unknown>} */
+      item
+    ), date = tx(entry.date).slice(0, 10);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) continue;
+    const prices = {};
+    if (entry.prices && typeof entry.prices === "object") {
+      for (const [grade, price] of Object.entries(entry.prices)) {
+        const n = Number(price);
+        if (grade && price !== null && price !== "" && Number.isFinite(n))
+          prices[grade.toLowerCase()] = n;
+      }
+    }
+    if (!Object.keys(prices).length) continue;
+    entries.push({ date, currency: tx(entry.currency) || "EUR", prices });
+  }
+  return entries.sort((a, b) => a.date.localeCompare(b.date));
+}
+function addPriceHistory(frontmatter, valuation, now = /* @__PURE__ */ new Date()) {
+  const prices = pricesByGrade(valuation.values || []);
+  if (!Object.keys(prices).length) return false;
+  const history = readPriceHistory(frontmatter.price_history), date = localDateTime(now).slice(0, 10), currency = tx(valuation.currency) || "EUR", last = history[history.length - 1];
+  if (last && last.currency === currency && pricesKey(last.prices) === pricesKey(prices))
+    return false;
+  if (last && last.date === date) history.pop();
+  history.push({ date, currency, prices });
+  frontmatter.price_history = history;
+  return true;
+}
+
 // src/plugin/coins.js
 var parseYamlText = (text) => (0, import_obsidian4.parseYaml)(text);
 var coinsMethods = {
@@ -2172,7 +2243,9 @@ var coinsMethods = {
   /**
    * @param {CoinData} d
    * @param {import('obsidian').TFile | null} [file]
-   * @param {{ rename?: boolean, log?: boolean }} [options] log: record the changes in change_log (edits made by the user)
+   * @param {{ rename?: boolean, log?: boolean, prices?: { currency: string, values: import('../types').NumistaValue[] } | null }} [options]
+   *   log: record the changes in change_log (edits made by the user);
+   *   prices: prices just downloaded from Numista, added to price_history
    */
   async upsert(d, file, options = {}) {
     await this.ensureStructure();
@@ -2235,6 +2308,7 @@ var coinsMethods = {
           else if (!Object.prototype.hasOwnProperty.call(current, "title_custom"))
             current.title_custom = "";
           if (options.log) addChangeLog(current, diffCoinFields(before, current));
+          if (options.prices) addPriceHistory(current, options.prices);
         }
       );
       await this.app.vault.process(
@@ -2252,6 +2326,7 @@ var coinsMethods = {
     Object.keys(fm).forEach((key) => delete fm[key]);
     Object.assign(fm, ordered);
     if (options.log) addChangeLog(fm, [{ field: "created" }]);
+    if (options.prices) addPriceHistory(fm, options.prices);
     fm.added = localDateTime(/* @__PURE__ */ new Date());
     const body = `---
 ${(0, import_obsidian4.stringifyYaml)(fm).trimEnd()}
@@ -2390,6 +2465,7 @@ ${embed}`);
         ...this.coinTimes(file, m.added),
         title_custom: tx(m.title_custom),
         change_log: readChangeLog(m.change_log),
+        price_history: readPriceHistory(m.price_history),
         cover: tx(m.cover),
         cover_url: tx(m.cover_url),
         reference_year: tx(m.reference_year),
@@ -2539,7 +2615,8 @@ ${embed}`);
         numismatic_value_unc: fm.numismatic_value_unc ?? cached.numismatic_value_unc,
         ...this.coinTimes(file, fm.added ?? cached.added),
         title_custom: tx(match ? fm.title_custom : cached.title_custom),
-        change_log: match ? readChangeLog(fm.change_log) : cached.change_log || []
+        change_log: match ? readChangeLog(fm.change_log) : cached.change_log || [],
+        price_history: match ? readPriceHistory(fm.price_history) : cached.price_history || []
       }
     );
   }
@@ -3428,7 +3505,8 @@ var syncMethods = {
         numismatic_values: valuation ? valuation.values : row.numismatic_values,
         numismatic_value_unc: valuation ? valuation.unc : row.numismatic_value_unc
       },
-      row.file
+      row.file,
+      { prices: valuation }
     );
   }
 };
@@ -3494,7 +3572,7 @@ var pricesMethods = {
           row.numismatic_value_unc ?? null
         ]);
         const after = JSON.stringify([valuation.currency, valuation.values, valuation.unc]);
-        if (before === after || !valuation.values.length) {
+        if (!valuation.values.length || before === after && row.price_history.length) {
           unchanged++;
           continue;
         }
@@ -3505,6 +3583,7 @@ var pricesMethods = {
             fm.numismatic_values = valuation.values;
             if (valuation.unc == null) delete fm.numismatic_value_unc;
             else fm.numismatic_value_unc = valuation.unc;
+            addPriceHistory(fm, valuation);
           }
         );
         updated++;
@@ -4624,6 +4703,7 @@ var CoinModal = class extends import_obsidian15.Modal {
       x.inputEl.readOnly = true;
     });
     new import_obsidian15.Setting(c).setName(t("coin.notes")).addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => f.notes = v));
+    p.renderPriceHistory(c, this.row);
     p.renderChangeLog(c, this.row);
     const actions = c.createDiv({ cls: "twoeuro-actions" });
     actions.createEl("button", { text: t("action.cancel") }).onclick = () => this.close();
@@ -4809,6 +4889,7 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
       new import_obsidian16.Notice(ok ? t("coverManager.undoDone") : t("coverManager.noUndo"));
     });
     history.createEl("button", { text: t("coverManager.close") }).onclick = () => this.close();
+    p.renderPriceHistory(left, fresh);
     p.renderChangeLog(left, fresh);
     return Promise.resolve();
   }
@@ -7251,6 +7332,144 @@ var changeLogMethods = {
   }
 };
 
+// src/plugin/pricehistory.js
+var GRADE_ORDER = ["g", "vg", "f", "vf", "xf", "au", "unc", "bu", "proof"];
+var byGrade = (a, b) => {
+  const ia = GRADE_ORDER.indexOf(a), ib = GRADE_ORDER.indexOf(b);
+  return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || a.localeCompare(b);
+};
+var dayNumber = (date) => Date.UTC(+date.slice(0, 4), +date.slice(5, 7) - 1, +date.slice(8, 10)) / 864e5;
+var priceHistoryMethods = {
+  /**
+   * @param {HTMLElement} container
+   * @param {import('../types').CoinRow | null | undefined} row
+   */
+  renderPriceHistory(container, row) {
+    const entries = row?.price_history || [];
+    if (!entries.length) return null;
+    const locale = this.getLanguage(), details = container.createEl("details", { cls: "twoeuro-price-history" });
+    details.createEl("summary", { text: this.t("priceHistory.title", { count: entries.length }) });
+    const grades = [...new Set(entries.flatMap((entry) => Object.keys(entry.prices)))].sort(
+      byGrade
+    );
+    const money = (price, currency) => {
+      try {
+        return new Intl.NumberFormat(locale, { style: "currency", currency }).format(price);
+      } catch {
+        return `${price} ${currency}`;
+      }
+    };
+    const day = (date) => {
+      try {
+        return (/* @__PURE__ */ new Date(`${date}T12:00:00`)).toLocaleDateString(locale, {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit"
+        });
+      } catch {
+        return date;
+      }
+    };
+    const chartBox = details.createDiv({ cls: "twoeuro-price-chart" });
+    if (entries.length < 2) {
+      chartBox.createDiv({ cls: "twoeuro-stats-scope", text: this.t("priceHistory.onePoint") });
+    } else {
+      let grade = grades.includes("unc") ? "unc" : grades[grades.length - 1];
+      const select = grades.length > 1 ? chartBox.createEl("select", {
+        cls: "dropdown twoeuro-price-grade",
+        attr: { "aria-label": this.t("priceHistory.grade") }
+      }) : null;
+      const plot = chartBox.createDiv();
+      const draw = () => {
+        plot.empty();
+        this.drawPriceChart(plot, entries, grade, money, day);
+      };
+      if (select) {
+        for (const g of grades) select.createEl("option", { text: g.toUpperCase(), value: g });
+        select.value = grade;
+        select.onchange = () => {
+          grade = select.value;
+          draw();
+        };
+      }
+      draw();
+    }
+    const table = details.createEl("table", { cls: "twoeuro-price-table" });
+    const head = table.createEl("thead").createEl("tr");
+    head.createEl("th", { text: this.t("priceHistory.date") });
+    for (const g of grades) head.createEl("th", { text: g.toUpperCase() });
+    const body = table.createEl("tbody");
+    for (const entry of [...entries].reverse()) {
+      const tr = body.createEl("tr");
+      tr.createEl("td", { text: day(entry.date) });
+      for (const g of grades)
+        tr.createEl("td", {
+          text: entry.prices[g] == null ? "—" : money(entry.prices[g], entry.currency)
+        });
+    }
+    return details;
+  },
+  /**
+   * Line chart of one grade over time; dates are spaced by real time.
+   * @param {HTMLElement} el
+   * @param {PriceHistoryEntry[]} entries
+   * @param {string} grade
+   * @param {(price: number, currency: string) => string} money
+   * @param {(date: string) => string} day
+   */
+  drawPriceChart(el, entries, grade, money, day) {
+    const points = entries.filter((entry) => entry.prices[grade] != null);
+    if (points.length < 2) {
+      el.createDiv({ cls: "twoeuro-stats-scope", text: this.t("priceHistory.onePoint") });
+      return;
+    }
+    const W = 320, H = 132, left = 46, right = 10, top = 10, bottom = 22, prices = points.map((entry) => entry.prices[grade]), days = points.map((entry) => dayNumber(entry.date));
+    let min = Math.min(...prices), max = Math.max(...prices);
+    if (min === max) {
+      min = Math.max(0, min - 1);
+      max += 1;
+    }
+    const d0 = days[0], d1 = days[days.length - 1] > d0 ? days[days.length - 1] : d0 + 1, x = (d) => left + (d - d0) / (d1 - d0) * (W - left - right), y = (p) => top + (1 - (p - min) / (max - min)) * (H - top - bottom), currency = points[points.length - 1].currency;
+    const svg = el.createSvg("svg", {
+      cls: "twoeuro-price-svg",
+      attr: {
+        viewBox: `0 0 ${W} ${H}`,
+        role: "img",
+        "aria-label": this.t("priceHistory.chartLabel", { grade: grade.toUpperCase() })
+      }
+    });
+    for (const value of [min, max]) {
+      svg.createSvg("line", {
+        cls: "twoeuro-price-grid",
+        attr: { x1: left, x2: W - right, y1: y(value), y2: y(value) }
+      });
+      svg.createSvg("text", {
+        cls: "twoeuro-price-axis",
+        attr: { x: left - 4, y: y(value) + 3, "text-anchor": "end" }
+      }).textContent = money(value, currency);
+    }
+    svg.createSvg("text", {
+      cls: "twoeuro-price-axis",
+      attr: { x: left, y: H - 6, "text-anchor": "start" }
+    }).textContent = day(points[0].date);
+    svg.createSvg("text", {
+      cls: "twoeuro-price-axis",
+      attr: { x: W - right, y: H - 6, "text-anchor": "end" }
+    }).textContent = day(points[points.length - 1].date);
+    svg.createSvg("polyline", {
+      cls: "twoeuro-price-line",
+      attr: { points: points.map((_, i) => `${x(days[i])},${y(prices[i])}`).join(" ") }
+    });
+    points.forEach((entry, i) => {
+      const dot = svg.createSvg("circle", {
+        cls: "twoeuro-price-dot",
+        attr: { cx: x(days[i]), cy: y(prices[i]), r: 4 }
+      });
+      dot.createSvg("title").textContent = `${day(entry.date)}: ${money(prices[i], entry.currency)}`;
+    });
+  }
+};
+
 // src/main.js
 var TwoEuroCollectionPlugin = class extends import_obsidian27.Plugin {
   async onload() {
@@ -7292,5 +7511,6 @@ Object.assign(
   diagnosticsMethods,
   mapMethods,
   jointMethods,
-  changeLogMethods
+  changeLogMethods,
+  priceHistoryMethods
 );

@@ -348,6 +348,11 @@
     "changeLog.no": "non",
     "changeLog.cover.background": "Image : arrière-plan supprimé",
     "changeLog.cover.catalog": "Image : style catalogue",
-    "changeLog.cover.own": "Image : image personnelle chargée"
+    "changeLog.cover.own": "Image : image personnelle chargée",
+    "priceHistory.title": "Historique des prix ({count})",
+    "priceHistory.onePoint": "Le graphique apparaît quand les prix Numista changent. Utilisez « Mettre à jour les prix » de temps en temps.",
+    "priceHistory.grade": "État",
+    "priceHistory.date": "Date",
+    "priceHistory.chartLabel": "Prix Numista {grade} dans le temps"
   }
 }

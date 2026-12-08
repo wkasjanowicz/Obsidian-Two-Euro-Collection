@@ -1,5 +1,6 @@
 import { Notice } from 'obsidian';
 import { tx, asError, errorText } from '../utils.js';
+import { addPriceHistory } from '../pricehistory.js';
 
 /*
  * Numismatic values (prices by grade) of coins from the Numista price API.
@@ -72,7 +73,8 @@ export const pricesMethods = {
           row.numismatic_value_unc ?? null,
         ]);
         const after = JSON.stringify([valuation.currency, valuation.values, valuation.unc]);
-        if (before === after || !valuation.values.length) {
+        // Unchanged prices are still written once to start the price history.
+        if (!valuation.values.length || (before === after && row.price_history.length)) {
           unchanged++;
           continue;
         }
@@ -83,6 +85,7 @@ export const pricesMethods = {
             fm.numismatic_values = valuation.values;
             if (valuation.unc == null) delete fm.numismatic_value_unc;
             else fm.numismatic_value_unc = valuation.unc;
+            addPriceHistory(fm, valuation);
           }
         );
         updated++;

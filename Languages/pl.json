@@ -348,6 +348,11 @@
     "changeLog.no": "nie",
     "changeLog.cover.background": "Okładka: usunięto tło",
     "changeLog.cover.catalog": "Okładka: styl katalogowy",
-    "changeLog.cover.own": "Okładka: wczytano własny obraz"
+    "changeLog.cover.own": "Okładka: wczytano własny obraz",
+    "priceHistory.title": "Historia cen ({count})",
+    "priceHistory.onePoint": "Wykres pojawi się, gdy ceny w Numista się zmienią. Co jakiś czas użyj „Aktualizuj ceny”.",
+    "priceHistory.grade": "Stan",
+    "priceHistory.date": "Data",
+    "priceHistory.chartLabel": "Cena {grade} w Numista w czasie"
   }
 }

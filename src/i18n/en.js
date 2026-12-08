@@ -391,4 +391,10 @@ export const BASE_LANGUAGE = {
   'changeLog.cover.background': 'Cover: background removed',
   'changeLog.cover.catalog': 'Cover: catalog style',
   'changeLog.cover.own': 'Cover: own image loaded',
+  'priceHistory.title': 'Price history ({count})',
+  'priceHistory.onePoint':
+    'The chart appears when Numista prices change. Use "Update prices" from time to time.',
+  'priceHistory.grade': 'Grade',
+  'priceHistory.date': 'Date',
+  'priceHistory.chartLabel': 'Numista {grade} price over time',
 };

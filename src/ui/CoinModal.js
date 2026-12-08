@@ -124,6 +124,7 @@ export class CoinModal extends Modal {
     new Setting(c)
       .setName(t('coin.notes'))
       .addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => (f.notes = v)));
+    p.renderPriceHistory(c, this.row);
     p.renderChangeLog(c, this.row);
     const actions = c.createDiv({ cls: 'twoeuro-actions' });
     actions.createEl('button', { text: t('action.cancel') }).onclick = () => this.close();

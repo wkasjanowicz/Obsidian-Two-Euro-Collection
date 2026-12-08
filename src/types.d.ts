@@ -26,6 +26,7 @@ import type { lifecycleMethods } from './plugin/lifecycle.js';
 import type { mapMethods } from './plugin/map.js';
 import type { jointMethods } from './plugin/joint.js';
 import type { changeLogMethods } from './plugin/changelog.js';
+import type { priceHistoryMethods } from './plugin/pricehistory.js';
 import type { EuroSettings } from './ui/EuroSettings.js';
 
 type Mixins = typeof lifecycleMethods &
@@ -51,7 +52,17 @@ type Mixins = typeof lifecycleMethods &
   typeof diagnosticsMethods &
   typeof mapMethods &
   typeof jointMethods &
-  typeof changeLogMethods;
+  typeof changeLogMethods &
+  typeof priceHistoryMethods;
+
+/** Numista prices of a coin on one day (price_history property). */
+export interface PriceHistoryEntry {
+  /** Local date, e.g. 2026-12-08. */
+  date: string;
+  currency: string;
+  /** Price by grade (lower case), e.g. { vf: 2.5, unc: 3.2 }. */
+  prices: Record<string, number>;
+}
 
 /** One entry of a coin's change history (change_log property). */
 export interface ChangeEntry {
@@ -154,6 +165,8 @@ export type CoinRow = {
   title_custom: string;
   /** Changes made by the user (change_log), newest first. */
   change_log: ChangeEntry[];
+  /** Numista prices over time (price_history), oldest first. */
+  price_history: PriceHistoryEntry[];
   cover: string;
   cover_url: string;
   reference_year: string;

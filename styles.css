@@ -196,3 +196,17 @@
 .twoeuro-change-log li{display:grid;grid-template-columns:auto 1fr;gap:0 10px;padding:3px 0;border-bottom:1px solid var(--background-modifier-border)}
 .twoeuro-change-log-date{color:var(--text-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
 .twoeuro-change-log-text{overflow-wrap:anywhere}
+.twoeuro-price-history{margin:14px 0 6px;font-size:.75rem}
+.twoeuro-price-history>summary{cursor:pointer;font-weight:650;color:var(--interactive-accent)}
+.twoeuro-price-chart{margin:8px 0}
+.twoeuro-price-grade{font-size:.72rem;height:auto;padding:2px 24px 2px 8px;margin-bottom:4px}
+.twoeuro-price-svg{display:block;width:100%;max-width:480px;height:auto}
+.twoeuro-price-grid{stroke:var(--background-modifier-border);stroke-width:1}
+.twoeuro-price-axis{fill:var(--text-muted);font-size:9px;font-variant-numeric:tabular-nums}
+.twoeuro-price-line{fill:none;stroke:var(--interactive-accent);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.twoeuro-price-dot{fill:var(--interactive-accent);stroke:var(--background-primary);stroke-width:2}
+.twoeuro-price-dot:hover{r:6px}
+.twoeuro-price-table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.twoeuro-price-table th,.twoeuro-price-table td{padding:3px 6px;text-align:right;border-bottom:1px solid var(--background-modifier-border);white-space:nowrap}
+.twoeuro-price-table th:first-child,.twoeuro-price-table td:first-child{text-align:left;padding-left:0}
+.twoeuro-price-table th{color:var(--text-muted);font-weight:600}

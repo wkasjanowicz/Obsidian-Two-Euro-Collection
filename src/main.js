@@ -24,6 +24,7 @@ import { lifecycleMethods } from './plugin/lifecycle.js';
 import { mapMethods } from './plugin/map.js';
 import { jointMethods } from './plugin/joint.js';
 import { changeLogMethods } from './plugin/changelog.js';
+import { priceHistoryMethods } from './plugin/pricehistory.js';
 
 /**
  * The plugin class. Its behaviour lives in the method modules in src/plugin/,
@@ -72,5 +73,6 @@ Object.assign(
   diagnosticsMethods,
   mapMethods,
   jointMethods,
-  changeLogMethods
+  changeLogMethods,
+  priceHistoryMethods
 );

@@ -18,7 +18,7 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Generates and maintains a Markdown-based 2 euro coin catalogue: one note per coin issue and mint variant.
 - Synchronizes official 2 euro issues from Numista. By default only coins missing from the collection are added, so existing coins cost no API requests.
 - Recognizes coins you added manually and links them to Numista instead of creating duplicates.
-- Updates Numista prices on demand and keeps a history of the collection value.
+- Updates Numista prices on demand and keeps a history of the collection value and of each coin's prices.
 - Shows statistics: progress by country and year, collection value (UNC), money spent and coins for swap, and a map of Europe shaded by the progress of each country.
 - Tracks the joint issues of all euro countries (2007, 2009, 2012, 2015, 2022) country by country.
 - Groups the grid by country or year; filters by text, country, year, ownership, type, coins for swap and cover dot colour.
@@ -229,7 +229,7 @@ change_log:
 ---
 ````
 
-`title_custom` is your own name for the coin (see [Own coin names](#own-coin-names)); it is empty when you have not set one. `added` records when the note was created and is used by the **Recently added** sorting; notes created before version 0.7.5 have no `added` and use the file's creation date instead. `change_log` lists the changes you made in the editors (see [Change history](#change-history)).
+`title_custom` is your own name for the coin (see [Own coin names](#own-coin-names)); it is empty when you have not set one. `added` records when the note was created and is used by the **Recently added** sorting; notes created before version 0.7.5 have no `added` and use the file's creation date instead. `change_log` lists the changes you made in the editors (see [Change history](#change-history)). `price_history` keeps Numista prices over time (see [Price history](#price-history)).
 
 You may inspect or edit these notes directly, but using the plugin editor is safer because it normalizes fields and refreshes the dashboard.
 
@@ -317,6 +317,12 @@ Keyboard: use the arrow keys to move between cards, **Enter** to open a coin and
 
 Expand **Statistics** above the grid. All figures are calculated for the coins matching the current filters:
 
+![Statistics with the progress map](Assets/desktop-statistics.png)
+
+From the top, the screenshot shows the four summary cards (owned coins, collection value, money spent, coins for swap), the progress map of Europe with its legend, progress bars by country and by year, and the value history of the whole collection with the change since the previous snapshot. On the map the brighter the green, the more of the country's coins you own; non-euro countries are dark grey, and the small circles mark the microstates and Malta. The numbers in the screenshot are sample data.
+
+The section contains:
+
 - owned coins and progress, for example `34 / 41 (83%)`;
 - **collection value (UNC)**: Numista UNC price × quantity of owned coins;
 - **spent on purchases**: acquisition price per piece × quantity, per currency;
@@ -327,6 +333,10 @@ Expand **Statistics** above the grid. All figures are calculated for the coins m
 ### Joint issues
 
 Below the statistics, the folded **Joint issues** section lists the commemorative coins issued by all euro countries with the same design: 2007 Treaty of Rome, 2009 Economic and Monetary Union, 2012 ten years of euro cash, 2015 EU flag and 2022 Erasmus programme. A coin belongs to a joint issue when its year and its Numista title match; the participants are the countries that have a coin of that issue in your collection.
+
+![Joint issues section](Assets/desktop-joint-issues.png)
+
+The screenshot shows the section unfolded: one block per joint issue, the year and name on the left, the number of countries you have on the right, a green progress bar and, below it, every participating country. Germany has five mints (A, D, F, G, J), so its chip counts them (`4/5`); in 2015 the Netherlands also issued coloured variants (`3/4`). Countries are listed alphabetically by their English names. The ownership in the screenshot is sample data.
 
 For each issue you see `owned / total countries`, a progress bar and a chip per country:
 
@@ -401,6 +411,18 @@ Editable fields include:
 - Photo license.
 
 The numismatic value field is read-only because it is populated from Numista.
+
+### Price history
+
+Both editors show a folded **Price history** section once a coin has Numista prices: a line chart of one grade over time (UNC by default; choose another grade from the list) and a table of every recorded price, newest first, with a column per grade. Hover a point to see its date and price.
+
+The history is kept in the note as the `price_history` property, oldest first, with no limit on the number of entries. It is updated from Numista:
+
+- **Update prices** and **Update data from Numista** (in the cover-and-data editor) add an entry when the prices differ from the last one; unchanged prices add nothing;
+- on the same day the last entry is replaced, so there is at most one entry per day;
+- coins that already had prices before this version start their history at the next price update.
+
+The chart appears from the second entry, so run **Update prices** from time to time.
 
 ### Change history
 
