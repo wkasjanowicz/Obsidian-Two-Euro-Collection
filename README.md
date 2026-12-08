@@ -21,7 +21,9 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Updates Numista prices on demand, reminds you when they are out of date, and keeps a history of the collection value and of each coin's prices.
 - Shows statistics: progress by country and year, collection value (UNC), cost to complete, money spent and coins for swap, and a map of Europe shaded by the progress of each country.
 - Tracks the joint issues of all euro countries (2007, 2009, 2012, 2015, 2022) country by country.
-- Groups the grid by country or year; filters by text, country, year, ownership, type, coins for swap and cover dot colour.
+- Your own sets of coins (for example Castles or For sale), each with its progress, filter, exports and web page.
+- Checks the collection data for problems (duplicates, wrong dates, suspicious prices, missing cover files…) and fixes some of them with one click.
+- Groups the grid by country or year; filters by text, country, year, set, ownership, type, coins for swap and cover dot colour.
 - Sorts by year, country, or by history: recently added, recently acquired or recently changed coins.
 - Exports lists of missing, owned or swap coins to a Markdown checklist, and a printable coin list (a table per year with mintage, price paid and ownership); each also as a CSV file. A shopping list of missing coins from the cheapest, with the cost to complete.
 - Saves the collection as a one-file web page to share: progress, map, and every coin with a small picture.
@@ -351,6 +353,16 @@ Click a chip to open the editor of that country's first missing coin and tick **
 
 The **value history** stores one snapshot of the whole collection per day. A snapshot is saved automatically after **Update prices**, or manually with the command **Save collection value snapshot**.
 
+### Sets
+
+Sets are your own groups of coins inside the collection, for example *Castles*, *Gift for Tom* or *For sale*. A coin can be in several sets. They are kept in the note as the `sets` property (a list), so you can also use them in Bases and searches.
+
+- **Add coins to a set:** select coins on the dashboard, type a set name under **Set of the selected coins** in the side panel (existing names are suggested) and click **Add to set**; **Remove from set** takes them out. Or type the sets, separated by commas, in the **Sets** field of the coin editor.
+- **Show a set:** choose it in the **Set** filter in the side panel (**In no set** shows coins without a set), or click it in the **Sets** section of the dashboard.
+- **Sets** section: below the statistics, a folded section lists every set with `owned / total (%)` and a progress bar. It always covers the whole collection; the active set is highlighted and a second click clears the filter.
+
+While a set is chosen, the statistics, the map, exports (lists, shopping list) and the web page to share cover only its coins, so every set has its own progress and its own page. Synchronization never changes sets, and adding or removing a coin is recorded in its change history.
+
 ## Exporting lists
 
 In the side panel choose **Missing coins**, **Owned coins** or **Coins for swap** (the other choices are described below) and click **Export list** (also available as commands). The export uses the current country, year, type and search filters and creates two files in the collection folder:
@@ -538,6 +550,29 @@ The folder names, the dashboard note name and the default purchase currency are 
 
 The **Coins per row** slider supports values from 4 to 10 on desktop. Mobile uses a responsive three-column layout.
 
+## Checking the collection data
+
+**Check collection data** (button in the **Configuration** part of the side panel, or the command of the same name) opens a report of problems in the coin notes, grouped by kind. Each kind has a short explanation, and each coin an **Open** button that opens its editor.
+
+| Kind | What it means | One-click fix |
+| --- | --- | --- |
+| Notes that are not coins | notes in the coins folder without a country or year, invisible in the collection | – |
+| Duplicates | the same country, year, title and mint | **Remove duplicates** (keeps the owned copy, see *Maintenance: remove duplicates*) |
+| Unknown country | not a euro country or an issuer added in the settings | – |
+| Wrong year | not a year between 1999 and next year | – |
+| Owned without quantity | owned with quantity 0, so not counted in money spent and swaps | **Set quantity 1** |
+| Purchase data of a coin you do not own | an acquisition price (above 0) or date on a coin that is not owned | – |
+| Wrong acquisition date | not YYYY-MM-DD, or in the future | – |
+| Suspicious purchase price | more than 5 × the Numista UNC price in the same currency | – |
+| Cover file missing | the cover link points to a file that is not in the vault | – |
+| Without a cover | grey dot | **Show on the dashboard** sets the cover filter |
+| Not linked to Numista | no Numista id, so no prices or updates | – |
+| Without a Numista price | linked, but no UNC price | **Update prices** |
+| Spaces at the start or end | in country, year, title, own name or mint | **Remove the spaces** |
+| Without an added date | the date added comes from the file and changes when the vault is copied | **Save the date from the file** |
+
+The check only reads the notes; nothing changes until you click a fix. Notes that were created before the plugin started saving the date added are all listed under *Without an added date*; one click saves it for all of them.
+
 ## Useful commands
 
 Open the Command Palette and search for **2 Euro Collection**. Important commands include:
@@ -554,6 +589,7 @@ Open the Command Palette and search for **2 Euro Collection**. Important command
 - Stop the running synchronization or batch operation;
 - Remove background from current coin cover;
 - Apply Catalog coin preset to current coin;
+- Check collection data;
 - Copy diagnostics for a bug report.
 
 Repair commands start with **Maintenance:**, for example *Maintenance: remove duplicates*, *Maintenance: convert PNG covers to WebP*, *Maintenance: remove unofficial Numista imports* and *Maintenance: normalize 2 Euro coin titles*.

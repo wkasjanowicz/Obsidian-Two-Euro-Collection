@@ -6,6 +6,7 @@
  */
 
 import { tx, isTrue, toNum, localDateTime } from './utils.js';
+import { readSets } from './sets.js';
 
 /** @typedef {import('./types').ChangeEntry} ChangeEntry */
 
@@ -16,7 +17,7 @@ export const CHANGE_LOG_LIMIT = 30;
  * Fields whose changes are recorded and how their values are compared.
  * Notes are long, so only the fact that they changed is recorded.
  */
-/** @type {Record<string, 'bool' | 'number' | 'text' | 'hidden'>} */
+/** @type {Record<string, 'bool' | 'number' | 'text' | 'list' | 'hidden'>} */
 export const CHANGE_FIELDS = {
   owned: 'bool',
   quantity: 'number',
@@ -34,16 +35,18 @@ export const CHANGE_FIELDS = {
   reference_year: 'text',
   cover_locked: 'bool',
   own_cover: 'bool',
+  sets: 'list',
 };
 
 /**
- * @param {'bool' | 'number' | 'text' | 'hidden'} kind
+ * @param {'bool' | 'number' | 'text' | 'list' | 'hidden'} kind
  * @param {unknown} value
  * @returns {boolean | number | string}
  */
 const normalize = (kind, value) => {
   if (kind === 'bool') return isTrue(value);
   if (kind === 'number') return toNum(value) ?? '';
+  if (kind === 'list') return readSets(value).join(', ');
   return tx(value);
 };
 

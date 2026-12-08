@@ -1,5 +1,7 @@
 import { ItemView } from 'obsidian';
 import { VIEW_TYPE_FILTERS } from '../constants.js';
+import { DataQualityModal } from './DataQualityModal.js';
+import { NO_SET } from '../sets.js';
 import { CoinModal } from './CoinModal.js';
 
 export class EuroFiltersView extends ItemView {
@@ -98,6 +100,22 @@ export class EuroFiltersView extends ItemView {
     const deleteBtn = batch.createEl('button', { text: t('action.deleteSelected') });
     deleteBtn.disabled = selectedCount === 0;
     deleteBtn.onclick = () => p.deleteSelectedCoins();
+    // Add the selected coins to a set or remove them from it.
+    const setAction = c.createDiv({ cls: 'twoeuro-sidebar-set-action' });
+    setAction.createDiv({ cls: 'twoeuro-sidebar-label', text: t('sets.selected') });
+    const knownSets = p.getSets();
+    const setName = setAction.createEl('input', {
+      cls: 'twoeuro-sidebar-search',
+      attr: { type: 'text', placeholder: t('sets.namePlaceholder'), list: 'twoeuro-set-names' },
+    });
+    const names = setAction.createEl('datalist', { attr: { id: 'twoeuro-set-names' } });
+    for (const set of knownSets) names.createEl('option', { attr: { value: set.name } });
+    const setButtons = setAction.createDiv({ cls: 'twoeuro-sidebar-batch-actions' });
+    const addSet = setButtons.createEl('button', { text: t('sets.add') });
+    const removeSet = setButtons.createEl('button', { text: t('sets.remove') });
+    addSet.disabled = removeSet.disabled = selectedCount === 0;
+    addSet.onclick = () => void p.changeSelectedSets(setName.value, true);
+    removeSet.onclick = () => void p.changeSelectedSets(setName.value, false);
     const clearBtn = c.createEl('button', {
       text: t('sidebar.clearSelection'),
       cls: 'twoeuro-sidebar-clear',
@@ -152,6 +170,20 @@ export class EuroFiltersView extends ItemView {
       ['swap', 'filter.swap'],
     ].forEach(([v, k]) => mode.createEl('option', { text: t(k), attr: { value: v } }));
     mode.value = state.mode || 'all';
+    c.createDiv({ cls: 'twoeuro-sidebar-label', text: t('filter.set') });
+    const set = c.createEl('select', { cls: 'twoeuro-sidebar-select' });
+    set.createEl('option', { text: t('filter.allSets'), attr: { value: '' } });
+    for (const item of knownSets)
+      set.createEl('option', {
+        text: `${item.name} (${item.owned}/${item.total})`,
+        attr: { value: item.name },
+      });
+    if (knownSets.length)
+      set.createEl('option', { text: t('filter.noSet'), attr: { value: NO_SET } });
+    // A set that no longer exists is still shown, so the filter can be cleared.
+    if (state.set && !Array.from(set.options).some((o) => o.value === state.set))
+      set.createEl('option', { text: p.setLabel(state.set), attr: { value: state.set } });
+    set.value = state.set || '';
     // Filter by the cover dot in the top right corner of a card.
     c.createDiv({ cls: 'twoeuro-sidebar-label', text: t('filter.cover') });
     const cover = c.createEl('select', { cls: 'twoeuro-sidebar-select' });
@@ -185,6 +217,8 @@ export class EuroFiltersView extends ItemView {
     groupBy.value = state.groupBy || 'none';
     c.createEl('hr');
     c.createEl('h3', { cls: 'twoeuro-sidebar-section-title', text: t('sidebar.configuration') });
+    c.createEl('button', { cls: 'twoeuro-sidebar-clear', text: t('quality.button') }).onclick =
+      () => new DataQualityModal(p.app, p).open();
     c.createDiv({ cls: 'twoeuro-sidebar-label', text: t('settings.columns') });
     const columnsWrap = c.createDiv({ cls: 'twoeuro-sidebar-slider-row' });
     const columns = columnsWrap.createEl('input', {
@@ -210,6 +244,7 @@ export class EuroFiltersView extends ItemView {
       p.setDashboardState({
         mode: mode.value,
         cover: cover.value,
+        set: set.value,
         country: country.value,
         year: year.value,
         searchText: search.value,
@@ -223,6 +258,7 @@ export class EuroFiltersView extends ItemView {
     year.onchange = apply;
     mode.onchange = apply;
     cover.onchange = apply;
+    set.onchange = apply;
     sort.onchange = apply;
     groupBy.onchange = apply;
     columns.oninput = () => {

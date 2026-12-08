@@ -47,7 +47,12 @@ export const exportMethods = {
       ...state,
       mode: ['commemorative', 'national'].includes(state.mode) ? state.mode : 'all',
     };
-    const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : '']
+    const scopeParts = [
+      state.set ? this.setLabel(state.set) : '',
+      state.country,
+      state.year,
+      state.searchText ? `"${state.searchText}"` : '',
+    ]
       .concat(scopeState.mode !== 'all' ? [this.t(`filter.${scopeState.mode}`)] : [])
       .concat(state.cover ? [this.t(`filter.cover.${state.cover}`)] : [])
       .filter(Boolean);

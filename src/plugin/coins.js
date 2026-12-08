@@ -10,6 +10,7 @@ import {
 } from '../utils.js';
 import { addChangeLog, diffCoinFields, readChangeLog } from '../changelog.js';
 import { addPriceHistory, readPriceHistory } from '../pricehistory.js';
+import { readSets, inSet } from '../sets.js';
 
 /**
  * Obsidian's parseYaml without the implicit `any`.
@@ -92,6 +93,8 @@ export const coinsMethods = {
      * synchronization never sends it, it only adds an empty one if missing.
      */
     const customTitle = d.title_custom === undefined ? null : tx(d.title_custom);
+    // Sets are changed only when the form sends them; synchronization never does.
+    const sets = d.sets === undefined ? null : readSets(d.sets);
     Object.keys(fm).forEach(
       (k) => (fm[k] === undefined || fm[k] === null || fm[k] === '') && delete fm[k]
     );
@@ -113,6 +116,10 @@ export const coinsMethods = {
           if (customTitle !== null) current.title_custom = customTitle;
           else if (!Object.prototype.hasOwnProperty.call(current, 'title_custom'))
             current.title_custom = '';
+          if (sets !== null) {
+            if (sets.length) current.sets = sets;
+            else delete current.sets;
+          }
           if (options.log) addChangeLog(current, diffCoinFields(before, current));
           if (options.prices) addPriceHistory(current, options.prices);
         }
@@ -130,6 +137,7 @@ export const coinsMethods = {
       ordered[key] = value;
       if (key === 'title') ordered.title_custom = customTitle || '';
     }
+    if (sets?.length) ordered.sets = sets;
     Object.keys(fm).forEach((key) => delete fm[key]);
     Object.assign(fm, ordered);
     if (options.log) addChangeLog(fm, [{ field: 'created' }]);
@@ -274,6 +282,7 @@ export const coinsMethods = {
           title_custom: tx(m.title_custom),
           change_log: readChangeLog(m.change_log),
           price_history: readPriceHistory(m.price_history),
+          sets: readSets(m.sets),
           cover: tx(m.cover),
           cover_url: tx(m.cover_url),
           reference_year: tx(m.reference_year),
@@ -343,6 +352,8 @@ export const coinsMethods = {
     );
     if (state.country) list = list.filter((r) => r.country === state.country);
     if (state.year) list = list.filter((r) => r.year === state.year);
+    const set = state.set;
+    if (set) list = list.filter((r) => inSet(r, set));
     if (state.cover) {
       // The dot depends on reference covers anywhere in the collection, not only the filtered coins.
       const index = this.buildReferenceCoverIndex(rows);
@@ -447,6 +458,7 @@ export const coinsMethods = {
       title_custom: tx(match ? fm.title_custom : cached.title_custom),
       change_log: match ? readChangeLog(fm.change_log) : cached.change_log || [],
       price_history: match ? readPriceHistory(fm.price_history) : cached.price_history || [],
+      sets: match ? readSets(fm.sets) : cached.sets || [],
     });
   },
 };

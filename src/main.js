@@ -27,6 +27,8 @@ import { changeLogMethods } from './plugin/changelog.js';
 import { priceHistoryMethods } from './plugin/pricehistory.js';
 import { reminderMethods } from './plugin/reminder.js';
 import { shareMethods } from './plugin/share.js';
+import { setMethods } from './plugin/sets.js';
+import { qualityMethods } from './plugin/quality.js';
 
 /**
  * The plugin class. Its behaviour lives in the method modules in src/plugin/,
@@ -78,5 +80,7 @@ Object.assign(
   changeLogMethods,
   priceHistoryMethods,
   reminderMethods,
-  shareMethods
+  shareMethods,
+  setMethods,
+  qualityMethods
 );

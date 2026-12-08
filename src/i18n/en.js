@@ -429,4 +429,72 @@ export const BASE_LANGUAGE = {
   'settings.priceReminderDays': 'Remind to update prices (days)',
   'settings.priceReminderDaysDesc':
     'Shows a reminder in the dashboard when prices have not been updated for this many days. "Later" hides it for a week. 0 turns it off. Last update: {date}.',
+  'coin.sets': 'Sets',
+  'coin.setsDesc': 'Your own groups of coins, separated by commas, e.g. Castles, For sale.',
+  'filter.set': 'Set',
+  'filter.allSets': 'All sets',
+  'filter.noSet': 'In no set',
+  'sets.title': 'Sets ({count})',
+  'sets.scope':
+    'Your own groups of coins. Whole collection, filters not applied. Click a set to show only its coins; click again to show all.',
+  'sets.selected': 'Set of the selected coins',
+  'sets.namePlaceholder': 'Set name',
+  'sets.add': 'Add to set',
+  'sets.remove': 'Remove from set',
+  'notice.setNameMissing': 'Enter the name of the set.',
+  'notice.setAdded': 'Added {count} coins to the set {set}.',
+  'notice.setRemoved': 'Removed {count} coins from the set {set}.',
+  'command.dataQuality': 'Check collection data',
+  'quality.button': 'Check collection data',
+  'quality.title': 'Collection data check',
+  'quality.summary':
+    'Found {count} problems of {kinds} kinds. Open a coin to correct it; some kinds can be fixed at once.',
+  'quality.none': 'No problems found. The collection data looks good.',
+  'quality.open': 'Open',
+  'quality.more': '…and {count} more.',
+  'quality.showOnDashboard': 'Show on the dashboard',
+  'confirm.dedupe':
+    'Remove duplicate coins? Of each group the owned coin (or the one with the best cover) is kept; owned copies are never removed. Removed notes go to the trash.',
+  'notice.qualityFixed': 'Fixed {count} coins.',
+  'quality.kind.notCoin': 'Notes that are not coins',
+  'quality.desc.notCoin':
+    'Notes in the coins folder without a country or year. They are not shown in the collection.',
+  'quality.kind.duplicate': 'Duplicates',
+  'quality.desc.duplicate': 'Coins with the same country, year, title and mint.',
+  'quality.kind.unknownCountry': 'Unknown country',
+  'quality.desc.unknownCountry':
+    'The country is not a euro country or an issuer added in the settings. Check its spelling.',
+  'quality.kind.badYear': 'Wrong year',
+  'quality.desc.badYear': 'The year is not a four-digit year between 1999 and next year.',
+  'quality.kind.ownedNoQuantity': 'Owned without quantity',
+  'quality.desc.ownedNoQuantity':
+    'Marked as owned with quantity 0, so they do not count in the money spent and the swap list.',
+  'quality.kind.purchaseNotOwned': 'Purchase data of a coin you do not own',
+  'quality.desc.purchaseNotOwned':
+    'An acquisition price or date is set, but the coin is not marked as owned.',
+  'quality.kind.badDate': 'Wrong acquisition date',
+  'quality.desc.badDate': 'The date is not in the YYYY-MM-DD form or is in the future.',
+  'quality.kind.suspiciousPrice': 'Suspicious purchase price',
+  'quality.desc.suspiciousPrice':
+    'The price per piece is more than 5 times the Numista UNC price in the same currency. Check for a typo or the price of several pieces.',
+  'quality.kind.brokenCover': 'Cover file missing',
+  'quality.desc.brokenCover': 'The cover link points to a file that is not in the vault.',
+  'quality.kind.noCover': 'Without a cover',
+  'quality.desc.noCover': 'No own or reference cover (grey dot).',
+  'quality.kind.noNumista': 'Not linked to Numista',
+  'quality.desc.noNumista':
+    'Without a Numista id: no prices and no data updates. Synchronization of the coin’s country and year links it.',
+  'quality.kind.noPrice': 'Without a Numista price',
+  'quality.desc.noPrice':
+    'Linked to Numista but without a UNC price; not counted in the collection value.',
+  'quality.kind.spaces': 'Spaces at the start or end',
+  'quality.desc.spaces':
+    'Country, year, title, own name or mint begins or ends with a space, which can break filters and search.',
+  'quality.kind.noAdded': 'Without an added date',
+  'quality.desc.noAdded':
+    'The date the coin was added is taken from the file, which changes when the vault is copied. Saving it keeps the sorting by date added.',
+  'quality.fix.duplicate': 'Remove duplicates',
+  'quality.fix.ownedNoQuantity': 'Set quantity 1 ({count})',
+  'quality.fix.spaces': 'Remove the spaces ({count})',
+  'quality.fix.noAdded': 'Save the date from the file ({count})',
 };

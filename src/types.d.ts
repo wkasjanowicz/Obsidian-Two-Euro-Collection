@@ -29,6 +29,8 @@ import type { changeLogMethods } from './plugin/changelog.js';
 import type { priceHistoryMethods } from './plugin/pricehistory.js';
 import type { reminderMethods } from './plugin/reminder.js';
 import type { shareMethods } from './plugin/share.js';
+import type { setMethods } from './plugin/sets.js';
+import type { qualityMethods } from './plugin/quality.js';
 import type { EuroSettings } from './ui/EuroSettings.js';
 
 type Mixins = typeof lifecycleMethods &
@@ -57,7 +59,9 @@ type Mixins = typeof lifecycleMethods &
   typeof changeLogMethods &
   typeof priceHistoryMethods &
   typeof reminderMethods &
-  typeof shareMethods;
+  typeof shareMethods &
+  typeof setMethods &
+  typeof qualityMethods;
 
 /** Numista prices of a coin on one day (price_history property). */
 export interface PriceHistoryEntry {
@@ -88,6 +92,10 @@ export interface DashboardState {
   statsOpen: boolean;
   /** The joint issues section is unfolded. */
   jointOpen?: boolean;
+  /** The sets section is unfolded. */
+  setsOpen?: boolean;
+  /** Show only the coins of this set (NO_SET: coins in no set). */
+  set?: string;
   /** Cover dot filter: '' (all), 'exact', 'reference', 'missing' or 'own'. */
   cover?: string;
 }
@@ -177,6 +185,8 @@ export type CoinRow = {
   change_log: ChangeEntry[];
   /** Numista prices over time (price_history), oldest first. */
   price_history: PriceHistoryEntry[];
+  /** The user's own sets the coin belongs to (sets property). */
+  sets: string[];
   cover: string;
   cover_url: string;
   reference_year: string;

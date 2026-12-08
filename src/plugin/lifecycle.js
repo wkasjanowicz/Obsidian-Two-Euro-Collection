@@ -3,6 +3,7 @@ import { VIEW_TYPE_FILTERS } from '../constants.js';
 import { errorText } from '../utils.js';
 import { CoinModal } from '../ui/CoinModal.js';
 import { EuroSettings } from '../ui/EuroSettings.js';
+import { DataQualityModal } from '../ui/DataQualityModal.js';
 import { EuroFiltersView } from '../ui/EuroFiltersView.js';
 import { SyncReportModal } from '../ui/SyncReportModal.js';
 
@@ -161,6 +162,11 @@ export const lifecycleMethods = {
       id: 'two-euro-sync-report',
       name: this.t('command.syncReport'),
       callback: () => new SyncReportModal(this.app, this).open(),
+    });
+    this.addCommand({
+      id: 'two-euro-data-quality',
+      name: this.t('command.dataQuality'),
+      callback: () => new DataQualityModal(this.app, this).open(),
     });
     this.addCommand({
       id: 'two-euro-diagnostics',

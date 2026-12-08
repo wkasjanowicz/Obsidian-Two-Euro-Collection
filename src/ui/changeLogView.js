@@ -18,6 +18,7 @@ const FIELD_LABELS = /** @type {Record<string, string>} */ ({
   reference_year: 'coin.referenceYear',
   cover_locked: 'coin.coverLocked',
   own_cover: 'coin.ownCover',
+  sets: 'coin.sets',
 });
 
 /**

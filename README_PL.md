@@ -21,7 +21,9 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Aktualizacja cen Numista na żądanie z przypomnieniem, gdy są nieaktualne, historia wartości kolekcji i historia cen każdej monety.
 - Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), koszt skompletowania, wydatki i monety do wymiany oraz mapa Europy pokolorowana według postępu w każdym kraju.
 - Wspólne emisje wszystkich krajów strefy euro (2007, 2009, 2012, 2015, 2022) z postępem kraj po kraju.
-- Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ, monety do wymiany i kolor kropki okładki.
+- Własne zestawy monet (np. Zamki albo Na sprzedaż), każdy z postępem, filtrem, eksportami i stroną do udostępnienia.
+- Sprawdzanie danych kolekcji (duplikaty, błędne daty, podejrzane ceny, brakujące pliki okładek…) z naprawą części problemów jednym kliknięciem.
+- Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, zestaw, posiadanie, typ, monety do wymiany i kolor kropki okładki.
 - Sortowanie według roku, kraju lub historii: ostatnio dodane, ostatnio nabyte i ostatnio zmienione monety.
 - Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown oraz lista monet do druku (tabela dla każdego rocznika z nakładem, ceną zapłaconą i oznaczeniem posiadania); każda także jako plik CSV. Lista zakupów brakujących monet od najtańszych, z kosztem skompletowania.
 - Zapis kolekcji jako strony internetowej w jednym pliku do udostępnienia: postęp, mapa i wszystkie monety z małymi zdjęciami.
@@ -351,6 +353,16 @@ Kliknij etykietę, aby otworzyć edytor pierwszej brakującej monety tego kraju 
 
 **Historia wartości** zapisuje jedną migawkę całej kolekcji dziennie. Migawka zapisuje się automatycznie po **Aktualizuj ceny** albo ręcznie poleceniem **Zapisz migawkę wartości kolekcji**.
 
+### Zestawy
+
+Zestawy to Twoje własne grupy monet w kolekcji, np. *Zamki*, *Prezent dla Tomka* albo *Na sprzedaż*. Moneta może należeć do kilku zestawów. Są zapisywane w notatce we właściwości `sets` (lista), więc można ich też używać w Bazach i wyszukiwaniu.
+
+- **Dodawanie do zestawu:** zaznacz monety na dashboardzie, w panelu bocznym w polu **Zestaw zaznaczonych monet** wpisz nazwę (istniejące nazwy są podpowiadane) i kliknij **Dodaj do zestawu**; **Usuń z zestawu** je wyjmuje. Można też wpisać zestawy, oddzielone przecinkami, w polu **Zestawy** w edytorze monety.
+- **Pokazanie zestawu:** wybierz go w filtrze **Zestaw** w panelu bocznym (**Bez zestawu** pokazuje monety spoza zestawów) albo kliknij go w sekcji **Zestawy** na dashboardzie.
+- Sekcja **Zestawy**: pod statystykami zwijana sekcja pokazuje każdy zestaw z `posiadane / wszystkie (%)` i paskiem postępu. Zawsze obejmuje całą kolekcję; aktywny zestaw jest wyróżniony, a ponowne kliknięcie wyłącza filtr.
+
+Gdy zestaw jest wybrany, statystyki, mapa, eksporty (listy, lista zakupów) i strona do udostępnienia obejmują tylko jego monety, więc każdy zestaw ma własny postęp i własną stronę. Synchronizacja nigdy nie zmienia zestawów, a dodanie lub usunięcie monety trafia do jej historii zmian.
+
 ## Eksport list
 
 W panelu bocznym wybierz **Brakujące monety**, **Posiadane monety** albo **Monety do wymiany** (pozostałe opcje są opisane niżej) i kliknij **Eksportuj listę** (dostępne też jako polecenia). Eksport uwzględnia bieżące filtry kraju, roku, typu i wyszukiwania i tworzy w folderze kolekcji dwa pliki:
@@ -538,6 +550,29 @@ Nazwy folderów, nazwę notatki dashboardu i domyślną walutę zakupu ustawiasz
 
 Suwak **Monet w wierszu** obsługuje wartości od 4 do 10 na desktopie. Na telefonie układ responsywny używa trzech kolumn.
 
+## Sprawdzanie danych kolekcji
+
+**Sprawdź dane kolekcji** (przycisk w części **Konfiguracja** panelu bocznego albo polecenie o tej samej nazwie) otwiera raport problemów w notatkach monet, pogrupowanych według rodzaju. Każdy rodzaj ma krótkie wyjaśnienie, a każda moneta przycisk **Otwórz**, który otwiera jej edytor.
+
+| Rodzaj | Co oznacza | Naprawa jednym kliknięciem |
+| --- | --- | --- |
+| Notatki, które nie są monetami | notatki w folderze monet bez kraju lub roku, niewidoczne w kolekcji | – |
+| Duplikaty | ten sam kraj, rok, tytuł i mennica | **Usuń duplikaty** (zostawia posiadaną kopię, zob. *Konserwacja: usuń duplikaty*) |
+| Nieznany kraj | nie jest krajem strefy euro ani emitentem dodanym w ustawieniach | – |
+| Błędny rok | nie jest rokiem od 1999 do przyszłego roku | – |
+| Posiadane bez liczby sztuk | posiadane z liczbą sztuk 0, więc nie liczą się do wydatków i wymiany | **Ustaw 1 sztukę** |
+| Dane zakupu monety, której nie masz | cena zakupu (powyżej 0) lub data przy monecie nieoznaczonej jako posiadana | – |
+| Błędna data zakupu | nie RRRR-MM-DD albo w przyszłości | – |
+| Podejrzana cena zakupu | ponad 5 × cena UNC z Numista w tej samej walucie | – |
+| Brak pliku okładki | link do okładki wskazuje plik, którego nie ma w vaulcie | – |
+| Bez okładki | szara kropka | **Pokaż na dashboardzie** ustawia filtr okładki |
+| Niepołączone z Numista | brak identyfikatora Numista, więc bez cen i aktualizacji | – |
+| Bez ceny z Numista | połączone, ale bez ceny UNC | **Aktualizuj ceny** |
+| Spacje na początku lub końcu | w kraju, roku, tytule, własnej nazwie lub mennicy | **Usuń spacje** |
+| Bez daty dodania | data dodania jest brana z pliku i zmienia się przy kopiowaniu vaulta | **Zapisz datę z pliku** |
+
+Sprawdzenie tylko czyta notatki; nic się nie zmienia, dopóki nie klikniesz naprawy. Notatki utworzone, zanim wtyczka zaczęła zapisywać datę dodania, trafiają wszystkie do *Bez daty dodania*; jedno kliknięcie zapisuje ją dla wszystkich.
+
 ## Przydatne polecenia
 
 Otwórz paletę poleceń i wyszukaj **2 Euro Collection**. Najważniejsze polecenia:
@@ -554,6 +589,7 @@ Otwórz paletę poleceń i wyszukaj **2 Euro Collection**. Najważniejsze polece
 - Przerwij trwającą synchronizację lub operację wsadową;
 - Usuń tło z okładki aktualnej monety;
 - Zastosuj preset Moneta katalogowa do aktualnej monety;
+- Sprawdź dane kolekcji;
 - Skopiuj diagnostykę do zgłoszenia błędu.
 
 Polecenia naprawcze zaczynają się od **Konserwacja:**, na przykład *Konserwacja: usuń duplikaty*, *Konserwacja: konwertuj okładki PNG do WebP*, *Konserwacja: usuń nieoficjalne importy Numista* i *Konserwacja: ujednolić tytuły „2 Euros” → „2 Euro”*.

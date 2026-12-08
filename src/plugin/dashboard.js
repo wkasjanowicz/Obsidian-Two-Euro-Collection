@@ -22,6 +22,7 @@ export const dashboardMethods = {
         groupBy: 'none',
         statsOpen: false,
         jointOpen: false,
+        set: '',
         cover: '',
       }),
     };
@@ -232,6 +233,7 @@ export const dashboardMethods = {
     const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: '' }) : list;
     this.renderStats(el, list, state, locale, mapRows);
     this.renderJointIssues(el, rows, state);
+    this.renderSetsProgress(el, rows, state);
     const groups = groupRows(list, state.groupBy, state.sortMode, locale);
     const grid = el.createDiv({ cls: 'twoeuro-grid' });
     grid.addEventListener('keydown', (event) => this.handleGridKeydown(grid, event));

@@ -23,7 +23,7 @@ __export(main_exports, {
   default: () => TwoEuroCollectionPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian28 = require("obsidian");
+var import_obsidian31 = require("obsidian");
 
 // src/ui/ConfirmModal.js
 var import_obsidian = require("obsidian");
@@ -797,7 +797,63 @@ var BASE_LANGUAGE = {
   "reminder.pricesOld": "Numista prices were last updated {days} days ago.",
   "reminder.later": "Later",
   "settings.priceReminderDays": "Remind to update prices (days)",
-  "settings.priceReminderDaysDesc": 'Shows a reminder in the dashboard when prices have not been updated for this many days. "Later" hides it for a week. 0 turns it off. Last update: {date}.'
+  "settings.priceReminderDaysDesc": 'Shows a reminder in the dashboard when prices have not been updated for this many days. "Later" hides it for a week. 0 turns it off. Last update: {date}.',
+  "coin.sets": "Sets",
+  "coin.setsDesc": "Your own groups of coins, separated by commas, e.g. Castles, For sale.",
+  "filter.set": "Set",
+  "filter.allSets": "All sets",
+  "filter.noSet": "In no set",
+  "sets.title": "Sets ({count})",
+  "sets.scope": "Your own groups of coins. Whole collection, filters not applied. Click a set to show only its coins; click again to show all.",
+  "sets.selected": "Set of the selected coins",
+  "sets.namePlaceholder": "Set name",
+  "sets.add": "Add to set",
+  "sets.remove": "Remove from set",
+  "notice.setNameMissing": "Enter the name of the set.",
+  "notice.setAdded": "Added {count} coins to the set {set}.",
+  "notice.setRemoved": "Removed {count} coins from the set {set}.",
+  "command.dataQuality": "Check collection data",
+  "quality.button": "Check collection data",
+  "quality.title": "Collection data check",
+  "quality.summary": "Found {count} problems of {kinds} kinds. Open a coin to correct it; some kinds can be fixed at once.",
+  "quality.none": "No problems found. The collection data looks good.",
+  "quality.open": "Open",
+  "quality.more": "…and {count} more.",
+  "quality.showOnDashboard": "Show on the dashboard",
+  "confirm.dedupe": "Remove duplicate coins? Of each group the owned coin (or the one with the best cover) is kept; owned copies are never removed. Removed notes go to the trash.",
+  "notice.qualityFixed": "Fixed {count} coins.",
+  "quality.kind.notCoin": "Notes that are not coins",
+  "quality.desc.notCoin": "Notes in the coins folder without a country or year. They are not shown in the collection.",
+  "quality.kind.duplicate": "Duplicates",
+  "quality.desc.duplicate": "Coins with the same country, year, title and mint.",
+  "quality.kind.unknownCountry": "Unknown country",
+  "quality.desc.unknownCountry": "The country is not a euro country or an issuer added in the settings. Check its spelling.",
+  "quality.kind.badYear": "Wrong year",
+  "quality.desc.badYear": "The year is not a four-digit year between 1999 and next year.",
+  "quality.kind.ownedNoQuantity": "Owned without quantity",
+  "quality.desc.ownedNoQuantity": "Marked as owned with quantity 0, so they do not count in the money spent and the swap list.",
+  "quality.kind.purchaseNotOwned": "Purchase data of a coin you do not own",
+  "quality.desc.purchaseNotOwned": "An acquisition price or date is set, but the coin is not marked as owned.",
+  "quality.kind.badDate": "Wrong acquisition date",
+  "quality.desc.badDate": "The date is not in the YYYY-MM-DD form or is in the future.",
+  "quality.kind.suspiciousPrice": "Suspicious purchase price",
+  "quality.desc.suspiciousPrice": "The price per piece is more than 5 times the Numista UNC price in the same currency. Check for a typo or the price of several pieces.",
+  "quality.kind.brokenCover": "Cover file missing",
+  "quality.desc.brokenCover": "The cover link points to a file that is not in the vault.",
+  "quality.kind.noCover": "Without a cover",
+  "quality.desc.noCover": "No own or reference cover (grey dot).",
+  "quality.kind.noNumista": "Not linked to Numista",
+  "quality.desc.noNumista": "Without a Numista id: no prices and no data updates. Synchronization of the coin’s country and year links it.",
+  "quality.kind.noPrice": "Without a Numista price",
+  "quality.desc.noPrice": "Linked to Numista but without a UNC price; not counted in the collection value.",
+  "quality.kind.spaces": "Spaces at the start or end",
+  "quality.desc.spaces": "Country, year, title, own name or mint begins or ends with a space, which can break filters and search.",
+  "quality.kind.noAdded": "Without an added date",
+  "quality.desc.noAdded": "The date the coin was added is taken from the file, which changes when the vault is copied. Saving it keeps the sorting by date added.",
+  "quality.fix.duplicate": "Remove duplicates",
+  "quality.fix.ownedNoQuantity": "Set quantity 1 ({count})",
+  "quality.fix.spaces": "Remove the spaces ({count})",
+  "quality.fix.noAdded": "Save the date from the file ({count})"
 };
 
 // Languages/pl.json
@@ -1184,7 +1240,63 @@ var pl_default = {
     "reminder.pricesOld": "Ceny z Numista były ostatnio aktualizowane {days} dni temu.",
     "reminder.later": "Później",
     "settings.priceReminderDays": "Przypomnienie o aktualizacji cen (dni)",
-    "settings.priceReminderDaysDesc": "Pokazuje przypomnienie w dashboardzie, gdy ceny nie były aktualizowane przez tyle dni. „Później” ukrywa je na tydzień. 0 wyłącza. Ostatnia aktualizacja: {date}."
+    "settings.priceReminderDaysDesc": "Pokazuje przypomnienie w dashboardzie, gdy ceny nie były aktualizowane przez tyle dni. „Później” ukrywa je na tydzień. 0 wyłącza. Ostatnia aktualizacja: {date}.",
+    "coin.sets": "Zestawy",
+    "coin.setsDesc": "Twoje własne grupy monet, oddzielone przecinkami, np. Zamki, Na sprzedaż.",
+    "filter.set": "Zestaw",
+    "filter.allSets": "Wszystkie zestawy",
+    "filter.noSet": "Bez zestawu",
+    "sets.title": "Zestawy ({count})",
+    "sets.scope": "Twoje własne grupy monet. Cała kolekcja, bez filtrów. Kliknij zestaw, aby pokazać tylko jego monety; kliknij ponownie, aby pokazać wszystkie.",
+    "sets.selected": "Zestaw zaznaczonych monet",
+    "sets.namePlaceholder": "Nazwa zestawu",
+    "sets.add": "Dodaj do zestawu",
+    "sets.remove": "Usuń z zestawu",
+    "notice.setNameMissing": "Wpisz nazwę zestawu.",
+    "notice.setAdded": "Dodano {count} monet do zestawu {set}.",
+    "notice.setRemoved": "Usunięto {count} monet z zestawu {set}.",
+    "command.dataQuality": "Sprawdź dane kolekcji",
+    "quality.button": "Sprawdź dane kolekcji",
+    "quality.title": "Sprawdzenie danych kolekcji",
+    "quality.summary": "Znaleziono {count} problemów w {kinds} rodzajach. Otwórz monetę, aby ją poprawić; część rodzajów można naprawić od razu.",
+    "quality.none": "Nie znaleziono problemów. Dane kolekcji wyglądają dobrze.",
+    "quality.open": "Otwórz",
+    "quality.more": "…i {count} więcej.",
+    "quality.showOnDashboard": "Pokaż na dashboardzie",
+    "confirm.dedupe": "Usunąć zduplikowane monety? Z każdej grupy zostaje moneta posiadana (albo ta z najlepszą okładką); posiadane kopie nigdy nie są usuwane. Usunięte notatki trafiają do kosza.",
+    "notice.qualityFixed": "Naprawiono {count} monet.",
+    "quality.kind.notCoin": "Notatki, które nie są monetami",
+    "quality.desc.notCoin": "Notatki w folderze monet bez kraju lub roku. Nie są widoczne w kolekcji.",
+    "quality.kind.duplicate": "Duplikaty",
+    "quality.desc.duplicate": "Monety o tym samym kraju, roku, tytule i mennicy.",
+    "quality.kind.unknownCountry": "Nieznany kraj",
+    "quality.desc.unknownCountry": "Kraj nie jest krajem strefy euro ani emitentem dodanym w ustawieniach. Sprawdź pisownię.",
+    "quality.kind.badYear": "Błędny rok",
+    "quality.desc.badYear": "Rok nie jest czterocyfrowym rokiem między 1999 a przyszłym rokiem.",
+    "quality.kind.ownedNoQuantity": "Posiadane bez liczby sztuk",
+    "quality.desc.ownedNoQuantity": "Oznaczone jako posiadane z liczbą sztuk 0, więc nie liczą się do wydatków i listy wymiany.",
+    "quality.kind.purchaseNotOwned": "Dane zakupu monety, której nie masz",
+    "quality.desc.purchaseNotOwned": "Ustawiona jest cena lub data zakupu, ale moneta nie jest oznaczona jako posiadana.",
+    "quality.kind.badDate": "Błędna data zakupu",
+    "quality.desc.badDate": "Data nie ma postaci RRRR-MM-DD albo jest w przyszłości.",
+    "quality.kind.suspiciousPrice": "Podejrzana cena zakupu",
+    "quality.desc.suspiciousPrice": "Cena za sztukę jest ponad 5 razy wyższa od ceny UNC z Numista w tej samej walucie. Sprawdź literówkę albo cenę za kilka sztuk.",
+    "quality.kind.brokenCover": "Brak pliku okładki",
+    "quality.desc.brokenCover": "Link do okładki wskazuje plik, którego nie ma w vaulcie.",
+    "quality.kind.noCover": "Bez okładki",
+    "quality.desc.noCover": "Brak własnej i referencyjnej okładki (szara kropka).",
+    "quality.kind.noNumista": "Niepołączone z Numista",
+    "quality.desc.noNumista": "Bez identyfikatora Numista: bez cen i aktualizacji danych. Synchronizacja kraju i roku monety ją połączy.",
+    "quality.kind.noPrice": "Bez ceny z Numista",
+    "quality.desc.noPrice": "Połączone z Numista, ale bez ceny UNC; nie liczą się do wartości kolekcji.",
+    "quality.kind.spaces": "Spacje na początku lub końcu",
+    "quality.desc.spaces": "Kraj, rok, tytuł, własna nazwa lub mennica zaczyna się albo kończy spacją, co może psuć filtry i wyszukiwanie.",
+    "quality.kind.noAdded": "Bez daty dodania",
+    "quality.desc.noAdded": "Data dodania monety jest brana z pliku, a ta zmienia się przy kopiowaniu vaulta. Zapisanie jej utrzymuje sortowanie po dacie dodania.",
+    "quality.fix.duplicate": "Usuń duplikaty",
+    "quality.fix.ownedNoQuantity": "Ustaw 1 sztukę ({count})",
+    "quality.fix.spaces": "Usuń spacje ({count})",
+    "quality.fix.noAdded": "Zapisz datę z pliku ({count})"
   }
 };
 
@@ -1572,7 +1684,63 @@ var de_default = {
     "reminder.pricesOld": "Die Numista-Preise wurden zuletzt vor {days} Tagen aktualisiert.",
     "reminder.later": "Später",
     "settings.priceReminderDays": "An Preisaktualisierung erinnern (Tage)",
-    "settings.priceReminderDaysDesc": "Zeigt eine Erinnerung im Dashboard, wenn die Preise so viele Tage nicht aktualisiert wurden. „Später“ blendet sie eine Woche aus. 0 schaltet sie aus. Letzte Aktualisierung: {date}."
+    "settings.priceReminderDaysDesc": "Zeigt eine Erinnerung im Dashboard, wenn die Preise so viele Tage nicht aktualisiert wurden. „Später“ blendet sie eine Woche aus. 0 schaltet sie aus. Letzte Aktualisierung: {date}.",
+    "coin.sets": "Sets",
+    "coin.setsDesc": "Deine eigenen Münzgruppen, durch Kommas getrennt, z. B. Burgen, Zu verkaufen.",
+    "filter.set": "Set",
+    "filter.allSets": "Alle Sets",
+    "filter.noSet": "In keinem Set",
+    "sets.title": "Sets ({count})",
+    "sets.scope": "Deine eigenen Münzgruppen. Ganze Sammlung, ohne Filter. Klicke auf ein Set, um nur seine Münzen zu zeigen; erneut klicken zeigt alle.",
+    "sets.selected": "Set der ausgewählten Münzen",
+    "sets.namePlaceholder": "Name des Sets",
+    "sets.add": "Zum Set hinzufügen",
+    "sets.remove": "Aus dem Set entfernen",
+    "notice.setNameMissing": "Gib den Namen des Sets ein.",
+    "notice.setAdded": "{count} Münzen zum Set {set} hinzugefügt.",
+    "notice.setRemoved": "{count} Münzen aus dem Set {set} entfernt.",
+    "command.dataQuality": "Sammlungsdaten prüfen",
+    "quality.button": "Sammlungsdaten prüfen",
+    "quality.title": "Prüfung der Sammlungsdaten",
+    "quality.summary": "{count} Probleme in {kinds} Arten gefunden. Öffne eine Münze, um sie zu korrigieren; manche Arten lassen sich sofort beheben.",
+    "quality.none": "Keine Probleme gefunden. Die Sammlungsdaten sehen gut aus.",
+    "quality.open": "Öffnen",
+    "quality.more": "…und {count} weitere.",
+    "quality.showOnDashboard": "Im Dashboard zeigen",
+    "confirm.dedupe": "Doppelte Münzen entfernen? Aus jeder Gruppe bleibt die vorhandene Münze (oder die mit dem besten Bild); vorhandene Kopien werden nie entfernt. Entfernte Notizen kommen in den Papierkorb.",
+    "notice.qualityFixed": "{count} Münzen behoben.",
+    "quality.kind.notCoin": "Notizen, die keine Münzen sind",
+    "quality.desc.notCoin": "Notizen im Münzordner ohne Land oder Jahr. Sie erscheinen nicht in der Sammlung.",
+    "quality.kind.duplicate": "Duplikate",
+    "quality.desc.duplicate": "Münzen mit gleichem Land, Jahr, Titel und Prägestätte.",
+    "quality.kind.unknownCountry": "Unbekanntes Land",
+    "quality.desc.unknownCountry": "Das Land ist kein Euro-Land und kein in den Einstellungen hinzugefügter Ausgeber. Prüfe die Schreibweise.",
+    "quality.kind.badYear": "Falsches Jahr",
+    "quality.desc.badYear": "Das Jahr ist keine vierstellige Jahreszahl zwischen 1999 und dem nächsten Jahr.",
+    "quality.kind.ownedNoQuantity": "Vorhanden ohne Anzahl",
+    "quality.desc.ownedNoQuantity": "Als vorhanden markiert mit Anzahl 0; sie zählen nicht zu den Ausgaben und der Tauschliste.",
+    "quality.kind.purchaseNotOwned": "Kaufdaten einer nicht vorhandenen Münze",
+    "quality.desc.purchaseNotOwned": "Kaufpreis oder -datum ist gesetzt, die Münze ist aber nicht als vorhanden markiert.",
+    "quality.kind.badDate": "Falsches Kaufdatum",
+    "quality.desc.badDate": "Das Datum hat nicht die Form JJJJ-MM-TT oder liegt in der Zukunft.",
+    "quality.kind.suspiciousPrice": "Verdächtiger Kaufpreis",
+    "quality.desc.suspiciousPrice": "Der Stückpreis ist mehr als 5-mal so hoch wie der Numista-UNC-Preis in derselben Währung. Prüfe auf Tippfehler oder den Preis mehrerer Stücke.",
+    "quality.kind.brokenCover": "Bilddatei fehlt",
+    "quality.desc.brokenCover": "Der Bildlink zeigt auf eine Datei, die nicht im Vault ist.",
+    "quality.kind.noCover": "Ohne Bild",
+    "quality.desc.noCover": "Kein eigenes und kein Referenzbild (grauer Punkt).",
+    "quality.kind.noNumista": "Nicht mit Numista verknüpft",
+    "quality.desc.noNumista": "Ohne Numista-ID: keine Preise und keine Datenaktualisierung. Eine Synchronisierung von Land und Jahr verknüpft sie.",
+    "quality.kind.noPrice": "Ohne Numista-Preis",
+    "quality.desc.noPrice": "Mit Numista verknüpft, aber ohne UNC-Preis; zählt nicht zum Sammlungswert.",
+    "quality.kind.spaces": "Leerzeichen am Anfang oder Ende",
+    "quality.desc.spaces": "Land, Jahr, Titel, eigener Name oder Prägestätte beginnt oder endet mit einem Leerzeichen, was Filter und Suche stören kann.",
+    "quality.kind.noAdded": "Ohne Hinzufügedatum",
+    "quality.desc.noAdded": "Das Hinzufügedatum wird aus der Datei genommen und ändert sich beim Kopieren des Vaults. Speichern erhält die Sortierung nach Hinzufügedatum.",
+    "quality.fix.duplicate": "Duplikate entfernen",
+    "quality.fix.ownedNoQuantity": "Anzahl 1 setzen ({count})",
+    "quality.fix.spaces": "Leerzeichen entfernen ({count})",
+    "quality.fix.noAdded": "Datum aus der Datei speichern ({count})"
   }
 };
 
@@ -1960,7 +2128,63 @@ var fr_default = {
     "reminder.pricesOld": "Les prix Numista ont été mis à jour il y a {days} jours.",
     "reminder.later": "Plus tard",
     "settings.priceReminderDays": "Rappel de mise à jour des prix (jours)",
-    "settings.priceReminderDaysDesc": "Affiche un rappel dans le tableau de bord quand les prix n'ont pas été mis à jour depuis ce nombre de jours. « Plus tard » le masque une semaine. 0 le désactive. Dernière mise à jour : {date}."
+    "settings.priceReminderDaysDesc": "Affiche un rappel dans le tableau de bord quand les prix n'ont pas été mis à jour depuis ce nombre de jours. « Plus tard » le masque une semaine. 0 le désactive. Dernière mise à jour : {date}.",
+    "coin.sets": "Ensembles",
+    "coin.setsDesc": "Vos propres groupes de pièces, séparés par des virgules, p. ex. Châteaux, À vendre.",
+    "filter.set": "Ensemble",
+    "filter.allSets": "Tous les ensembles",
+    "filter.noSet": "Dans aucun ensemble",
+    "sets.title": "Ensembles ({count})",
+    "sets.scope": "Vos propres groupes de pièces. Toute la collection, sans filtres. Cliquez sur un ensemble pour n’afficher que ses pièces ; cliquez à nouveau pour tout afficher.",
+    "sets.selected": "Ensemble des pièces sélectionnées",
+    "sets.namePlaceholder": "Nom de l’ensemble",
+    "sets.add": "Ajouter à l’ensemble",
+    "sets.remove": "Retirer de l’ensemble",
+    "notice.setNameMissing": "Saisissez le nom de l’ensemble.",
+    "notice.setAdded": "{count} pièces ajoutées à l’ensemble {set}.",
+    "notice.setRemoved": "{count} pièces retirées de l’ensemble {set}.",
+    "command.dataQuality": "Vérifier les données de la collection",
+    "quality.button": "Vérifier les données de la collection",
+    "quality.title": "Vérification des données de la collection",
+    "quality.summary": "{count} problèmes trouvés dans {kinds} catégories. Ouvrez une pièce pour la corriger ; certaines catégories se corrigent d’un coup.",
+    "quality.none": "Aucun problème trouvé. Les données de la collection sont en bon état.",
+    "quality.open": "Ouvrir",
+    "quality.more": "…et {count} de plus.",
+    "quality.showOnDashboard": "Afficher dans le tableau de bord",
+    "confirm.dedupe": "Supprimer les pièces en double ? Dans chaque groupe, la pièce possédée (ou celle avec la meilleure image) est conservée ; les copies possédées ne sont jamais supprimées. Les notes supprimées vont à la corbeille.",
+    "notice.qualityFixed": "{count} pièces corrigées.",
+    "quality.kind.notCoin": "Notes qui ne sont pas des pièces",
+    "quality.desc.notCoin": "Notes du dossier des pièces sans pays ni année. Elles n’apparaissent pas dans la collection.",
+    "quality.kind.duplicate": "Doublons",
+    "quality.desc.duplicate": "Pièces avec le même pays, la même année, le même titre et le même atelier.",
+    "quality.kind.unknownCountry": "Pays inconnu",
+    "quality.desc.unknownCountry": "Le pays n’est pas un pays de la zone euro ni un émetteur ajouté dans les réglages. Vérifiez l’orthographe.",
+    "quality.kind.badYear": "Année incorrecte",
+    "quality.desc.badYear": "L’année n’est pas une année à quatre chiffres entre 1999 et l’année prochaine.",
+    "quality.kind.ownedNoQuantity": "Possédées sans quantité",
+    "quality.desc.ownedNoQuantity": "Marquées comme possédées avec une quantité 0 ; elles ne comptent pas dans les dépenses ni la liste d’échange.",
+    "quality.kind.purchaseNotOwned": "Données d’achat d’une pièce non possédée",
+    "quality.desc.purchaseNotOwned": "Un prix ou une date d’achat est renseigné, mais la pièce n’est pas marquée comme possédée.",
+    "quality.kind.badDate": "Date d’achat incorrecte",
+    "quality.desc.badDate": "La date n’est pas au format AAAA-MM-JJ ou est dans le futur.",
+    "quality.kind.suspiciousPrice": "Prix d’achat suspect",
+    "quality.desc.suspiciousPrice": "Le prix unitaire dépasse 5 fois le prix UNC Numista dans la même devise. Vérifiez une faute de frappe ou le prix de plusieurs pièces.",
+    "quality.kind.brokenCover": "Fichier d’image manquant",
+    "quality.desc.brokenCover": "Le lien de l’image pointe vers un fichier absent du coffre.",
+    "quality.kind.noCover": "Sans image",
+    "quality.desc.noCover": "Ni image propre ni image de référence (point gris).",
+    "quality.kind.noNumista": "Non liées à Numista",
+    "quality.desc.noNumista": "Sans identifiant Numista : ni prix ni mise à jour. Une synchronisation du pays et de l’année les relie.",
+    "quality.kind.noPrice": "Sans prix Numista",
+    "quality.desc.noPrice": "Liées à Numista mais sans prix UNC ; non comptées dans la valeur de la collection.",
+    "quality.kind.spaces": "Espaces au début ou à la fin",
+    "quality.desc.spaces": "Le pays, l’année, le titre, le nom personnel ou l’atelier commence ou finit par une espace, ce qui peut gêner les filtres et la recherche.",
+    "quality.kind.noAdded": "Sans date d’ajout",
+    "quality.desc.noAdded": "La date d’ajout est prise du fichier, qui change quand le coffre est copié. L’enregistrer conserve le tri par date d’ajout.",
+    "quality.fix.duplicate": "Supprimer les doublons",
+    "quality.fix.ownedNoQuantity": "Mettre la quantité à 1 ({count})",
+    "quality.fix.spaces": "Supprimer les espaces ({count})",
+    "quality.fix.noAdded": "Enregistrer la date du fichier ({count})"
   }
 };
 
@@ -2220,6 +2444,39 @@ ${list}`)) {
 // src/plugin/coins.js
 var import_obsidian4 = require("obsidian");
 
+// src/sets.js
+var NO_SET = "__none__";
+function readSets(value) {
+  const items = Array.isArray(value) ? value : tx(value).split(",");
+  const sets = [];
+  for (
+    const item of
+    /** @type {unknown[]} */
+    items
+  ) {
+    const name = tx(item).replace(/\s+/g, " ");
+    if (name && !sets.some((s) => s.toLowerCase() === name.toLowerCase())) sets.push(name);
+  }
+  return sets;
+}
+function collectSets(rows, locale) {
+  const sets = /* @__PURE__ */ new Map();
+  for (const row of rows)
+    for (const name of row.sets || []) {
+      const key = name.toLowerCase();
+      const entry = sets.get(key) || { name, owned: 0, total: 0 };
+      entry.total++;
+      if (row.owned) entry.owned++;
+      sets.set(key, entry);
+    }
+  return [...sets.values()].sort((a, b) => a.name.localeCompare(b.name, locale));
+}
+function inSet(row, set) {
+  const sets = row.sets || [];
+  if (set === NO_SET) return !sets.length;
+  return sets.some((name) => name.toLowerCase() === set.toLowerCase());
+}
+
 // src/changelog.js
 var CHANGE_LOG_LIMIT = 30;
 var CHANGE_FIELDS = {
@@ -2238,11 +2495,13 @@ var CHANGE_FIELDS = {
   year: "text",
   reference_year: "text",
   cover_locked: "bool",
-  own_cover: "bool"
+  own_cover: "bool",
+  sets: "list"
 };
 var normalize = (kind, value) => {
   if (kind === "bool") return isTrue(value);
   if (kind === "number") return toNum(value) ?? "";
+  if (kind === "list") return readSets(value).join(", ");
   return tx(value);
 };
 function diffCoinFields(before, after) {
@@ -2405,6 +2664,7 @@ var coinsMethods = {
     };
     const managedKeys = Object.keys(fm);
     const customTitle = d.title_custom === void 0 ? null : tx(d.title_custom);
+    const sets = d.sets === void 0 ? null : readSets(d.sets);
     Object.keys(fm).forEach(
       (k) => (fm[k] === void 0 || fm[k] === null || fm[k] === "") && delete fm[k]
     );
@@ -2422,6 +2682,10 @@ var coinsMethods = {
           if (customTitle !== null) current.title_custom = customTitle;
           else if (!Object.prototype.hasOwnProperty.call(current, "title_custom"))
             current.title_custom = "";
+          if (sets !== null) {
+            if (sets.length) current.sets = sets;
+            else delete current.sets;
+          }
           if (options.log) addChangeLog(current, diffCoinFields(before, current));
           if (options.prices) addPriceHistory(current, options.prices);
         }
@@ -2438,6 +2702,7 @@ var coinsMethods = {
       ordered[key] = value;
       if (key === "title") ordered.title_custom = customTitle || "";
     }
+    if (sets?.length) ordered.sets = sets;
     Object.keys(fm).forEach((key) => delete fm[key]);
     Object.assign(fm, ordered);
     if (options.log) addChangeLog(fm, [{ field: "created" }]);
@@ -2581,6 +2846,7 @@ ${embed}`);
         title_custom: tx(m.title_custom),
         change_log: readChangeLog(m.change_log),
         price_history: readPriceHistory(m.price_history),
+        sets: readSets(m.sets),
         cover: tx(m.cover),
         cover_url: tx(m.cover_url),
         reference_year: tx(m.reference_year),
@@ -2638,6 +2904,8 @@ ${embed}`);
     );
     if (state.country) list = list.filter((r) => r.country === state.country);
     if (state.year) list = list.filter((r) => r.year === state.year);
+    const set = state.set;
+    if (set) list = list.filter((r) => inSet(r, set));
     if (state.cover) {
       const index = this.buildReferenceCoverIndex(rows);
       list = list.filter(
@@ -2731,7 +2999,8 @@ ${embed}`);
         ...this.coinTimes(file, fm.added ?? cached.added),
         title_custom: tx(match ? fm.title_custom : cached.title_custom),
         change_log: match ? readChangeLog(fm.change_log) : cached.change_log || [],
-        price_history: match ? readPriceHistory(fm.price_history) : cached.price_history || []
+        price_history: match ? readPriceHistory(fm.price_history) : cached.price_history || [],
+        sets: match ? readSets(fm.sets) : cached.sets || []
       }
     );
   }
@@ -4727,7 +4996,7 @@ var imagesMethods = {
 };
 
 // src/plugin/dashboard.js
-var import_obsidian18 = require("obsidian");
+var import_obsidian19 = require("obsidian");
 
 // src/ui/CoinModal.js
 var import_obsidian15 = require("obsidian");
@@ -4820,6 +5089,11 @@ var CoinModal = class extends import_obsidian15.Modal {
       x.setValue(p.formatNumismaticValue(f));
       x.inputEl.readOnly = true;
     });
+    new import_obsidian15.Setting(c).setName(t("coin.sets")).setDesc(t("coin.setsDesc")).addText(
+      (x) => x.setValue((Array.isArray(f.sets) ? f.sets : []).join(", ")).setPlaceholder(
+        p.getSets().map((s) => s.name).slice(0, 3).join(", ")
+      ).onChange((v) => f.sets = readSets(v))
+    );
     new import_obsidian15.Setting(c).setName(t("coin.notes")).addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => f.notes = v));
     p.renderPriceHistory(c, this.row);
     p.renderChangeLog(c, this.row);
@@ -4901,6 +5175,11 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
         f.own_cover = v;
         if (v) f.cover_locked = true;
       })
+    );
+    new import_obsidian16.Setting(container).setName(t("coin.sets")).setDesc(t("coin.setsDesc")).addText(
+      (x) => x.setValue((Array.isArray(f.sets) ? f.sets : []).join(", ")).setPlaceholder(
+        p.getSets().map((s) => s.name).slice(0, 3).join(", ")
+      ).onChange((v) => f.sets = readSets(v))
     );
     new import_obsidian16.Setting(container).setName(t("coin.notes")).addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => f.notes = v));
     input("coin.photoAuthor", "photo_author");
@@ -5018,8 +5297,30 @@ var CoinCoverManagerModal = class extends import_obsidian16.Modal {
 };
 
 // src/ui/EuroFiltersView.js
+var import_obsidian18 = require("obsidian");
+
+// src/ui/DataQualityModal.js
 var import_obsidian17 = require("obsidian");
-var EuroFiltersView = class extends import_obsidian17.ItemView {
+var DataQualityModal = class extends import_obsidian17.Modal {
+  /**
+   * @param {import('obsidian').App} app
+   * @param {import('../types').TwoEuroPlugin} plugin
+   */
+  constructor(app, plugin) {
+    super(app);
+    this.plugin = plugin;
+  }
+  onOpen() {
+    this.titleEl.setText(this.plugin.t("quality.title"));
+    this.plugin.renderDataQuality(this.contentEl, () => this.close());
+  }
+  onClose() {
+    this.contentEl.empty();
+  }
+};
+
+// src/ui/EuroFiltersView.js
+var EuroFiltersView = class extends import_obsidian18.ItemView {
   /**
    * @param {import('obsidian').WorkspaceLeaf} leaf
    * @param {import('../types').TwoEuroPlugin} plugin
@@ -5107,6 +5408,21 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
     const deleteBtn = batch.createEl("button", { text: t("action.deleteSelected") });
     deleteBtn.disabled = selectedCount === 0;
     deleteBtn.onclick = () => p.deleteSelectedCoins();
+    const setAction = c.createDiv({ cls: "twoeuro-sidebar-set-action" });
+    setAction.createDiv({ cls: "twoeuro-sidebar-label", text: t("sets.selected") });
+    const knownSets = p.getSets();
+    const setName = setAction.createEl("input", {
+      cls: "twoeuro-sidebar-search",
+      attr: { type: "text", placeholder: t("sets.namePlaceholder"), list: "twoeuro-set-names" }
+    });
+    const names = setAction.createEl("datalist", { attr: { id: "twoeuro-set-names" } });
+    for (const set2 of knownSets) names.createEl("option", { attr: { value: set2.name } });
+    const setButtons = setAction.createDiv({ cls: "twoeuro-sidebar-batch-actions" });
+    const addSet = setButtons.createEl("button", { text: t("sets.add") });
+    const removeSet = setButtons.createEl("button", { text: t("sets.remove") });
+    addSet.disabled = removeSet.disabled = selectedCount === 0;
+    addSet.onclick = () => void p.changeSelectedSets(setName.value, true);
+    removeSet.onclick = () => void p.changeSelectedSets(setName.value, false);
     const clearBtn = c.createEl("button", {
       text: t("sidebar.clearSelection"),
       cls: "twoeuro-sidebar-clear"
@@ -5161,6 +5477,19 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
       ["swap", "filter.swap"]
     ].forEach(([v, k]) => mode.createEl("option", { text: t(k), attr: { value: v } }));
     mode.value = state.mode || "all";
+    c.createDiv({ cls: "twoeuro-sidebar-label", text: t("filter.set") });
+    const set = c.createEl("select", { cls: "twoeuro-sidebar-select" });
+    set.createEl("option", { text: t("filter.allSets"), attr: { value: "" } });
+    for (const item of knownSets)
+      set.createEl("option", {
+        text: `${item.name} (${item.owned}/${item.total})`,
+        attr: { value: item.name }
+      });
+    if (knownSets.length)
+      set.createEl("option", { text: t("filter.noSet"), attr: { value: NO_SET } });
+    if (state.set && !Array.from(set.options).some((o) => o.value === state.set))
+      set.createEl("option", { text: p.setLabel(state.set), attr: { value: state.set } });
+    set.value = state.set || "";
     c.createDiv({ cls: "twoeuro-sidebar-label", text: t("filter.cover") });
     const cover = c.createEl("select", { cls: "twoeuro-sidebar-select" });
     [
@@ -5193,6 +5522,7 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
     groupBy.value = state.groupBy || "none";
     c.createEl("hr");
     c.createEl("h3", { cls: "twoeuro-sidebar-section-title", text: t("sidebar.configuration") });
+    c.createEl("button", { cls: "twoeuro-sidebar-clear", text: t("quality.button") }).onclick = () => new DataQualityModal(p.app, p).open();
     c.createDiv({ cls: "twoeuro-sidebar-label", text: t("settings.columns") });
     const columnsWrap = c.createDiv({ cls: "twoeuro-sidebar-slider-row" });
     const columns = columnsWrap.createEl("input", {
@@ -5218,6 +5548,7 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
       p.setDashboardState({
         mode: mode.value,
         cover: cover.value,
+        set: set.value,
         country: country.value,
         year: year.value,
         searchText: search.value,
@@ -5231,6 +5562,7 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
     year.onchange = apply;
     mode.onchange = apply;
     cover.onchange = apply;
+    set.onchange = apply;
     sort.onchange = apply;
     groupBy.onchange = apply;
     columns.oninput = () => {
@@ -5412,6 +5744,7 @@ var dashboardMethods = {
         groupBy: "none",
         statsOpen: false,
         jointOpen: false,
+        set: "",
         cover: ""
       }
     };
@@ -5459,7 +5792,7 @@ var dashboardMethods = {
   registerDashboard(el, ctx) {
     if (!this._dashboards) this._dashboards = /* @__PURE__ */ new Set();
     this._dashboards.add(el);
-    const child = new import_obsidian18.MarkdownRenderChild(el);
+    const child = new import_obsidian19.MarkdownRenderChild(el);
     child.onunload = () => {
       this._dashboards.delete(el);
       this.closeFiltersViewIfDashboardClosed();
@@ -5595,6 +5928,7 @@ var dashboardMethods = {
     const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: "" }) : list;
     this.renderStats(el, list, state, locale, mapRows);
     this.renderJointIssues(el, rows, state);
+    this.renderSetsProgress(el, rows, state);
     const groups = groupRows(list, state.groupBy, state.sortMode, locale);
     const grid = el.createDiv({ cls: "twoeuro-grid" });
     grid.addEventListener("keydown", (event) => this.handleGridKeydown(grid, event));
@@ -5824,7 +6158,7 @@ var dashboardMethods = {
 };
 
 // src/plugin/history.js
-var import_obsidian19 = require("obsidian");
+var import_obsidian20 = require("obsidian");
 var historyMethods = {
   historyFolder() {
     return this.join(this.root(), ".history");
@@ -5849,7 +6183,7 @@ var historyMethods = {
     };
     if (coverPath) {
       const coverFile = this.app.vault.getAbstractFileByPath(coverPath);
-      if (coverFile instanceof import_obsidian19.TFile) {
+      if (coverFile instanceof import_obsidian20.TFile) {
         const ext = coverFile.extension || "bin", backup = this.join(this.historyFolder(), `${this.historyKey(row)}.${ext}`);
         await this.app.vault.adapter.writeBinary(
           backup,
@@ -5912,7 +6246,7 @@ var historyMethods = {
 };
 
 // src/plugin/export.js
-var import_obsidian20 = require("obsidian");
+var import_obsidian21 = require("obsidian");
 var KINDS = {
   missing: { title: "export.titleMissing", file: "export.fileMissing" },
   owned: { title: "export.titleOwned", file: "export.fileOwned" },
@@ -5937,7 +6271,12 @@ var exportMethods = {
       ...state,
       mode: ["commemorative", "national"].includes(state.mode) ? state.mode : "all"
     };
-    const scopeParts = [state.country, state.year, state.searchText ? `"${state.searchText}"` : ""].concat(scopeState.mode !== "all" ? [this.t(`filter.${scopeState.mode}`)] : []).concat(state.cover ? [this.t(`filter.cover.${state.cover}`)] : []).filter(Boolean);
+    const scopeParts = [
+      state.set ? this.setLabel(state.set) : "",
+      state.country,
+      state.year,
+      state.searchText ? `"${state.searchText}"` : ""
+    ].concat(scopeState.mode !== "all" ? [this.t(`filter.${scopeState.mode}`)] : []).concat(state.cover ? [this.t(`filter.cover.${state.cover}`)] : []).filter(Boolean);
     return {
       rows: this.filterRowsByState(this.getRows(), scopeState),
       scope: scopeParts.length ? scopeParts.join(" · ") : this.t("export.scopeAll")
@@ -5957,15 +6296,15 @@ var exportMethods = {
     await this.ensureStructure();
     const write = async (path, content) => {
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian20.TFile) await this.app.vault.modify(existing, content);
+      if (existing instanceof import_obsidian21.TFile) await this.app.vault.modify(existing, content);
       else await this.app.vault.create(path, content);
       return this.app.vault.getAbstractFileByPath(path);
     };
     const mdFile = await write(`${base}.md`, markdown);
     await write(`${base}.csv`, `\uFEFF${csv}`);
     const name = base.split("/").pop();
-    new import_obsidian20.Notice(this.t("notice.exportDone", { count, md: `${name}.md`, csv: `${name}.csv` }));
-    if (mdFile instanceof import_obsidian20.TFile && this.app.workspace.getLeaf)
+    new import_obsidian21.Notice(this.t("notice.exportDone", { count, md: `${name}.md`, csv: `${name}.csv` }));
+    if (mdFile instanceof import_obsidian21.TFile && this.app.workspace.getLeaf)
       await this.app.workspace.getLeaf(true).openFile(mdFile);
     return { count, markdownPath: `${base}.md`, csvPath: `${base}.csv` };
   },
@@ -5994,7 +6333,7 @@ var exportMethods = {
     const select = selectors[kind] || selectors.missing;
     const items = sortRows(rows.filter(select), "countryAsc", locale);
     if (!items.length) {
-      new import_obsidian20.Notice(this.t("notice.exportNone"));
+      new import_obsidian21.Notice(this.t("notice.exportNone"));
       return null;
     }
     const pieces = (row) => kind === "swap" ? quantity(row) - 1 : kind === "owned" ? quantity(row) : null;
@@ -6055,7 +6394,7 @@ var exportMethods = {
     const locale = this.getLanguage() === "pl" ? "pl" : "en";
     const items = sortRows(rows, "yearAsc", locale);
     if (!items.length) {
-      new import_obsidian20.Notice(this.t("notice.exportNone"));
+      new import_obsidian21.Notice(this.t("notice.exportNone"));
       return null;
     }
     const date = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
@@ -6154,7 +6493,7 @@ var exportMethods = {
     const locale = this.getLanguage() === "pl" ? "pl" : "en";
     const missing = rows.filter((row) => !row.owned);
     if (!missing.length) {
-      new import_obsidian20.Notice(this.t("notice.exportNone"));
+      new import_obsidian21.Notice(this.t("notice.exportNone"));
       return null;
     }
     const unc = (row) => toNum(row.numismatic_value_unc);
@@ -6230,7 +6569,7 @@ var exportMethods = {
 };
 
 // src/plugin/operations.js
-var import_obsidian21 = require("obsidian");
+var import_obsidian22 = require("obsidian");
 var operationsMethods = {
   isOperationRunning() {
     return Boolean(this._operation);
@@ -6242,7 +6581,7 @@ var operationsMethods = {
    */
   async runOperation(fn) {
     if (this._operation) {
-      new import_obsidian21.Notice(this.t("notice.operationRunning"));
+      new import_obsidian22.Notice(this.t("notice.operationRunning"));
       return null;
     }
     const operation = { aborted: false, requests: 0, notices: [] };
@@ -6253,13 +6592,13 @@ var operationsMethods = {
     } catch (error) {
       if (!asError(error).aborted) throw error;
       for (const notice of operation.notices) notice.hide();
-      new import_obsidian21.Notice(this.t("notice.aborted"));
+      new import_obsidian22.Notice(this.t("notice.aborted"));
       await this.refreshDashboards();
       return null;
     } finally {
       this._operation = null;
       if (operation.requests)
-        new import_obsidian21.Notice(
+        new import_obsidian22.Notice(
           this.t("notice.requestsUsed", {
             count: operation.requests,
             month: this.settings.numistaRequestCount
@@ -6272,7 +6611,7 @@ var operationsMethods = {
   abortOperation() {
     if (!this._operation) return;
     this._operation.aborted = true;
-    new import_obsidian21.Notice(this.t("notice.aborting"));
+    new import_obsidian22.Notice(this.t("notice.aborting"));
   },
   throwIfAborted() {
     if (!this._operation?.aborted) return;
@@ -6285,7 +6624,7 @@ var operationsMethods = {
    * @param {string} message
    */
   progressNotice(message) {
-    const notice = new import_obsidian21.Notice(message, 0);
+    const notice = new import_obsidian22.Notice(message, 0);
     this._operation?.notices.push(notice);
     return notice;
   },
@@ -6303,7 +6642,7 @@ var operationsMethods = {
 };
 
 // src/plugin/cache.js
-var import_obsidian22 = require("obsidian");
+var import_obsidian23 = require("obsidian");
 var trimType = (d) => d && {
   id: d.id,
   title: d.title,
@@ -6333,7 +6672,7 @@ var trimIssues = (raw) => (Array.isArray(raw) ? raw : raw?.issues || []).map((is
 }));
 var cacheMethods = {
   numistaCachePath() {
-    return (0, import_obsidian22.normalizePath)(`${this.manifest.dir}/numista-cache.json`);
+    return (0, import_obsidian23.normalizePath)(`${this.manifest.dir}/numista-cache.json`);
   },
   async loadNumistaCache() {
     if (this._numistaCache) return this._numistaCache;
@@ -6438,7 +6777,7 @@ var cacheMethods = {
 };
 
 // src/plugin/diagnostics.js
-var import_obsidian23 = require("obsidian");
+var import_obsidian24 = require("obsidian");
 var diagnosticsMethods = {
   /*
    * Text for bug reports: versions, platform, folders, collection counts and
@@ -6453,8 +6792,8 @@ var diagnosticsMethods = {
     const lines = [
       "## 2 Euro Collection – diagnostics",
       `- Plugin: ${this.manifest.version}`,
-      `- Obsidian API: ${import_obsidian23.apiVersion || "?"}`,
-      `- Platform: ${import_obsidian23.Platform?.isMobile ? "mobile" : "desktop"}${import_obsidian23.Platform?.isIosApp ? " (iOS)" : ""}${import_obsidian23.Platform?.isAndroidApp ? " (Android)" : ""}${import_obsidian23.Platform?.isMacOS ? " (macOS)" : ""}${import_obsidian23.Platform?.isWin ? " (Windows)" : ""}${import_obsidian23.Platform?.isLinux ? " (Linux)" : ""}`,
+      `- Obsidian API: ${import_obsidian24.apiVersion || "?"}`,
+      `- Platform: ${import_obsidian24.Platform?.isMobile ? "mobile" : "desktop"}${import_obsidian24.Platform?.isIosApp ? " (iOS)" : ""}${import_obsidian24.Platform?.isAndroidApp ? " (Android)" : ""}${import_obsidian24.Platform?.isMacOS ? " (macOS)" : ""}${import_obsidian24.Platform?.isWin ? " (Windows)" : ""}${import_obsidian24.Platform?.isLinux ? " (Linux)" : ""}`,
       `- Interface language: ${this.getLanguage()} (setting: ${this.settings.language})`,
       `- Collection folder: ${this.root()}`,
       `- Coins: ${rows.length} (owned ${rows.filter((r) => r.owned).length}, linked to Numista ${rows.filter((r) => r.numista_id).length})`,
@@ -6476,22 +6815,22 @@ var diagnosticsMethods = {
     const report = this.diagnosticsReport();
     try {
       await navigator.clipboard.writeText(report);
-      new import_obsidian23.Notice(this.t("notice.diagnosticsCopied"));
+      new import_obsidian24.Notice(this.t("notice.diagnosticsCopied"));
     } catch {
       console.warn(report);
-      new import_obsidian23.Notice(this.t("notice.diagnosticsConsole"));
+      new import_obsidian24.Notice(this.t("notice.diagnosticsConsole"));
     }
     return report;
   }
 };
 
 // src/plugin/lifecycle.js
-var import_obsidian26 = require("obsidian");
+var import_obsidian27 = require("obsidian");
 
 // src/ui/EuroSettings.js
-var import_obsidian24 = require("obsidian");
+var import_obsidian25 = require("obsidian");
 var settingText = (value) => typeof value === "string" || typeof value === "number" ? String(value) : "";
-var EuroSettings = class extends import_obsidian24.PluginSettingTab {
+var EuroSettings = class extends import_obsidian25.PluginSettingTab {
   /**
    * @param {import('obsidian').App} app
    * @param {import('../types').TwoEuroPlugin} plugin
@@ -6617,7 +6956,7 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
     };
     const apiKeySetting = (setting) => {
       setting.addComponent(
-        (el) => new import_obsidian24.SecretComponent(this.app, el).setValue(p.settings.numistaSecretId || "").onChange(async (id) => {
+        (el) => new import_obsidian25.SecretComponent(this.app, el).setValue(p.settings.numistaSecretId || "").onChange(async (id) => {
           p.settings.numistaSecretId = id || "";
           if (id) p.settings.numistaApiKey = "";
           await p.saveSettings();
@@ -6651,7 +6990,7 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
           ).addButton(
             (b) => b.setButtonText(t("settings.cacheClear")).onClick(async () => {
               await p.clearNumistaCache();
-              new import_obsidian24.Notice(t("settings.cacheCleared"));
+              new import_obsidian25.Notice(t("settings.cacheCleared"));
             })
           ),
           t("settings.cacheDaysDesc")
@@ -6702,7 +7041,7 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
             t("settings.initStructureButton"),
             async () => {
               await p.ensureDashboard();
-              new import_obsidian24.Notice(t("settings.initStructureDone"));
+              new import_obsidian25.Notice(t("settings.initStructureDone"));
             },
             { cta: true }
           ),
@@ -6714,7 +7053,7 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
             t("settings.initReferenceDataButton"),
             async () => {
               const result = await p.initializeReferenceData();
-              new import_obsidian24.Notice(
+              new import_obsidian25.Notice(
                 t("settings.initReferenceDataDone", {
                   issuers: result.issuers,
                   years: result.years
@@ -6743,7 +7082,7 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
               await p.installStarterCollection();
             } catch (error) {
               console.error("Starter collection installation", error);
-              new import_obsidian24.Notice(errorText(error));
+              new import_obsidian25.Notice(errorText(error));
             }
           }),
           t("settings.initStarterPackDesc")
@@ -6797,9 +7136,9 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
               const issuer = countryName(issuerToAdd);
               if (!issuer) return;
               if (await p.addReferenceIssuer(issuer)) {
-                new import_obsidian24.Notice(t("settings.issuerAdded", { issuer }));
+                new import_obsidian25.Notice(t("settings.issuerAdded", { issuer }));
                 this.refresh();
-              } else new import_obsidian24.Notice(t("settings.issuerExists"));
+              } else new import_obsidian25.Notice(t("settings.issuerExists"));
             })
           ),
           `${t("settings.additionalIssuerDesc")} ${t("settings.referenceDataDesc")}`
@@ -6830,13 +7169,13 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
             (b) => b.setButtonText(t("settings.addYearButton")).setCta().onClick(async () => {
               const year = Number(yearToAdd);
               if (!Number.isInteger(year) || year < 1999 || year > 2200) {
-                new import_obsidian24.Notice(t("settings.invalidYear"));
+                new import_obsidian25.Notice(t("settings.invalidYear"));
                 return;
               }
               if (await p.addReferenceYear(year)) {
-                new import_obsidian24.Notice(t("settings.yearAdded", { year }));
+                new import_obsidian25.Notice(t("settings.yearAdded", { year }));
                 this.refresh();
-              } else new import_obsidian24.Notice(t("settings.yearExists"));
+              } else new import_obsidian25.Notice(t("settings.yearExists"));
             })
           ),
           t("settings.additionalYearDesc")
@@ -6861,8 +7200,8 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
 };
 
 // src/ui/SyncReportModal.js
-var import_obsidian25 = require("obsidian");
-var SyncReportModal = class extends import_obsidian25.Modal {
+var import_obsidian26 = require("obsidian");
+var SyncReportModal = class extends import_obsidian26.Modal {
   /**
    * @param {import('obsidian').App} app
    * @param {import('../types').TwoEuroPlugin} plugin
@@ -6981,7 +7320,7 @@ var lifecycleMethods = {
           await this.installStarterCollection();
         } catch (error) {
           console.error("Starter collection installation", error);
-          new import_obsidian26.Notice(errorText(error));
+          new import_obsidian27.Notice(errorText(error));
         }
       }
     });
@@ -7039,7 +7378,7 @@ var lifecycleMethods = {
       name: this.t("command.valueSnapshot"),
       callback: async () => {
         await this.recordValueSnapshot();
-        new import_obsidian26.Notice(this.t("notice.valueSnapshot"));
+        new import_obsidian27.Notice(this.t("notice.valueSnapshot"));
         await this.refreshDashboards();
       }
     });
@@ -7047,6 +7386,11 @@ var lifecycleMethods = {
       id: "two-euro-sync-report",
       name: this.t("command.syncReport"),
       callback: () => new SyncReportModal(this.app, this).open()
+    });
+    this.addCommand({
+      id: "two-euro-data-quality",
+      name: this.t("command.dataQuality"),
+      callback: () => new DataQualityModal(this.app, this).open()
     });
     this.addCommand({
       id: "two-euro-diagnostics",
@@ -7076,14 +7420,14 @@ var lifecycleMethods = {
     this.addCommand({
       id: "two-euro-dedupe",
       name: this.t("command.dedupe"),
-      callback: async () => new import_obsidian26.Notice(this.t("notice.dedupe", { count: await this.dedupe() }))
+      callback: async () => new import_obsidian27.Notice(this.t("notice.dedupe", { count: await this.dedupe() }))
     });
     this.addCommand({
       id: "two-euro-init-reference-fields",
       name: this.t("command.initFields"),
       callback: async () => {
         const result = await this.initializeReferenceFields();
-        new import_obsidian26.Notice(this.t("notice.initFields", result));
+        new import_obsidian27.Notice(this.t("notice.initFields", result));
       }
     });
     this.addCommand({
@@ -7091,13 +7435,13 @@ var lifecycleMethods = {
       name: this.t("command.migrateCovers"),
       callback: async () => {
         const fixed = await this.migrateCoverLinks();
-        new import_obsidian26.Notice(this.t("notice.coversMigrated", { count: fixed }));
+        new import_obsidian27.Notice(this.t("notice.coversMigrated", { count: fixed }));
       }
     });
     this.addCommand({
       id: "two-euro-normalize-folders",
       name: this.t("command.normalizeFolders"),
-      callback: async () => new import_obsidian26.Notice(
+      callback: async () => new import_obsidian27.Notice(
         this.t("notice.foldersNormalized", { count: await this.normalizeCountryFolders() })
       )
     });
@@ -7508,7 +7852,8 @@ var FIELD_LABELS = (
     year: "coin.year",
     reference_year: "coin.referenceYear",
     cover_locked: "coin.coverLocked",
-    own_cover: "coin.ownCover"
+    own_cover: "coin.ownCover",
+    sets: "coin.sets"
   }
 );
 function formatChangeDate(stamp, locale) {
@@ -7764,7 +8109,7 @@ var reminderMethods = {
 };
 
 // src/plugin/share.js
-var import_obsidian27 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 var THUMB_SIZE = 120;
 var esc = (value) => tx(value).replace(
   /[&<>"']/g,
@@ -7834,7 +8179,7 @@ var shareMethods = {
   async exportHtmlPage() {
     const { rows, scope } = this.exportScope();
     if (!rows.length) {
-      new import_obsidian27.Notice(this.t("notice.exportNone"));
+      new import_obsidian28.Notice(this.t("notice.exportNone"));
       return null;
     }
     if (!await this.confirm(this.t("confirm.exportHtml", { count: rows.length }))) return null;
@@ -7851,7 +8196,7 @@ var shareMethods = {
       const date = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
       const path = `${this.join(this.root(), this.t("export.fileHtml", { date }))}.html`;
       const existing = this.app.vault.getAbstractFileByPath(path);
-      if (existing instanceof import_obsidian27.TFile) await this.app.vault.modify(existing, html);
+      if (existing instanceof import_obsidian28.TFile) await this.app.vault.modify(existing, html);
       else await this.app.vault.create(path, html);
       progress2.setMessage(this.t("notice.htmlDone", { name: path.split("/").pop() || path }));
       window.setTimeout(() => progress2.hide(), 1e4);
@@ -7987,7 +8332,7 @@ ${coinSections}
         (async () => {
           try {
             const file = this.app.vault.getAbstractFileByPath(path);
-            if (!(file instanceof import_obsidian27.TFile)) return "";
+            if (!(file instanceof import_obsidian28.TFile)) return "";
             const image = await this.loadImageFromArrayBuffer(
               await this.app.vault.readBinary(file)
             );
@@ -8011,8 +8356,325 @@ ${coinSections}
   }
 };
 
+// src/plugin/sets.js
+var import_obsidian29 = require("obsidian");
+var setMethods = {
+  /** Every set used in the collection with its progress. */
+  getSets() {
+    return collectSets(this.getRows(), this.getLanguage());
+  },
+  /** @param {string} set */
+  setLabel(set) {
+    return set === NO_SET ? this.t("filter.noSet") : set;
+  },
+  /**
+   * Adds the selected coins to a set, or removes them from it.
+   * @param {string} name
+   * @param {boolean} add
+   * @returns {Promise<number>} coins changed
+   */
+  async changeSelectedSets(name, add) {
+    const [setName] = readSets(name);
+    const rows = this.getSelectedCoinFiles();
+    if (!setName || !rows.length) {
+      new import_obsidian29.Notice(this.t(rows.length ? "notice.setNameMissing" : "notice.noSelection"));
+      return 0;
+    }
+    let changed = 0;
+    for (const row of rows) {
+      if (!(row.file instanceof import_obsidian29.TFile)) continue;
+      await this.app.fileManager.processFrontMatter(
+        row.file,
+        (fm) => {
+          const before = { ...fm };
+          const sets = readSets(fm.sets);
+          const has = sets.some((s) => s.toLowerCase() === setName.toLowerCase());
+          if (add === has) return;
+          const next = add ? [...sets, setName] : sets.filter((s) => s.toLowerCase() !== setName.toLowerCase());
+          if (next.length) fm.sets = next;
+          else delete fm.sets;
+          addChangeLog(fm, diffCoinFields(before, fm));
+          changed++;
+        }
+      );
+    }
+    this.invalidateRows();
+    new import_obsidian29.Notice(
+      this.t(add ? "notice.setAdded" : "notice.setRemoved", { count: changed, set: setName })
+    );
+    await this.refreshDashboards();
+    this.refreshFilterViews();
+    return changed;
+  },
+  /**
+   * Folded "Sets" section of the dashboard: the progress of every set; a click
+   * filters the dashboard by the set. It covers the whole collection.
+   * @param {HTMLElement} container
+   * @param {CoinRow[]} rows all coins
+   * @param {DashboardState} state
+   */
+  renderSetsProgress(container, rows, state) {
+    const sets = collectSets(rows, this.getLanguage());
+    if (!sets.length) return null;
+    const details = container.createEl("details", { cls: "twoeuro-stats twoeuro-sets" });
+    details.open = Boolean(state.setsOpen);
+    details.addEventListener("toggle", () => this.setDashboardState({ setsOpen: details.open }));
+    details.createEl("summary", { text: this.t("sets.title", { count: sets.length }) });
+    details.createDiv({ cls: "twoeuro-stats-scope", text: this.t("sets.scope") });
+    for (const set of sets) {
+      const active = (state.set || "").toLowerCase() === set.name.toLowerCase();
+      const item = details.createEl("button", {
+        cls: `twoeuro-set-row${active ? " is-active" : ""}`,
+        attr: { type: "button", "aria-pressed": String(active) }
+      });
+      const head = item.createDiv({ cls: "twoeuro-joint-head" });
+      head.createSpan({ cls: "twoeuro-joint-name", text: set.name });
+      head.createSpan({
+        cls: "twoeuro-joint-count",
+        text: `${set.owned} / ${set.total} (${Math.round(set.owned / set.total * 100)}%)`
+      });
+      const bar = item.createDiv({ cls: "twoeuro-joint-bar" });
+      bar.style.setProperty(
+        "--twoeuro-joint-share",
+        `${Math.round(set.owned / set.total * 100)}%`
+      );
+      bar.createDiv({ cls: "twoeuro-joint-bar-fill" });
+      item.onclick = async () => {
+        this.setDashboardState({ set: active ? "" : set.name });
+        await this.refreshDashboards();
+        this.refreshFilterViews();
+      };
+    }
+    return details;
+  }
+};
+
+// src/plugin/quality.js
+var import_obsidian30 = require("obsidian");
+
+// src/quality.js
+var QUALITY_KINDS = [
+  "notCoin",
+  "duplicate",
+  "unknownCountry",
+  "badYear",
+  "ownedNoQuantity",
+  "purchaseNotOwned",
+  "badDate",
+  "suspiciousPrice",
+  "brokenCover",
+  "noCover",
+  "noNumista",
+  "noPrice",
+  "spaces",
+  "noAdded"
+];
+var FIXABLE_KINDS = ["duplicate", "ownedNoQuantity", "spaces", "noAdded"];
+var TRIMMED_FIELDS = ["country", "title", "title_custom", "mint_mark", "year"];
+var SUSPICIOUS_FACTOR = 5;
+function findQualityIssues({
+  rows,
+  notCoins,
+  frontmatter,
+  coverStatus,
+  coverBroken,
+  countries,
+  today = /* @__PURE__ */ new Date()
+}) {
+  const found = new Map(QUALITY_KINDS.map((kind) => [kind, []]));
+  const add = (kind, row) => found.get(kind)?.push(row);
+  const known = new Set(countries.map((name) => name.toLowerCase()));
+  const lastYear = today.getFullYear() + 1;
+  const todayText = `${today.getFullYear()}-${String(today.getMonth() + 1).padStart(2, "0")}-${String(today.getDate()).padStart(2, "0")}`;
+  const identities = /* @__PURE__ */ new Map();
+  for (const row of rows) {
+    const key = coinIdentityKey(row);
+    identities.set(key, [...identities.get(key) || [], row]);
+    const fm = frontmatter(row);
+    if (!known.has(row.country.toLowerCase())) add("unknownCountry", row);
+    const year = Number(row.year);
+    if (!/^\d{4}$/.test(row.year) || year < 1999 || year > lastYear) add("badYear", row);
+    if (row.owned && !(Number(row.quantity) >= 1)) add("ownedNoQuantity", row);
+    const price = toNum(row.acquisition_price);
+    if (!row.owned && (price !== null && price > 0 || row.acquisition_date))
+      add("purchaseNotOwned", row);
+    if (row.acquisition_date) {
+      const date = row.acquisition_date.slice(0, 10);
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(date) || !Number.isFinite(Date.parse(date)) || date > todayText)
+        add("badDate", row);
+    }
+    const unc = toNum(row.numismatic_value_unc);
+    if (row.owned && price !== null && unc !== null && unc > 0 && (tx(row.acquisition_currency) || "PLN") === (tx(row.numismatic_value_currency) || "EUR") && price > unc * SUSPICIOUS_FACTOR)
+      add("suspiciousPrice", row);
+    if (coverBroken(row)) add("brokenCover", row);
+    else if (coverStatus(row) === "missing") add("noCover", row);
+    if (!row.numista_id) add("noNumista", row);
+    else if (toNum(row.numismatic_value_unc) === null) add("noPrice", row);
+    if (TRIMMED_FIELDS.some((field) => {
+      const value = fm[field];
+      return typeof value === "string" && value !== value.trim();
+    }))
+      add("spaces", row);
+    if (!Number.isFinite(Date.parse(tx(fm.added)))) add("noAdded", row);
+  }
+  for (const copies of identities.values())
+    if (copies.length > 1) found.get("duplicate")?.push(...copies);
+  const issues = [];
+  for (const kind of QUALITY_KINDS) {
+    if (kind === "notCoin") {
+      if (notCoins.length) issues.push({ kind, rows: [], files: notCoins });
+      continue;
+    }
+    const list = found.get(kind) || [];
+    if (list.length) issues.push({ kind, rows: list });
+  }
+  return issues;
+}
+
+// src/plugin/quality.js
+var LIST_LIMIT = 40;
+var qualityMethods = {
+  /** @returns {QualityIssue[]} */
+  findDataIssues() {
+    this.invalidateRows();
+    const rows = this.getRows(), coinPaths = new Set(rows.map((row) => row.file.path)), notCoins = this.filesInFolder(this.coins(), "md").filter((file) => !coinPaths.has(file.path)), index = this.buildReferenceCoverIndex(rows);
+    return findQualityIssues({
+      rows,
+      notCoins,
+      frontmatter: (row) => this.app.metadataCache.getFileCache(row.file)?.frontmatter || {},
+      coverStatus: (row) => this.coverStatus(row, this.resolveDisplayCover(row, index)),
+      coverBroken: (row) => {
+        if (!row.cover || /^https?:/i.test(row.cover)) return false;
+        const path = this.localPath(row);
+        return Boolean(path) && !(this.app.vault.getAbstractFileByPath(path) instanceof import_obsidian30.TFile);
+      },
+      countries: [
+        ...DEFAULT_REFERENCE_ISSUERS,
+        ...Array.isArray(this.settings.additionalIssuers) ? this.settings.additionalIssuers : []
+      ]
+    });
+  },
+  /**
+   * Repairs every coin of a fixable kind. Returns the number of coins changed.
+   * @param {QualityIssue} issue
+   */
+  async fixDataIssue(issue) {
+    if (!FIXABLE_KINDS.includes(issue.kind)) return 0;
+    if (issue.kind === "duplicate") {
+      if (!await this.confirm(this.t("confirm.dedupe"))) return 0;
+      const removed = await this.dedupe();
+      new import_obsidian30.Notice(this.t("notice.dedupe", { count: removed }));
+      return removed;
+    }
+    let fixed = 0;
+    for (const row of issue.rows) {
+      if (!(row.file instanceof import_obsidian30.TFile)) continue;
+      await this.app.fileManager.processFrontMatter(
+        row.file,
+        (fm) => {
+          if (issue.kind === "ownedNoQuantity") fm.quantity = 1;
+          if (issue.kind === "spaces") {
+            for (const field of TRIMMED_FIELDS)
+              if (typeof fm[field] === "string") fm[field] = fm[field].trim();
+          }
+          if (issue.kind === "noAdded") fm.added = localDateTime(new Date(row.added || Date.now()));
+        }
+      );
+      fixed++;
+    }
+    this.invalidateRows();
+    new import_obsidian30.Notice(this.t("notice.qualityFixed", { count: fixed }));
+    await this.refreshDashboards();
+    this.refreshFilterViews();
+    return fixed;
+  },
+  /**
+   * @param {HTMLElement} container
+   * @param {() => void} [close] closes the window around the report
+   */
+  renderDataQuality(container, close = () => {
+  }) {
+    container.empty();
+    container.addClass("twoeuro-quality");
+    const issues = this.findDataIssues();
+    const total = issues.reduce((sum, issue) => sum + (issue.files || issue.rows).length, 0);
+    container.createEl("p", {
+      cls: "twoeuro-quality-summary",
+      text: issues.length ? this.t("quality.summary", { count: total, kinds: issues.length }) : this.t("quality.none")
+    });
+    const rerender = () => this.renderDataQuality(container, close);
+    for (const issue of issues) {
+      const items = issue.files || issue.rows;
+      const box = container.createEl("details", { cls: "twoeuro-quality-kind" });
+      box.createEl("summary", {
+        text: `${this.t(`quality.kind.${issue.kind}`)} (${items.length})`
+      });
+      box.createDiv({ cls: "twoeuro-stats-scope", text: this.t(`quality.desc.${issue.kind}`) });
+      const actions = box.createDiv({ cls: "twoeuro-quality-actions" });
+      if (FIXABLE_KINDS.includes(issue.kind)) {
+        actions.createEl("button", {
+          cls: "mod-cta",
+          text: this.t(`quality.fix.${issue.kind}`, { count: items.length })
+        }).onclick = async () => {
+          await this.fixDataIssue(issue);
+          rerender();
+        };
+      }
+      if (issue.kind === "noCover")
+        actions.createEl("button", { text: this.t("quality.showOnDashboard") }).onclick = async () => {
+          this.setDashboardState({ cover: "missing" });
+          close();
+          await this.refreshDashboards();
+          this.refreshFilterViews();
+        };
+      if (issue.kind === "noPrice")
+        actions.createEl("button", { text: this.t("action.updatePrices") }).onclick = () => {
+          close();
+          void this.updateNumistaPrices();
+        };
+      const list = box.createEl("ul");
+      for (const item of items.slice(0, LIST_LIMIT)) {
+        const li = list.createEl("li");
+        if (item instanceof import_obsidian30.TFile) {
+          li.createSpan({ text: item.path });
+          li.createEl("button", { text: this.t("quality.open") }).onclick = async () => {
+            close();
+            await this.app.workspace.getLeaf(true).openFile(item);
+          };
+          continue;
+        }
+        const row = (
+          /** @type {CoinRow} */
+          item
+        );
+        li.createSpan({
+          text: [
+            row.country,
+            row.year,
+            this.coinTitle(row),
+            tx(row.mint_mark),
+            issue.kind === "suspiciousPrice" ? `${tx(row.acquisition_price)} ${tx(row.acquisition_currency)} / UNC ${tx(row.numismatic_value_unc)} ${tx(row.numismatic_value_currency) || "EUR"}` : "",
+            issue.kind === "badDate" ? row.acquisition_date : ""
+          ].filter(Boolean).join(" · ")
+        });
+        li.createEl("button", { text: this.t("quality.open") }).onclick = () => {
+          close();
+          this.currentCoinFile = row.file;
+          new CoinModal(this.app, this, row).open();
+        };
+      }
+      if (items.length > LIST_LIMIT)
+        box.createDiv({
+          cls: "twoeuro-stats-scope",
+          text: this.t("quality.more", { count: items.length - LIST_LIMIT })
+        });
+    }
+    return issues;
+  }
+};
+
 // src/main.js
-var TwoEuroCollectionPlugin = class extends import_obsidian28.Plugin {
+var TwoEuroCollectionPlugin = class extends import_obsidian31.Plugin {
   async onload() {
     await asPlugin(this).setup();
   }
@@ -8055,5 +8717,7 @@ Object.assign(
   changeLogMethods,
   priceHistoryMethods,
   reminderMethods,
-  shareMethods
+  shareMethods,
+  setMethods,
+  qualityMethods
 );

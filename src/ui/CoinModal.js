@@ -1,4 +1,5 @@
 import { Setting, Modal, Notice, TFile } from 'obsidian';
+import { readSets } from '../sets.js';
 import { tx, clean, isTrue } from '../utils.js';
 
 export class CoinModal extends Modal {
@@ -121,6 +122,22 @@ export class CoinModal extends Modal {
         x.setValue(p.formatNumismaticValue(f));
         x.inputEl.readOnly = true;
       });
+    // The user's own sets, separated by commas.
+    new Setting(c)
+      .setName(t('coin.sets'))
+      .setDesc(t('coin.setsDesc'))
+      .addText((x) =>
+        x
+          .setValue((Array.isArray(f.sets) ? f.sets : []).join(', '))
+          .setPlaceholder(
+            p
+              .getSets()
+              .map((s) => s.name)
+              .slice(0, 3)
+              .join(', ')
+          )
+          .onChange((v) => (f.sets = readSets(v)))
+      );
     new Setting(c)
       .setName(t('coin.notes'))
       .addTextArea((x) => x.setValue(tx(f.notes)).onChange((v) => (f.notes = v)));
