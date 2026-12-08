@@ -18,12 +18,13 @@ A mobile-friendly Obsidian plugin for maintaining a structured catalogue of 2 eu
 - Generates and maintains a Markdown-based 2 euro coin catalogue: one note per coin issue and mint variant.
 - Synchronizes official 2 euro issues from Numista. By default only coins missing from the collection are added, so existing coins cost no API requests.
 - Recognizes coins you added manually and links them to Numista instead of creating duplicates.
-- Updates Numista prices on demand and keeps a history of the collection value and of each coin's prices.
-- Shows statistics: progress by country and year, collection value (UNC), money spent and coins for swap, and a map of Europe shaded by the progress of each country.
+- Updates Numista prices on demand, reminds you when they are out of date, and keeps a history of the collection value and of each coin's prices.
+- Shows statistics: progress by country and year, collection value (UNC), cost to complete, money spent and coins for swap, and a map of Europe shaded by the progress of each country.
 - Tracks the joint issues of all euro countries (2007, 2009, 2012, 2015, 2022) country by country.
 - Groups the grid by country or year; filters by text, country, year, ownership, type, coins for swap and cover dot colour.
 - Sorts by year, country, or by history: recently added, recently acquired or recently changed coins.
-- Exports lists of missing, owned or swap coins to a Markdown checklist, and a printable coin list (a table per year with mintage, price paid and ownership); each also as a CSV file.
+- Exports lists of missing, owned or swap coins to a Markdown checklist, and a printable coin list (a table per year with mintage, price paid and ownership); each also as a CSV file. A shopping list of missing coins from the cheapest, with the cost to complete.
+- Saves the collection as a one-file web page to share: progress, map, and every coin with a small picture.
 - Own coin names (for example in your language) shown instead of the English Numista titles.
 - Checks Numista weekly for new 2 euro coins that are not in the collection yet and offers to synchronize them.
 - Creates an Obsidian Bases view of the collection: cover gallery and tables of all, missing, owned and swap coins.
@@ -166,6 +167,7 @@ To configure the plugin:
 - **Only new coins (default).** Synchronization skips coins already in the collection without sending any request for them. A coin is recognized by its Numista id or, for coins added manually, by country, year, title and mint (punctuation and case are ignored). Manually added coins are linked to Numista instead of being duplicated. To re-check and update existing coins, enable **Update existing coins during synchronization** in the settings.
 - **National coins** are one Numista type spanning many years. Without a year filter the plugin adds only the missing years. Use a year filter for the fastest synchronization.
 - **Prices** are not downloaded during synchronization. Use **Update prices** in the side panel: it updates the coins visible on the dashboard (current filters) and asks for confirmation with the number of requests it will use. Each coin in the coin editor also has **Update data from Numista**.
+- **Price reminder.** When prices have not been updated for 30 days (configurable in the settings, 0 turns it off), the dashboard shows a reminder with **Update prices** and **Later**, which hides it for a week. It appears only when a Numista API key is set and the collection has coins linked to Numista. Regular updates keep the collection value current and fill the [price history](#price-history).
 - **Request counter.** After each operation a notice shows the number of Numista requests used; the plugin settings show the total for the current month.
 - **Cache.** Catalogue data downloaded from Numista is reused for 7 days (configurable, 0 disables it), so repeating a synchronization of the same range is almost free.
 - **Stop.** While a synchronization, price update, cover download or conversion is running, the side panel shows a **Stop** button (also available as a command).
@@ -319,13 +321,14 @@ Expand **Statistics** above the grid. All figures are calculated for the coins m
 
 ![Statistics with the progress map](Assets/desktop-statistics.png)
 
-From the top, the screenshot shows the four summary cards (owned coins, collection value, money spent, coins for swap), the progress map of Europe with its legend, progress bars by country and by year, and the value history of the whole collection with the change since the previous snapshot. On the map the brighter the green, the more of the country's coins you own; non-euro countries are dark grey, and the small circles mark the microstates and Malta. The numbers in the screenshot are sample data.
+From the top, the screenshot shows the summary cards (owned coins, collection value, money spent, cost to complete, coins for swap), the progress map of Europe with its legend, progress bars by country and by year, and the value history of the whole collection with the change since the previous snapshot. On the map the brighter the green, the more of the country's coins you own; non-euro countries are dark grey, and the small circles mark the microstates and Malta. The numbers in the screenshot are sample data.
 
 The section contains:
 
 - owned coins and progress, for example `34 / 41 (83%)`;
 - **collection value (UNC)**: Numista UNC price × quantity of owned coins;
 - **spent on purchases**: acquisition price per piece × quantity, per currency;
+- **cost to complete (UNC)**: the sum of Numista UNC prices of the missing coins, with the number of missing coins without a price; ✓ when the range is complete;
 - **coins for swap** and the number of spare pieces;
 - progress **by country** and **by year** with progress bars;
 - a **progress map** of Europe: each euro country is shaded from a light tint (nothing owned) to full green (complete), countries without coins in the filters are grey. Andorra, Monaco, San Marino, the Vatican, Malta and Luxembourg are also shown as dots, which are easier to click. Hover a country to see `owned / total (percent)`; click it to show only its coins, click it again to show all countries. The map uses all filters except the country, so the other countries stay visible after clicking one.
@@ -350,7 +353,7 @@ The **value history** stores one snapshot of the whole collection per day. A sna
 
 ## Exporting lists
 
-In the side panel choose **Missing coins**, **Owned coins** or **Coins for swap** and click **Export list** (also available as commands). The export uses the current country, year, type and search filters and creates two files in the collection folder:
+In the side panel choose **Missing coins**, **Owned coins** or **Coins for swap** (the other choices are described below) and click **Export list** (also available as commands). The export uses the current country, year, type and search filters and creates two files in the collection folder:
 
 - a Markdown note with a checklist grouped by country and links to Numista, which opens automatically;
 - a CSV file for spreadsheets (UTF-8, opens correctly in Excel).
@@ -373,6 +376,26 @@ Choose **Coin list (table)** and click **Export list**, or use the command **Exp
 - **Owned** shows ✓, and ×N when you have more than one piece.
 
 To print the list or save it as PDF, open the note and use Obsidian's **Export to PDF**. The CSV file has the same coins with separate year, mint and currency columns.
+
+### Shopping list
+
+Choose **Shopping list (cheapest first)** and click **Export list**. It covers the missing coins in the filtered range and helps plan purchases, for example before a coin fair:
+
+- the **cost to complete** the range from Numista UNC prices, and a table of the missing coins and their cost for each country;
+- a checklist of the missing coins from the cheapest, with the price, country, year, motif, mint and a Numista link, for example `- [ ] €3.00 · Malta · 2021 · Hagar Qim`;
+- coins without a Numista price at the end.
+
+The prices come from **Update prices**, so update them first. The CSV file has the same order with separate price and currency columns.
+
+### Web page to share
+
+Choose **Web page to share (HTML)** and click **Export list**. After confirmation the plugin saves `2 euro collection <date>.html` in the collection folder: a single file that opens in any browser on a computer or phone, and that you can send to someone or put on a website. It contains:
+
+- overall progress and the map of Europe shaded by progress, with a tooltip for each country;
+- progress by country;
+- every coin in the filtered range with a small picture of its cover (or reference cover), year, mint and motif; owned coins are marked ✓, missing ones are grey. Buttons switch between all, owned and missing coins.
+
+The page follows the current filters and the interface language, and adapts to light and dark mode. It does not contain prices, purchases, quantities or notes. Pictures are reduced to small thumbnails stored inside the file, so a whole collection makes a file of a few MB and preparing it may take a moment.
 
 ## Bases view
 

@@ -151,7 +151,8 @@ const breakdown = (rows, keyOf, compare) => {
  * - progress overall, by country and by year,
  * - collection value from Numista UNC prices (owned coins x quantity),
  * - money spent on purchases (acquisition_price per piece x quantity),
- * - coins available for swap (quantity above 1).
+ * - coins available for swap (quantity above 1),
+ * - cost to complete: Numista UNC prices of the missing coins.
  */
 /**
  * @param {import('./types').CoinRow[]} rows
@@ -162,7 +163,16 @@ export function computeStats(rows, locale = 'en') {
   /** @type {Map<string, number>} */
   const value = new Map(),
     /** @type {Map<string, number>} */
-    spent = new Map();
+    spent = new Map(),
+    /** @type {Map<string, number>} */
+    toComplete = new Map();
+  let toCompleteMissing = 0;
+  for (const row of rows) {
+    if (row.owned) continue;
+    const unc = finite(row.numismatic_value_unc);
+    if (unc === null) toCompleteMissing++;
+    else addAmount(toComplete, row.numismatic_value_currency || 'EUR', unc);
+  }
   let valueMissing = 0,
     spentMissing = 0,
     swapCoins = 0,
@@ -199,6 +209,8 @@ export function computeStats(rows, locale = 'en') {
     spentMissing,
     swapCoins,
     swapPieces,
+    toComplete: amounts(toComplete),
+    toCompleteMissing,
   };
 }
 

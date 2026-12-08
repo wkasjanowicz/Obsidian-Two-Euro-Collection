@@ -25,6 +25,8 @@ import { mapMethods } from './plugin/map.js';
 import { jointMethods } from './plugin/joint.js';
 import { changeLogMethods } from './plugin/changelog.js';
 import { priceHistoryMethods } from './plugin/pricehistory.js';
+import { reminderMethods } from './plugin/reminder.js';
+import { shareMethods } from './plugin/share.js';
 
 /**
  * The plugin class. Its behaviour lives in the method modules in src/plugin/,
@@ -74,5 +76,7 @@ Object.assign(
   mapMethods,
   jointMethods,
   changeLogMethods,
-  priceHistoryMethods
+  priceHistoryMethods,
+  reminderMethods,
+  shareMethods
 );

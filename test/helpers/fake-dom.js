@@ -19,8 +19,13 @@ class FakeElement {
   }
   createEl(tag, options) {
     const element = new FakeElement(tag, options);
+    element.parent = this;
     this.children.push(element);
     return element;
+  }
+  remove() {
+    if (this.parent) this.parent.children = this.parent.children.filter((c) => c !== this);
+    this.isConnected = false;
   }
   createDiv(options) {
     return this.createEl('div', options);

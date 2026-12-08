@@ -59,6 +59,9 @@ export const DEFAULTS = {
   valueHistory: [],
   newIssuesCheckDays: 7,
   newIssuesLastCheck: '',
+  priceReminderDays: 30,
+  pricesLastUpdate: '',
+  priceReminderSnoozed: '',
 };
 
 /* GitHub repository of the plugin: starter pack downloads and links. */

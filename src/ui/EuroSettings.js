@@ -254,6 +254,30 @@ export class EuroSettings extends PluginSettingTab {
               : t('settings.newIssuesNever'),
           })
         ),
+        def(
+          t('settings.priceReminderDays'),
+          (setting) =>
+            setting.addSlider((slider) =>
+              slider
+                .setLimits(0, 180, 5)
+                .setValue(
+                  Number.isFinite(Number(p.settings.priceReminderDays))
+                    ? Number(p.settings.priceReminderDays)
+                    : 30
+                )
+                .setDynamicTooltip()
+                .onChange(async (value) => {
+                  p.settings.priceReminderDays = value;
+                  await p.saveSettings();
+                  await p.refreshDashboards();
+                })
+            ),
+          t('settings.priceReminderDaysDesc', {
+            date: p.settings.pricesLastUpdate
+              ? new Date(p.settings.pricesLastUpdate).toLocaleString()
+              : t('settings.newIssuesNever'),
+          })
+        ),
       ],
     };
 

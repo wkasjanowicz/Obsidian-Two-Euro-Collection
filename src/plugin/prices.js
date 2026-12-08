@@ -91,6 +91,9 @@ export const pricesMethods = {
         updated++;
       }
       progress.setMessage(this.t('notice.pricesDone', { updated, unchanged, errors }));
+      this.settings.pricesLastUpdate = new Date().toISOString();
+      this.settings.priceReminderSnoozed = '';
+      await this.saveSettings();
       await this.recordValueSnapshot();
     } catch (error) {
       console.error('Numista prices', error);

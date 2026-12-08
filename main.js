@@ -23,7 +23,7 @@ __export(main_exports, {
   default: () => TwoEuroCollectionPlugin
 });
 module.exports = __toCommonJS(main_exports);
-var import_obsidian27 = require("obsidian");
+var import_obsidian28 = require("obsidian");
 
 // src/ui/ConfirmModal.js
 var import_obsidian = require("obsidian");
@@ -130,7 +130,10 @@ var DEFAULTS = {
   numistaCacheDays: 7,
   valueHistory: [],
   newIssuesCheckDays: 7,
-  newIssuesLastCheck: ""
+  newIssuesLastCheck: "",
+  priceReminderDays: 30,
+  pricesLastUpdate: "",
+  priceReminderSnoozed: ""
 };
 var GITHUB_REPO = "wkasjanowicz/Obsidian-Two-Euro-Collection";
 
@@ -766,7 +769,35 @@ var BASE_LANGUAGE = {
   "priceHistory.onePoint": 'The chart appears when Numista prices change. Use "Update prices" from time to time.',
   "priceHistory.grade": "Grade",
   "priceHistory.date": "Date",
-  "priceHistory.chartLabel": "Numista {grade} price over time"
+  "priceHistory.chartLabel": "Numista {grade} price over time",
+  "stats.toComplete": "Cost to complete (UNC)",
+  "stats.toCompleteMissing": "Missing without a Numista price: {count}.",
+  "export.kindShopping": "Shopping list (cheapest first)",
+  "export.kindHtml": "Web page to share (HTML)",
+  "export.titleShopping": "Shopping list",
+  "export.fileShopping": "Shopping list {date}",
+  "export.shoppingTotal": "Cost to complete (Numista UNC prices): {amount}",
+  "export.shoppingByCountry": "By country",
+  "export.shoppingCountryColumns": "Country,Missing,Cost to complete",
+  "export.shoppingCheapest": "From the cheapest",
+  "export.shoppingNoPrice": "Without a Numista price",
+  "export.shoppingCsvColumns": "No.,UNC price,Currency,Country,Year,Type,Motif,Mint,Numista URL",
+  "export.fileHtml": "2 euro collection {date}",
+  "confirm.exportHtml": "Save a web page of {count} coins with small pictures of the covers? It may take a moment and the file can have a few MB. Prices, purchases and notes are not included.",
+  "notice.htmlProgress": "Preparing the web page: {current} / {total}",
+  "notice.htmlDone": "Saved {name} in the collection folder. Open it in a browser or send it to someone.",
+  "share.title": "My 2 euro coin collection",
+  "share.generated": "generated {date}",
+  "share.coins": "Coins",
+  "share.showAll": "All",
+  "share.showOwned": "Owned",
+  "share.showMissing": "Missing",
+  "share.footer": "Made with 2 Euro Collection for Obsidian",
+  "reminder.pricesNever": "Numista prices have not been updated yet. Update them to see the collection value and start the price history.",
+  "reminder.pricesOld": "Numista prices were last updated {days} days ago.",
+  "reminder.later": "Later",
+  "settings.priceReminderDays": "Remind to update prices (days)",
+  "settings.priceReminderDaysDesc": 'Shows a reminder in the dashboard when prices have not been updated for this many days. "Later" hides it for a week. 0 turns it off. Last update: {date}.'
 };
 
 // Languages/pl.json
@@ -1125,7 +1156,35 @@ var pl_default = {
     "priceHistory.onePoint": "Wykres pojawi się, gdy ceny w Numista się zmienią. Co jakiś czas użyj „Aktualizuj ceny”.",
     "priceHistory.grade": "Stan",
     "priceHistory.date": "Data",
-    "priceHistory.chartLabel": "Cena {grade} w Numista w czasie"
+    "priceHistory.chartLabel": "Cena {grade} w Numista w czasie",
+    "stats.toComplete": "Do skompletowania (UNC)",
+    "stats.toCompleteMissing": "Brakujące bez ceny z Numista: {count}.",
+    "export.kindShopping": "Lista zakupów (od najtańszych)",
+    "export.kindHtml": "Strona do udostępnienia (HTML)",
+    "export.titleShopping": "Lista zakupów",
+    "export.fileShopping": "Lista zakupów {date}",
+    "export.shoppingTotal": "Koszt skompletowania (ceny UNC z Numista): {amount}",
+    "export.shoppingByCountry": "Według kraju",
+    "export.shoppingCountryColumns": "Kraj,Brakuje,Koszt skompletowania",
+    "export.shoppingCheapest": "Od najtańszych",
+    "export.shoppingNoPrice": "Bez ceny z Numista",
+    "export.shoppingCsvColumns": "Lp.,Cena UNC,Waluta,Kraj,Rok,Rodzaj,Motyw,Mennica,Numista URL",
+    "export.fileHtml": "Kolekcja 2 euro {date}",
+    "confirm.exportHtml": "Zapisać stronę z {count} monetami i małymi zdjęciami okładek? Może to chwilę potrwać, a plik może mieć kilka MB. Ceny, zakupy i uwagi nie są dołączane.",
+    "notice.htmlProgress": "Przygotowuję stronę: {current} / {total}",
+    "notice.htmlDone": "Zapisano {name} w folderze kolekcji. Otwórz go w przeglądarce albo wyślij komuś.",
+    "share.title": "Moja kolekcja monet 2 euro",
+    "share.generated": "wygenerowano {date}",
+    "share.coins": "Monety",
+    "share.showAll": "Wszystkie",
+    "share.showOwned": "Posiadane",
+    "share.showMissing": "Brakujące",
+    "share.footer": "Przygotowano we wtyczce 2 Euro Collection dla Obsidian",
+    "reminder.pricesNever": "Ceny z Numista nie były jeszcze aktualizowane. Zaktualizuj je, aby zobaczyć wartość kolekcji i rozpocząć historię cen.",
+    "reminder.pricesOld": "Ceny z Numista były ostatnio aktualizowane {days} dni temu.",
+    "reminder.later": "Później",
+    "settings.priceReminderDays": "Przypomnienie o aktualizacji cen (dni)",
+    "settings.priceReminderDaysDesc": "Pokazuje przypomnienie w dashboardzie, gdy ceny nie były aktualizowane przez tyle dni. „Później” ukrywa je na tydzień. 0 wyłącza. Ostatnia aktualizacja: {date}."
   }
 };
 
@@ -1485,7 +1544,35 @@ var de_default = {
     "priceHistory.onePoint": "Das Diagramm erscheint, wenn sich die Numista-Preise ändern. Nutze ab und zu „Preise aktualisieren“.",
     "priceHistory.grade": "Erhaltung",
     "priceHistory.date": "Datum",
-    "priceHistory.chartLabel": "Numista-Preis {grade} im Zeitverlauf"
+    "priceHistory.chartLabel": "Numista-Preis {grade} im Zeitverlauf",
+    "stats.toComplete": "Kosten bis zur Vollständigkeit (UNC)",
+    "stats.toCompleteMissing": "Fehlende ohne Numista-Preis: {count}.",
+    "export.kindShopping": "Einkaufsliste (günstigste zuerst)",
+    "export.kindHtml": "Webseite zum Teilen (HTML)",
+    "export.titleShopping": "Einkaufsliste",
+    "export.fileShopping": "Einkaufsliste {date}",
+    "export.shoppingTotal": "Kosten bis zur Vollständigkeit (Numista-UNC-Preise): {amount}",
+    "export.shoppingByCountry": "Nach Land",
+    "export.shoppingCountryColumns": "Land,Fehlend,Kosten",
+    "export.shoppingCheapest": "Von der günstigsten",
+    "export.shoppingNoPrice": "Ohne Numista-Preis",
+    "export.shoppingCsvColumns": "Nr.,UNC-Preis,Währung,Land,Jahr,Art,Motiv,Prägestätte,Numista-URL",
+    "export.fileHtml": "2-Euro-Sammlung {date}",
+    "confirm.exportHtml": "Eine Webseite mit {count} Münzen und kleinen Bildern speichern? Das kann einen Moment dauern, die Datei kann einige MB groß sein. Preise, Käufe und Notizen sind nicht enthalten.",
+    "notice.htmlProgress": "Webseite wird erstellt: {current} / {total}",
+    "notice.htmlDone": "{name} im Sammlungsordner gespeichert. Öffne sie im Browser oder schicke sie jemandem.",
+    "share.title": "Meine 2-Euro-Münzsammlung",
+    "share.generated": "erstellt am {date}",
+    "share.coins": "Münzen",
+    "share.showAll": "Alle",
+    "share.showOwned": "Vorhanden",
+    "share.showMissing": "Fehlend",
+    "share.footer": "Erstellt mit 2 Euro Collection für Obsidian",
+    "reminder.pricesNever": "Die Numista-Preise wurden noch nicht aktualisiert. Aktualisiere sie, um den Sammlungswert zu sehen und den Preisverlauf zu beginnen.",
+    "reminder.pricesOld": "Die Numista-Preise wurden zuletzt vor {days} Tagen aktualisiert.",
+    "reminder.later": "Später",
+    "settings.priceReminderDays": "An Preisaktualisierung erinnern (Tage)",
+    "settings.priceReminderDaysDesc": "Zeigt eine Erinnerung im Dashboard, wenn die Preise so viele Tage nicht aktualisiert wurden. „Später“ blendet sie eine Woche aus. 0 schaltet sie aus. Letzte Aktualisierung: {date}."
   }
 };
 
@@ -1845,7 +1932,35 @@ var fr_default = {
     "priceHistory.onePoint": "Le graphique apparaît quand les prix Numista changent. Utilisez « Mettre à jour les prix » de temps en temps.",
     "priceHistory.grade": "État",
     "priceHistory.date": "Date",
-    "priceHistory.chartLabel": "Prix Numista {grade} dans le temps"
+    "priceHistory.chartLabel": "Prix Numista {grade} dans le temps",
+    "stats.toComplete": "Coût pour compléter (UNC)",
+    "stats.toCompleteMissing": "Manquantes sans prix Numista : {count}.",
+    "export.kindShopping": "Liste d'achats (les moins chères d'abord)",
+    "export.kindHtml": "Page web à partager (HTML)",
+    "export.titleShopping": "Liste d'achats",
+    "export.fileShopping": "Liste d'achats {date}",
+    "export.shoppingTotal": "Coût pour compléter (prix UNC Numista) : {amount}",
+    "export.shoppingByCountry": "Par pays",
+    "export.shoppingCountryColumns": "Pays,Manquantes,Coût",
+    "export.shoppingCheapest": "De la moins chère",
+    "export.shoppingNoPrice": "Sans prix Numista",
+    "export.shoppingCsvColumns": "N°,Prix UNC,Devise,Pays,Année,Type,Motif,Atelier,URL Numista",
+    "export.fileHtml": "Collection 2 euros {date}",
+    "confirm.exportHtml": "Enregistrer une page web de {count} pièces avec de petites images ? Cela peut prendre un moment et le fichier peut peser quelques Mo. Les prix, achats et notes ne sont pas inclus.",
+    "notice.htmlProgress": "Préparation de la page : {current} / {total}",
+    "notice.htmlDone": "{name} enregistré dans le dossier de la collection. Ouvrez-le dans un navigateur ou envoyez-le à quelqu'un.",
+    "share.title": "Ma collection de pièces de 2 euros",
+    "share.generated": "générée le {date}",
+    "share.coins": "Pièces",
+    "share.showAll": "Toutes",
+    "share.showOwned": "Possédées",
+    "share.showMissing": "Manquantes",
+    "share.footer": "Réalisé avec 2 Euro Collection pour Obsidian",
+    "reminder.pricesNever": "Les prix Numista n'ont pas encore été mis à jour. Mettez-les à jour pour voir la valeur de la collection et commencer l'historique des prix.",
+    "reminder.pricesOld": "Les prix Numista ont été mis à jour il y a {days} jours.",
+    "reminder.later": "Plus tard",
+    "settings.priceReminderDays": "Rappel de mise à jour des prix (jours)",
+    "settings.priceReminderDaysDesc": "Affiche un rappel dans le tableau de bord quand les prix n'ont pas été mis à jour depuis ce nombre de jours. « Plus tard » le masque une semaine. 0 le désactive. Dernière mise à jour : {date}."
   }
 };
 
@@ -3589,6 +3704,9 @@ var pricesMethods = {
         updated++;
       }
       progress2.setMessage(this.t("notice.pricesDone", { updated, unchanged, errors }));
+      this.settings.pricesLastUpdate = (/* @__PURE__ */ new Date()).toISOString();
+      this.settings.priceReminderSnoozed = "";
+      await this.saveSettings();
       await this.recordValueSnapshot();
     } catch (error) {
       console.error("Numista prices", error);
@@ -4947,7 +5065,9 @@ var EuroFiltersView = class extends import_obsidian17.ItemView {
       ["missing", "export.kindMissing"],
       ["owned", "export.kindOwned"],
       ["swap", "export.kindSwap"],
-      ["list", "export.kindList"]
+      ["list", "export.kindList"],
+      ["shopping", "export.kindShopping"],
+      ["html", "export.kindHtml"]
     ].forEach(([v, k]) => exportKind.createEl("option", { text: t(k), attr: { value: v } }));
     exportKind.value = p.exportKind || "missing";
     exportKind.onchange = () => {
@@ -5199,7 +5319,14 @@ var breakdown = (rows, keyOf, compare) => {
 };
 function computeStats(rows, locale = "en") {
   const owned = rows.filter((row) => row.owned);
-  const value = /* @__PURE__ */ new Map(), spent = /* @__PURE__ */ new Map();
+  const value = /* @__PURE__ */ new Map(), spent = /* @__PURE__ */ new Map(), toComplete = /* @__PURE__ */ new Map();
+  let toCompleteMissing = 0;
+  for (const row of rows) {
+    if (row.owned) continue;
+    const unc = finite(row.numismatic_value_unc);
+    if (unc === null) toCompleteMissing++;
+    else addAmount(toComplete, row.numismatic_value_currency || "EUR", unc);
+  }
   let valueMissing = 0, spentMissing = 0, swapCoins = 0, swapPieces = 0;
   for (const row of owned) {
     const quantity = Math.max(1, Number(row.quantity) || 1);
@@ -5231,7 +5358,9 @@ function computeStats(rows, locale = "en") {
     spent: amounts(spent),
     spentMissing,
     swapCoins,
-    swapPieces
+    swapPieces,
+    toComplete: amounts(toComplete),
+    toCompleteMissing
   };
 }
 function formatMoney(amount, currency, locale = "en") {
@@ -5462,6 +5591,7 @@ var dashboardMethods = {
         total: list.length
       })
     });
+    this.renderPriceReminder(el, rows);
     const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: "" }) : list;
     this.renderStats(el, list, state, locale, mapRows);
     this.renderJointIssues(el, rows, state);
@@ -5519,6 +5649,11 @@ var dashboardMethods = {
       this.t("stats.spent"),
       money(stats.spent),
       stats.spentMissing ? this.t("stats.spentMissing", { count: stats.spentMissing }) : ""
+    );
+    tile(
+      this.t("stats.toComplete"),
+      stats.total === stats.owned ? "✓" : money(stats.toComplete),
+      stats.toCompleteMissing ? this.t("stats.toCompleteMissing", { count: stats.toCompleteMissing }) : ""
     );
     tile(
       this.t("stats.swap"),
@@ -5845,6 +5980,8 @@ var exportMethods = {
    */
   async exportCoinList(kind = "missing") {
     if (kind === "list") return this.exportCoinTable();
+    if (kind === "shopping") return this.exportShoppingList();
+    if (kind === "html") return this.exportHtmlPage();
     const config = KINDS[kind] || KINDS.missing;
     const { rows, scope } = this.exportScope();
     const locale = this.getLanguage() === "pl" ? "pl" : "en";
@@ -6006,6 +6143,89 @@ var exportMethods = {
     );
     const base = this.join(this.root(), this.t("export.fileList", { date }));
     return this.writeExport(base, markdown, csv, items.length);
+  },
+  /*
+   * Shopping list: the missing coins in the filtered range from the cheapest,
+   * by Numista UNC price, with the cost to complete the range and each country.
+   * Coins without a Numista price come last.
+   */
+  async exportShoppingList() {
+    const { rows, scope } = this.exportScope();
+    const locale = this.getLanguage() === "pl" ? "pl" : "en";
+    const missing = rows.filter((row) => !row.owned);
+    if (!missing.length) {
+      new import_obsidian20.Notice(this.t("notice.exportNone"));
+      return null;
+    }
+    const unc = (row) => toNum(row.numismatic_value_unc);
+    const currencyOf = (row) => tx(row.numismatic_value_currency) || "EUR";
+    const byCountryYear = sortRows(missing, "countryAsc", locale);
+    const priced = byCountryYear.filter((row) => unc(row) !== null).sort((a, b) => (
+      /** @type {number} */
+      unc(a) - /** @type {number} */
+      unc(b)
+    ));
+    const unpriced = byCountryYear.filter((row) => unc(row) === null);
+    const money = (items) => items.length ? items.map((item) => formatMoney(item.amount, item.currency, locale)).join(" + ") : "–";
+    const describe = (row) => [row.country, row.year, coinMotif(this.coinTitle(row)), tx(row.mint_mark)].filter(Boolean).join(" · ");
+    const link = (row) => row.numista_url ? ` · [Numista](${row.numista_url})` : "";
+    const date = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+    const total = computeStats(missing, locale);
+    const lines = [
+      `# ${this.t("export.titleShopping")}`,
+      "",
+      this.t("export.scope", { scope }),
+      this.t("export.generated", { date, count: missing.length }),
+      "",
+      `**${this.t("export.shoppingTotal", { amount: money(total.toComplete) })}**${unpriced.length ? ` · ${this.t("stats.toCompleteMissing", { count: unpriced.length })}` : ""}`,
+      "",
+      `## ${this.t("export.shoppingByCountry")}`,
+      "",
+      `| ${this.t("export.shoppingCountryColumns").split(",").join(" | ")} |`,
+      "| --- | --: | --: |"
+    ];
+    for (const country of total.byCountry) {
+      const countryRows = missing.filter((row) => tx(row.country) === country.key);
+      lines.push(
+        `| ${cell(country.key)} | ${countryRows.length} | ${cell(
+          money(computeStats(countryRows, locale).toComplete)
+        )} |`
+      );
+    }
+    if (priced.length) {
+      lines.push("", `## ${this.t("export.shoppingCheapest")}`, "");
+      for (const row of priced)
+        lines.push(
+          `- [ ] **${formatMoney(
+            /** @type {number} */
+            unc(row),
+            currencyOf(row),
+            locale
+          )}** · ${describe(row)}${link(row)}`
+        );
+    }
+    if (unpriced.length) {
+      lines.push("", `## ${this.t("export.shoppingNoPrice")}`, "");
+      for (const row of unpriced) lines.push(`- [ ] ${describe(row)}${link(row)}`);
+    }
+    const markdown = `${lines.join("\n")}
+`;
+    const csv = toCsv(
+      this.t("export.shoppingCsvColumns").split(","),
+      [...priced, ...unpriced].map((row, index) => [
+        index + 1,
+        unc(row) ?? "",
+        unc(row) === null ? "" : currencyOf(row),
+        row.country,
+        row.year,
+        row.coin_type === "national" ? this.t("coin.national") : this.t("coin.commemorative"),
+        coinMotif(this.coinTitle(row)),
+        row.mint_mark,
+        row.numista_url
+      ])
+    );
+    const base = this.join(this.root(), this.t("export.fileShopping", { date }));
+    return this.writeExport(base, markdown, csv, missing.length);
   }
 };
 
@@ -6453,6 +6673,21 @@ var EuroSettings = class extends import_obsidian24.PluginSettingTab {
           ),
           t("settings.newIssuesDaysDesc", {
             date: p.settings.newIssuesLastCheck ? new Date(p.settings.newIssuesLastCheck).toLocaleString() : t("settings.newIssuesNever")
+          })
+        ),
+        def(
+          t("settings.priceReminderDays"),
+          (setting) => setting.addSlider(
+            (slider) => slider.setLimits(0, 180, 5).setValue(
+              Number.isFinite(Number(p.settings.priceReminderDays)) ? Number(p.settings.priceReminderDays) : 30
+            ).setDynamicTooltip().onChange(async (value) => {
+              p.settings.priceReminderDays = value;
+              await p.saveSettings();
+              await p.refreshDashboards();
+            })
+          ),
+          t("settings.priceReminderDaysDesc", {
+            date: p.settings.pricesLastUpdate ? new Date(p.settings.pricesLastUpdate).toLocaleString() : t("settings.newIssuesNever")
           })
         )
       ]
@@ -7470,8 +7705,314 @@ var priceHistoryMethods = {
   }
 };
 
+// src/plugin/reminder.js
+var DAY = 864e5;
+var SNOOZE_DAYS = 7;
+var reminderMethods = {
+  /**
+   * When prices were last downloaded: the last "Update prices" run, or the
+   * newest price history entry of any coin. Empty when never.
+   * @param {CoinRow[]} rows
+   */
+  lastPriceUpdate(rows) {
+    let last = Date.parse(this.settings.pricesLastUpdate || "") || 0;
+    for (const row of rows) {
+      const entry = row.price_history?.[row.price_history.length - 1];
+      const time = entry ? Date.parse(`${entry.date}T12:00:00`) : 0;
+      if (time > last) last = time;
+    }
+    return last;
+  },
+  /**
+   * Days since the last price update, or null when no reminder is due.
+   * @param {CoinRow[]} rows
+   * @param {number} [now]
+   * @returns {{ days: number | null } | null} days null: never updated
+   */
+  priceReminder(rows, now = Date.now()) {
+    const every = Number(this.settings.priceReminderDays);
+    if (!Number.isFinite(every) || every <= 0 || !this.getNumistaApiKey()) return null;
+    if (!rows.some((row) => row.numista_id && row.numista_issue_id)) return null;
+    const snoozed = Date.parse(this.settings.priceReminderSnoozed || "") || 0;
+    if (snoozed && now - snoozed < SNOOZE_DAYS * DAY) return null;
+    const last = this.lastPriceUpdate(rows);
+    if (!last) return { days: null };
+    const days = Math.floor((now - last) / DAY);
+    return days >= every ? { days } : null;
+  },
+  /**
+   * @param {HTMLElement} container
+   * @param {CoinRow[]} rows all coins
+   */
+  renderPriceReminder(container, rows) {
+    const due = this.priceReminder(rows);
+    if (!due) return null;
+    const box = container.createDiv({ cls: "twoeuro-reminder", attr: { role: "status" } });
+    box.createSpan({
+      cls: "twoeuro-reminder-text",
+      text: due.days === null ? this.t("reminder.pricesNever") : this.t("reminder.pricesOld", { days: due.days })
+    });
+    const actions = box.createDiv({ cls: "twoeuro-reminder-actions" });
+    actions.createEl("button", { cls: "mod-cta", text: this.t("action.updatePrices") }).onclick = () => void this.updateNumistaPrices();
+    actions.createEl("button", { text: this.t("reminder.later") }).onclick = async () => {
+      this.settings.priceReminderSnoozed = (/* @__PURE__ */ new Date()).toISOString();
+      await this.saveSettings();
+      box.remove();
+    };
+    return box;
+  }
+};
+
+// src/plugin/share.js
+var import_obsidian27 = require("obsidian");
+var THUMB_SIZE = 120;
+var esc = (value) => tx(value).replace(
+  /[&<>"']/g,
+  (ch) => (
+    /** @type {Record<string, string>} */
+    {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;"
+    }[ch]
+  )
+);
+var PAGE_CSS = `
+:root{--bg:#fff;--panel:#f6f6f4;--line:#e2e2dd;--text:#1f1f1c;--muted:#6b6b66;--green:#1f9d55;--empty:#dcdcd6;color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#1c1c1b;--panel:#252524;--line:#3a3a38;--text:#e9e9e4;--muted:#a3a39c;--green:#3fcf7a;--empty:#3a3a38}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:15px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}
+main{max-width:1100px;margin:0 auto;padding:28px 18px 40px}
+h1{font-size:1.7rem;margin:0 0 4px}
+h2{font-size:1.15rem;margin:28px 0 10px}
+.meta,.muted{color:var(--muted);font-size:.85rem}
+.summary{display:flex;align-items:baseline;gap:12px;margin:18px 0 6px;font-size:1.25rem;font-weight:650;font-variant-numeric:tabular-nums}
+.bar{height:8px;border-radius:4px;background:var(--empty);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green)}
+.top{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:24px;align-items:start}
+@media (max-width:760px){.top{grid-template-columns:1fr}}
+svg{display:block;width:100%;height:auto}
+.land{fill:var(--empty);stroke:var(--bg);stroke-width:.6}
+.c{fill:color-mix(in srgb,var(--green) var(--l),var(--bg));stroke:var(--bg);stroke-width:.8}
+.c.none{fill:var(--empty)}
+.dot{stroke:var(--muted);stroke-width:1.2}
+.legend{display:flex;gap:6px;align-items:center;justify-content:center;font-size:.72rem;color:var(--muted)}
+.ramp{width:110px;height:8px;border-radius:4px;background:linear-gradient(to right,color-mix(in srgb,var(--green) 15%,var(--bg)),var(--green))}
+table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
+td{padding:3px 0;border-bottom:1px solid var(--line)}
+td.n{text-align:right;white-space:nowrap;padding-left:10px;color:var(--muted)}
+td.b{width:45%;padding-left:10px}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0 0}
+.filters button{font:inherit;font-size:.85rem;padding:4px 12px;border-radius:14px;border:1px solid var(--line);background:var(--panel);color:var(--text);cursor:pointer}
+.filters button[aria-pressed=true]{border-color:var(--green);background:color-mix(in srgb,var(--green) 18%,var(--panel))}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:10px}
+figure{margin:0;padding:8px;border-radius:8px;background:var(--panel);border:1px solid var(--line);text-align:center}
+figure .pic,figure .ph{display:block;width:84px;height:84px;margin:0 auto 6px;background:center/contain no-repeat}
+figure .ph{border-radius:50%;background:var(--empty)}
+figure.missing .pic,figure.missing .ph{opacity:.35;filter:grayscale(1)}
+figure.owned{border-color:color-mix(in srgb,var(--green) 55%,var(--line))}
+figcaption{font-size:.74rem;line-height:1.3}
+figcaption b{display:block;font-size:.8rem}
+.mark{color:var(--green);font-weight:700}
+body[data-show=owned] figure.missing,body[data-show=missing] figure.owned{display:none}
+body[data-show=owned] section.country.no-owned,body[data-show=missing] section.country.no-missing{display:none}
+footer{margin-top:36px;color:var(--muted);font-size:.75rem;text-align:center}
+`;
+var PAGE_SCRIPT = `
+document.querySelectorAll('.filters button').forEach(function (b) {
+  b.addEventListener('click', function () {
+    document.body.dataset.show = b.dataset.show;
+    document.querySelectorAll('.filters button').forEach(function (o) {
+      o.setAttribute('aria-pressed', String(o === b));
+    });
+  });
+});
+`;
+var shareMethods = {
+  async exportHtmlPage() {
+    const { rows, scope } = this.exportScope();
+    if (!rows.length) {
+      new import_obsidian27.Notice(this.t("notice.exportNone"));
+      return null;
+    }
+    if (!await this.confirm(this.t("confirm.exportHtml", { count: rows.length }))) return null;
+    const progress2 = this.progressNotice(
+      this.t("notice.htmlProgress", { current: 0, total: rows.length })
+    );
+    try {
+      const html = await this.buildHtmlPage(
+        rows,
+        scope,
+        (current) => progress2.setMessage(this.t("notice.htmlProgress", { current, total: rows.length }))
+      );
+      await this.ensureStructure();
+      const date = (/* @__PURE__ */ new Date()).toISOString().slice(0, 10);
+      const path = `${this.join(this.root(), this.t("export.fileHtml", { date }))}.html`;
+      const existing = this.app.vault.getAbstractFileByPath(path);
+      if (existing instanceof import_obsidian27.TFile) await this.app.vault.modify(existing, html);
+      else await this.app.vault.create(path, html);
+      progress2.setMessage(this.t("notice.htmlDone", { name: path.split("/").pop() || path }));
+      window.setTimeout(() => progress2.hide(), 1e4);
+      return { path, count: rows.length };
+    } catch (error) {
+      progress2.hide();
+      throw error;
+    }
+  },
+  /**
+   * @param {CoinRow[]} rows
+   * @param {string} scope
+   * @param {(current: number) => void} [onProgress]
+   */
+  async buildHtmlPage(rows, scope, onProgress = () => {
+  }) {
+    const locale = this.getLanguage() === "pl" ? "pl" : "en", lang = this.getLanguage(), stats = computeStats(rows, locale), percent = (owned, total) => total ? Math.round(owned / total * 100) : 0, date = (/* @__PURE__ */ new Date()).toLocaleDateString(lang), title = this.t("share.title");
+    const byCountry = /* @__PURE__ */ new Map();
+    for (const row of rows) {
+      const name = countryName(row.country), entry = byCountry.get(name) || { owned: 0, total: 0 };
+      entry.total++;
+      if (row.owned) entry.owned++;
+      byCountry.set(name, entry);
+    }
+    const countryShape = (country) => {
+      const entry = country ? byCountry.get(country) : null;
+      if (!country) return { cls: "land", style: "", tip: "" };
+      if (!entry) return { cls: "c none", style: "", tip: esc(country) };
+      const share = entry.owned / entry.total;
+      return {
+        cls: "c",
+        style: ` style="--l:${Math.round(15 + share * 85)}%"`,
+        tip: `${esc(country)}: ${entry.owned} / ${entry.total} (${percent(entry.owned, entry.total)}%)`
+      };
+    };
+    const map = [
+      `<svg viewBox="0 0 ${EUROPE_MAP.width} ${EUROPE_MAP.height}" role="img" aria-label="${esc(this.t("stats.map"))}">`,
+      ...EUROPE_MAP.shapes.map((shape) => {
+        const s = countryShape(shape.country);
+        return `<path d="${shape.d}" class="${s.cls}"${s.style}>${s.tip ? `<title>${s.tip}</title>` : ""}</path>`;
+      }),
+      ...EUROPE_MAP.dots.map((dot) => {
+        const s = countryShape(dot.country);
+        return `<circle cx="${dot.x}" cy="${dot.y}" r="6" class="${s.cls} dot"${s.style}><title>${s.tip}</title></circle>`;
+      }),
+      "</svg>"
+    ].join("");
+    const countryRows = stats.byCountry.map(
+      (item) => `<tr><td>${esc(item.key)}</td><td class="b"><div class="bar"><i style="width:${percent(item.owned, item.total)}%"></i></div></td><td class="n">${item.owned} / ${item.total}</td></tr>`
+    ).join("");
+    const coins = sortRows(rows, "countryAsc", locale), referenceIndex = this.buildReferenceCoverIndex(this.getRows());
+    const thumbs = /* @__PURE__ */ new Map();
+    const pictureClasses = /* @__PURE__ */ new Map();
+    const sections = /* @__PURE__ */ new Map();
+    const sectionCounts = /* @__PURE__ */ new Map();
+    for (let i = 0; i < coins.length; i++) {
+      const row = coins[i];
+      if (i % 25 === 0) onProgress(i);
+      const country = countryName(row.country);
+      const image = await this.coverThumbnail(row, referenceIndex, thumbs);
+      const caption = [
+        `<b>${esc(row.year)}${row.mint_mark ? ` · ${esc(row.mint_mark)}` : ""}</b>`,
+        esc(coinMotif(this.coinTitle(row))),
+        row.owned ? `<span class="mark">✓</span>` : ""
+      ].join(" ");
+      if (image && !pictureClasses.has(image)) pictureClasses.set(image, `p${pictureClasses.size}`);
+      const figure = `<figure class="${row.owned ? "owned" : "missing"}">${image ? `<div class="pic ${pictureClasses.get(image)}"></div>` : '<div class="ph"></div>'}<figcaption>${caption}</figcaption></figure>`;
+      if (!sections.has(country)) sections.set(country, []);
+      sections.get(country)?.push(figure);
+      const count = sectionCounts.get(country) || { owned: 0, total: 0 };
+      count.total++;
+      if (row.owned) count.owned++;
+      sectionCounts.set(country, count);
+    }
+    onProgress(coins.length);
+    const coinSections = [...sections.entries()].map(([country, figures]) => {
+      const count = sectionCounts.get(country) || { owned: 0, total: 0 };
+      const cls = [
+        "country",
+        count.owned ? "" : "no-owned",
+        count.owned === count.total ? "no-missing" : ""
+      ].filter(Boolean).join(" ");
+      return `<section class="${cls}"><h2>${esc(country)} <span class="muted">${count.owned} / ${count.total}</span></h2><div class="grid">${figures.join("")}</div></section>`;
+    }).join("");
+    const all = percent(stats.owned, stats.total);
+    return `<!DOCTYPE html>
+<html lang="${esc(lang)}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(title)}</title>
+<style>${PAGE_CSS}${[...pictureClasses.entries()].map(([image, cls]) => `figure .pic.${cls}{background-image:url("${image}")}`).join("\n")}</style>
+</head>
+<body data-show="all">
+<main>
+<h1>${esc(title)}</h1>
+<div class="meta">${esc(this.t("export.scope", { scope }))} · ${esc(this.t("share.generated", { date }))}</div>
+<div class="summary"><span>${stats.owned} / ${stats.total}</span><span class="muted">${all}%</span></div>
+<div class="bar"><i style="width:${all}%"></i></div>
+<div class="top">
+<section><h2>${esc(this.t("stats.map"))}</h2>${map}
+<div class="legend"><span>0%</span><span class="ramp"></span><span>100%</span></div></section>
+<section><h2>${esc(this.t("stats.byCountry"))}</h2><table>${countryRows}</table></section>
+</div>
+<h2>${esc(this.t("share.coins"))}</h2>
+<div class="filters">
+<button type="button" data-show="all" aria-pressed="true">${esc(this.t("share.showAll"))}</button>
+<button type="button" data-show="owned" aria-pressed="false">${esc(this.t("share.showOwned"))}</button>
+<button type="button" data-show="missing" aria-pressed="false">${esc(this.t("share.showMissing"))}</button>
+</div>
+${coinSections}
+<footer>${esc(this.t("share.footer"))}</footer>
+</main>
+<script>${PAGE_SCRIPT}<\/script>
+</body>
+</html>
+`;
+  },
+  /**
+   * A small picture of the coin's cover (or its reference cover) as a data
+   * URL, or '' when there is none or it cannot be drawn.
+   * @param {CoinRow} row
+   * @param {Map<string, CoinRow[]>} referenceIndex
+   * @param {Map<string, Promise<string>>} cache
+   * @returns {Promise<string>}
+   */
+  async coverThumbnail(row, referenceIndex, cache) {
+    const resolution = this.resolveDisplayCover(row, referenceIndex), source = this.localPath(row) && this.coverSrc(row) ? row : resolution.source, path = source ? this.localPath(source) : "";
+    if (!path) return "";
+    if (!cache.has(path)) {
+      cache.set(
+        path,
+        (async () => {
+          try {
+            const file = this.app.vault.getAbstractFileByPath(path);
+            if (!(file instanceof import_obsidian27.TFile)) return "";
+            const image = await this.loadImageFromArrayBuffer(
+              await this.app.vault.readBinary(file)
+            );
+            const scale = Math.min(
+              1,
+              THUMB_SIZE / Math.max(image.naturalWidth, image.naturalHeight)
+            );
+            const canvas = activeDocument.createElement("canvas");
+            canvas.width = Math.max(1, Math.round(image.naturalWidth * scale));
+            canvas.height = Math.max(1, Math.round(image.naturalHeight * scale));
+            canvas.getContext("2d")?.drawImage(image, 0, 0, canvas.width, canvas.height);
+            const webp = canvas.toDataURL("image/webp", 0.8);
+            return webp.startsWith("data:image/webp") ? webp : canvas.toDataURL("image/png");
+          } catch {
+            return "";
+          }
+        })()
+      );
+    }
+    return await cache.get(path) || "";
+  }
+};
+
 // src/main.js
-var TwoEuroCollectionPlugin = class extends import_obsidian27.Plugin {
+var TwoEuroCollectionPlugin = class extends import_obsidian28.Plugin {
   async onload() {
     await asPlugin(this).setup();
   }
@@ -7512,5 +8053,7 @@ Object.assign(
   mapMethods,
   jointMethods,
   changeLogMethods,
-  priceHistoryMethods
+  priceHistoryMethods,
+  reminderMethods,
+  shareMethods
 );

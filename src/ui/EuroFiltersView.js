@@ -55,6 +55,8 @@ export class EuroFiltersView extends ItemView {
       ['owned', 'export.kindOwned'],
       ['swap', 'export.kindSwap'],
       ['list', 'export.kindList'],
+      ['shopping', 'export.kindShopping'],
+      ['html', 'export.kindHtml'],
     ].forEach(([v, k]) => exportKind.createEl('option', { text: t(k), attr: { value: v } }));
     exportKind.value = p.exportKind || 'missing';
     exportKind.onchange = () => {

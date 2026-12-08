@@ -227,6 +227,7 @@ export const dashboardMethods = {
         total: list.length,
       }),
     });
+    this.renderPriceReminder(el, rows);
     // The map shows every country of the filtered range, so the country filter is left out.
     const mapRows = state.country ? this.filterRowsByState(rows, { ...state, country: '' }) : list;
     this.renderStats(el, list, state, locale, mapRows);
@@ -299,6 +300,13 @@ export const dashboardMethods = {
       this.t('stats.spent'),
       money(stats.spent),
       stats.spentMissing ? this.t('stats.spentMissing', { count: stats.spentMissing }) : ''
+    );
+    tile(
+      this.t('stats.toComplete'),
+      stats.total === stats.owned ? '✓' : money(stats.toComplete),
+      stats.toCompleteMissing
+        ? this.t('stats.toCompleteMissing', { count: stats.toCompleteMissing })
+        : ''
     );
     tile(
       this.t('stats.swap'),

@@ -27,6 +27,8 @@ import type { mapMethods } from './plugin/map.js';
 import type { jointMethods } from './plugin/joint.js';
 import type { changeLogMethods } from './plugin/changelog.js';
 import type { priceHistoryMethods } from './plugin/pricehistory.js';
+import type { reminderMethods } from './plugin/reminder.js';
+import type { shareMethods } from './plugin/share.js';
 import type { EuroSettings } from './ui/EuroSettings.js';
 
 type Mixins = typeof lifecycleMethods &
@@ -53,7 +55,9 @@ type Mixins = typeof lifecycleMethods &
   typeof mapMethods &
   typeof jointMethods &
   typeof changeLogMethods &
-  typeof priceHistoryMethods;
+  typeof priceHistoryMethods &
+  typeof reminderMethods &
+  typeof shareMethods;
 
 /** Numista prices of a coin on one day (price_history property). */
 export interface PriceHistoryEntry {
@@ -126,6 +130,12 @@ export interface Settings {
   valueHistory: ValueSnapshot[];
   newIssuesCheckDays: number;
   newIssuesLastCheck: string;
+  /** Remind to update prices after this many days; 0 turns it off. */
+  priceReminderDays: number;
+  /** ISO time of the last "Update prices" run. */
+  pricesLastUpdate: string;
+  /** ISO time when the price reminder was put off. */
+  priceReminderSnoozed: string;
   [key: string]: unknown;
 }
 

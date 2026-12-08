@@ -18,12 +18,13 @@ Mobilna wtyczka do Obsidian służąca do prowadzenia uporządkowanego katalogu 
 - Generowanie i utrzymywanie katalogu monet 2 euro w plikach Markdown: osobna notatka dla każdej emisji i wariantu mennicy.
 - Synchronizacja oficjalnych monet 2 euro z Numista. Domyślnie dodawane są tylko monety, których brakuje w kolekcji, więc posiadane monety nie zużywają zapytań API.
 - Rozpoznawanie monet dodanych ręcznie i łączenie ich z Numista zamiast tworzenia duplikatów.
-- Aktualizacja cen Numista na żądanie, historia wartości kolekcji i historia cen każdej monety.
-- Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), wydatki i monety do wymiany oraz mapa Europy pokolorowana według postępu w każdym kraju.
+- Aktualizacja cen Numista na żądanie z przypomnieniem, gdy są nieaktualne, historia wartości kolekcji i historia cen każdej monety.
+- Statystyki: postęp według krajów i lat, wartość kolekcji (UNC), koszt skompletowania, wydatki i monety do wymiany oraz mapa Europy pokolorowana według postępu w każdym kraju.
 - Wspólne emisje wszystkich krajów strefy euro (2007, 2009, 2012, 2015, 2022) z postępem kraj po kraju.
 - Grupowanie siatki według kraju lub roku; filtry: tekst, kraj, rok, posiadanie, typ, monety do wymiany i kolor kropki okładki.
 - Sortowanie według roku, kraju lub historii: ostatnio dodane, ostatnio nabyte i ostatnio zmienione monety.
-- Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown oraz lista monet do druku (tabela dla każdego rocznika z nakładem, ceną zapłaconą i oznaczeniem posiadania); każda także jako plik CSV.
+- Eksport list brakujących, posiadanych lub wymiennych monet do listy Markdown oraz lista monet do druku (tabela dla każdego rocznika z nakładem, ceną zapłaconą i oznaczeniem posiadania); każda także jako plik CSV. Lista zakupów brakujących monet od najtańszych, z kosztem skompletowania.
+- Zapis kolekcji jako strony internetowej w jednym pliku do udostępnienia: postęp, mapa i wszystkie monety z małymi zdjęciami.
 - Własne nazwy monet (np. po polsku) wyświetlane zamiast angielskich tytułów z Numista.
 - Cotygodniowe sprawdzanie w Numiście nowych monet 2 euro, których nie ma jeszcze w kolekcji, z propozycją synchronizacji.
 - Widok kolekcji w Bazach (Bases) Obsidiana: galeria okładek i tabele wszystkich, brakujących, posiadanych monet i monet do wymiany.
@@ -165,7 +166,8 @@ Konfiguracja we wtyczce:
 
 - **Tylko nowe monety (domyślnie).** Synchronizacja pomija monety, które już są w kolekcji, i nie wysyła o nie żadnych zapytań. Moneta jest rozpoznawana po identyfikatorze Numista, a monety dodane ręcznie po kraju, roku, tytule i mennicy (bez względu na wielkość liter i interpunkcję). Monety dodane ręcznie są łączone z Numista zamiast duplikowane. Aby ponownie sprawdzać i aktualizować istniejące monety, włącz w ustawieniach **Aktualizuj istniejące monety podczas synchronizacji**.
 - **Monety narodowe** to w Numista jeden typ obejmujący wiele lat. Bez filtra roku plugin dodaje tylko brakujące roczniki. Najszybciej działa synchronizacja z wybranym rokiem.
-- **Ceny** nie są pobierane podczas synchronizacji. Użyj **Aktualizuj ceny** w panelu bocznym: aktualizuje monety widoczne na dashboardzie (bieżące filtry) i przed startem podaje liczbę zapytań. W oknie każdej monety jest też **Aktualizuj dane z Numista**.
+- **Ceny** nie są pobierane podczas synchronizacji. Użyj **Aktualizuj ceny** w panelu bocznym: aktualizuje monety widoczne na dashboardzie (bieżące filtry) i przed startem podaje liczbę zapytań. W oknie każdej monety jest też **Uaktualnij dane z Numista**.
+- **Przypomnienie o cenach.** Gdy ceny nie były aktualizowane przez 30 dni (do zmiany w ustawieniach, 0 wyłącza), dashboard pokazuje przypomnienie z przyciskami **Aktualizuj ceny** i **Później**, który ukrywa je na tydzień. Pojawia się tylko, gdy jest ustawiony klucz API Numista, a kolekcja ma monety połączone z Numista. Regularne aktualizacje utrzymują aktualną wartość kolekcji i uzupełniają [historię cen](#historia-cen).
 - **Licznik zapytań.** Po każdej operacji powiadomienie pokazuje liczbę zużytych zapytań Numista, a ustawienia wtyczki — sumę w bieżącym miesiącu.
 - **Pamięć podręczna.** Dane katalogu pobrane z Numista są używane ponownie przez 7 dni (do zmiany, 0 wyłącza), więc powtórna synchronizacja tego samego zakresu prawie nic nie kosztuje.
 - **Przerwanie.** W trakcie synchronizacji, aktualizacji cen, pobierania okładek lub konwersji panel boczny pokazuje przycisk **Przerwij** (dostępny też jako polecenie).
@@ -319,13 +321,14 @@ Rozwiń **Statystyki** nad siatką. Wszystkie liczby dotyczą monet pasujących 
 
 ![Statystyki z mapą postępu](Assets/desktop-statistics-pl.png)
 
-Na zrzucie od góry: cztery karty podsumowania (posiadane monety, wartość kolekcji, wydatki, monety do wymiany), mapa postępu Europy z legendą, paski postępu według kraju i według roku oraz historia wartości całej kolekcji ze zmianą od poprzedniej migawki. Na mapie im jaśniejsza zieleń, tym więcej monet danego kraju masz; kraje spoza strefy euro są ciemnoszare, a małe kółka oznaczają mikropaństwa i Maltę. Liczby na zrzucie to przykładowe dane.
+Na zrzucie od góry: karty podsumowania (posiadane monety, wartość kolekcji, wydatki, koszt skompletowania, monety do wymiany), mapa postępu Europy z legendą, paski postępu według kraju i według roku oraz historia wartości całej kolekcji ze zmianą od poprzedniej migawki. Na mapie im jaśniejsza zieleń, tym więcej monet danego kraju masz; kraje spoza strefy euro są ciemnoszare, a małe kółka oznaczają mikropaństwa i Maltę. Liczby na zrzucie to przykładowe dane.
 
 Sekcja zawiera:
 
 - posiadane monety i postęp, na przykład `34 / 41 (83%)`;
 - **wartość kolekcji (UNC)**: cena UNC z Numista × liczba sztuk posiadanych monet;
 - **wydano na zakupy**: cena zakupu za sztukę × liczba sztuk, osobno dla każdej waluty;
+- **do skompletowania (UNC)**: suma cen UNC z Numista brakujących monet oraz liczba brakujących bez ceny; ✓, gdy zakres jest kompletny;
 - **monety do wymiany** i liczba zapasowych sztuk;
 - postęp **według kraju** i **według roku** z paskami postępu;
 - **mapa postępu** Europy: każdy kraj strefy euro jest pokolorowany od jasnego odcienia (nic nie posiadasz) do pełnej zieleni (komplet), kraje bez monet w filtrach są szare. Andora, Monako, San Marino, Watykan, Malta i Luksemburg mają też kropki, łatwiejsze do kliknięcia. Najedź na kraj, aby zobaczyć `posiadane / wszystkie (procent)`; kliknij, aby pokazać tylko jego monety, kliknij ponownie, aby pokazać wszystkie kraje. Mapa uwzględnia wszystkie filtry poza krajem, więc po kliknięciu jednego kraju pozostałe nadal są widoczne.
@@ -350,7 +353,7 @@ Kliknij etykietę, aby otworzyć edytor pierwszej brakującej monety tego kraju 
 
 ## Eksport list
 
-W panelu bocznym wybierz **Brakujące monety**, **Posiadane monety** albo **Monety do wymiany** i kliknij **Eksportuj listę** (dostępne też jako polecenia). Eksport uwzględnia bieżące filtry kraju, roku, typu i wyszukiwania i tworzy w folderze kolekcji dwa pliki:
+W panelu bocznym wybierz **Brakujące monety**, **Posiadane monety** albo **Monety do wymiany** (pozostałe opcje są opisane niżej) i kliknij **Eksportuj listę** (dostępne też jako polecenia). Eksport uwzględnia bieżące filtry kraju, roku, typu i wyszukiwania i tworzy w folderze kolekcji dwa pliki:
 
 - notatkę Markdown z listą do odhaczania, pogrupowaną po krajach, z linkami do Numista — otwiera się automatycznie;
 - plik CSV do arkusza kalkulacyjnego (UTF-8, poprawnie otwiera się w Excelu).
@@ -373,6 +376,26 @@ Wybierz **Lista monet (tabela)** i kliknij **Eksportuj listę** albo użyj polec
 - **Mam** pokazuje ✓, a ×N, gdy masz więcej niż jedną sztukę.
 
 Aby wydrukować listę lub zapisać ją jako PDF, otwórz notatkę i użyj **Eksportuj do PDF** w Obsidianie. Plik CSV zawiera te same monety z osobnymi kolumnami rocznika, mennicy i waluty.
+
+### Lista zakupów
+
+Wybierz **Lista zakupów (od najtańszych)** i kliknij **Eksportuj listę**. Lista obejmuje brakujące monety z przefiltrowanego zakresu i pomaga planować zakupy, np. przed giełdą:
+
+- **koszt skompletowania** zakresu według cen UNC z Numista oraz tabelę liczby brakujących monet i ich kosztu dla każdego kraju;
+- listę do odhaczania brakujących monet od najtańszej, z ceną, krajem, rokiem, motywem, mennicą i linkiem do Numista, np. `- [ ] 3,00 € · Malta · 2021 · Hagar Qim`;
+- na końcu monety bez ceny z Numista.
+
+Ceny pochodzą z **Aktualizuj ceny**, więc najpierw je zaktualizuj. Plik CSV ma tę samą kolejność z osobnymi kolumnami ceny i waluty.
+
+### Strona do udostępnienia
+
+Wybierz **Strona do udostępnienia (HTML)** i kliknij **Eksportuj listę**. Po potwierdzeniu wtyczka zapisuje w folderze kolekcji plik `Kolekcja 2 euro <data>.html`: jeden plik, który otworzysz w każdej przeglądarce na komputerze i telefonie, wyślesz komuś albo umieścisz na stronie. Zawiera:
+
+- ogólny postęp i mapę Europy pokolorowaną według postępu, z podpowiedzią dla każdego kraju;
+- postęp według kraju;
+- wszystkie monety z przefiltrowanego zakresu z małym zdjęciem okładki (lub okładki referencyjnej), rokiem, mennicą i motywem; posiadane mają ✓, brakujące są szare. Przyciski przełączają między wszystkimi, posiadanymi i brakującymi monetami.
+
+Strona uwzględnia bieżące filtry i język interfejsu oraz dopasowuje się do jasnego i ciemnego motywu. Nie zawiera cen, zakupów, liczby sztuk ani uwag. Zdjęcia są zmniejszane do miniatur zapisanych w pliku, więc cała kolekcja daje plik o wielkości kilku MB, a jego przygotowanie może chwilę potrwać.
 
 ## Widok w Bazach (Bases)
 

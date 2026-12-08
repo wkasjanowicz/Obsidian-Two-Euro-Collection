@@ -1,5 +1,5 @@
 import { Notice, TFile } from 'obsidian';
-import { sortRows, toCsv, formatMoney } from '../collection.js';
+import { sortRows, toCsv, formatMoney, computeStats } from '../collection.js';
 import { tx, toNum } from '../utils.js';
 
 /** @type {Record<string, { title: string, file: string }>} */
@@ -100,6 +100,8 @@ export const exportMethods = {
    */
   async exportCoinList(kind = 'missing') {
     if (kind === 'list') return this.exportCoinTable();
+    if (kind === 'shopping') return this.exportShoppingList();
+    if (kind === 'html') return this.exportHtmlPage();
     const config = KINDS[kind] || KINDS.missing;
     const { rows, scope } = this.exportScope();
     const locale = this.getLanguage() === 'pl' ? 'pl' : 'en';
@@ -297,5 +299,94 @@ export const exportMethods = {
     );
     const base = this.join(this.root(), this.t('export.fileList', { date }));
     return this.writeExport(base, markdown, csv, items.length);
+  },
+
+  /*
+   * Shopping list: the missing coins in the filtered range from the cheapest,
+   * by Numista UNC price, with the cost to complete the range and each country.
+   * Coins without a Numista price come last.
+   */
+  async exportShoppingList() {
+    const { rows, scope } = this.exportScope();
+    const locale = this.getLanguage() === 'pl' ? 'pl' : 'en';
+    const missing = rows.filter((row) => !row.owned);
+    if (!missing.length) {
+      new Notice(this.t('notice.exportNone'));
+      return null;
+    }
+    /** @param {CoinRow} row */
+    const unc = (row) => toNum(row.numismatic_value_unc);
+    /** @param {CoinRow} row */
+    const currencyOf = (row) => tx(row.numismatic_value_currency) || 'EUR';
+    const byCountryYear = sortRows(missing, 'countryAsc', locale);
+    const priced = byCountryYear
+      .filter((row) => unc(row) !== null)
+      .sort((a, b) => /** @type {number} */ (unc(a)) - /** @type {number} */ (unc(b)));
+    const unpriced = byCountryYear.filter((row) => unc(row) === null);
+    /** @param {import('../types').Amount[]} items */
+    const money = (items) =>
+      items.length
+        ? items.map((item) => formatMoney(item.amount, item.currency, locale)).join(' + ')
+        : '–';
+    /** @param {CoinRow} row */
+    const describe = (row) =>
+      [row.country, row.year, coinMotif(this.coinTitle(row)), tx(row.mint_mark)]
+        .filter(Boolean)
+        .join(' · ');
+    /** @param {CoinRow} row */
+    const link = (row) => (row.numista_url ? ` · [Numista](${row.numista_url})` : '');
+    const date = new Date().toISOString().slice(0, 10);
+    const total = computeStats(missing, locale);
+    const lines = [
+      `# ${this.t('export.titleShopping')}`,
+      '',
+      this.t('export.scope', { scope }),
+      this.t('export.generated', { date, count: missing.length }),
+      '',
+      `**${this.t('export.shoppingTotal', { amount: money(total.toComplete) })}**${
+        unpriced.length ? ` · ${this.t('stats.toCompleteMissing', { count: unpriced.length })}` : ''
+      }`,
+      '',
+      `## ${this.t('export.shoppingByCountry')}`,
+      '',
+      `| ${this.t('export.shoppingCountryColumns').split(',').join(' | ')} |`,
+      '| --- | --: | --: |',
+    ];
+    for (const country of total.byCountry) {
+      const countryRows = missing.filter((row) => tx(row.country) === country.key);
+      lines.push(
+        `| ${cell(country.key)} | ${countryRows.length} | ${cell(
+          money(computeStats(countryRows, locale).toComplete)
+        )} |`
+      );
+    }
+    if (priced.length) {
+      lines.push('', `## ${this.t('export.shoppingCheapest')}`, '');
+      for (const row of priced)
+        lines.push(
+          `- [ ] **${formatMoney(/** @type {number} */ (unc(row)), currencyOf(row), locale)}** · ${describe(row)}${link(row)}`
+        );
+    }
+    if (unpriced.length) {
+      lines.push('', `## ${this.t('export.shoppingNoPrice')}`, '');
+      for (const row of unpriced) lines.push(`- [ ] ${describe(row)}${link(row)}`);
+    }
+    const markdown = `${lines.join('\n')}\n`;
+    const csv = toCsv(
+      this.t('export.shoppingCsvColumns').split(','),
+      [...priced, ...unpriced].map((row, index) => [
+        index + 1,
+        unc(row) ?? '',
+        unc(row) === null ? '' : currencyOf(row),
+        row.country,
+        row.year,
+        row.coin_type === 'national' ? this.t('coin.national') : this.t('coin.commemorative'),
+        coinMotif(this.coinTitle(row)),
+        row.mint_mark,
+        row.numista_url,
+      ])
+    );
+    const base = this.join(this.root(), this.t('export.fileShopping', { date }));
+    return this.writeExport(base, markdown, csv, missing.length);
   },
 };
